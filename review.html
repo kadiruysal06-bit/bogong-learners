@@ -67,7 +67,7 @@
 <main>
   <div id="empty" class="note hidden">Bu sayfada henüz ses yok. Önce <b>tools/make-voices.mjs</b> çalıştırılmalı; o, sesleri bu sayfanın içine koyar.</div>
   <section id="secS">
-    <div class="note" data-t="noteS">Her sesi A, B, C, D düğmeleriyle dinle. Doğru olanın altındaki <b>Bunu seç</b>'e bas. Hiçbiri doğru değilse <b>Hiçbiri olmadı</b>. Emin değilsen seçme: eksik ses, yanlış sesten iyidir. Bu sesler sonra record.html ile kaydedilebilir.</div>
+    <div class="note" data-t="noteS">Her sesi A, B, C, D düğmeleriyle dinle. Doğru olanın altındaki <b>Bunu seç</b>'e bas. Hiçbiri doğru değilse <b>Hiçbiri olmadı</b>. Emin değilsen seçme: eksik ses, yanlış sesten iyidir. Bu sesler sonra record.html ile kaydedilebilir.<br><a href="https://www.spelfabet.com.au/2018/05/phonemes-are-sounds-and-articulatory-gestures/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:12px 0;font-weight:700">🎧 Doğrusu nasıl? Örnek videoları aç, dinle ve karşılaştır</a></div>
     <div id="listS"></div>
   </section>
   <section id="secW" class="hidden">
@@ -107,7 +107,7 @@ function reviewOutput(R,st){
 const $=id=>document.getElementById(id);
 // The person who approves the sounds is an Australian English speaker, so the page is in English and Turkish.
 const EN={ title:'Little Learners · Sound check', sounds:'Sounds', words:'Words', heard:'Words heard', bad:'Bad', all:'▶ Play all', flagged:'▶ Play orange ones only', stop:'■ Stop', save:'Save my choices', finish:'Done, save the file', share:'Share',
-  noteS:'Listen to A, B, C and D. Tap <b>Choose</b> under the one that is the pure letter sound: not the letter name ("ess"), and no "uh" after it ("tuh"). If none is right, tap <b>None is right</b>. If you are not sure, choose none: a missing sound is better than a wrong one.',
+  noteS:'Listen to A, B, C and D. Tap <b>Choose</b> under the one that is the pure letter sound: not the letter name ("ess"), and no "uh" after it ("tuh"). If none is right, tap <b>None is right</b>. If you are not sure, choose none: a missing sound is better than a wrong one.<br><a href="https://www.spelfabet.com.au/2018/05/phonemes-are-sounds-and-articulatory-gestures/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:12px 0;font-weight:700">🎧 How should it sound? Open the example videos and compare</a>',
   noteW:'A word counts as good unless you tap <b>Bad</b>. Please listen to the orange ones first. Tap Bad if the word is unclear or does not sound Australian.',
   as:x=>`as in "${x}"`, same:'same sound', none:'None is right', pick:'Choose', picked:'Chosen', no:'no clip', listen:'Please listen to this one', auto:'Automatic check', saved:'Your choices are saved.', nosave:'This browser cannot keep your choices. Finish before you close the page.', noplay:'This clip did not play.', done:'reading-sounds.json is saved.', sum:(s,w)=>`${s} letter sounds (with twins) and ${w} words are in the file.` };
 const TR={ title:'Little Learners · Ses dinleme', sounds:'Sesler', words:'Kelimeler', heard:'Kelimeler dinlenen', bad:'Kötü', all:'▶ Hepsini sırayla çal', flagged:'▶ Sadece turuncuları çal', stop:'■ Durdur', save:'Seçimleri kaydet', finish:'Bitti, dosyayı kaydet', share:'Paylaş',
