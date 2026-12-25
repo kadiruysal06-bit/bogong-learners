@@ -9,7 +9,8 @@
 //          --voice auto | cloud:<voice name> | gemini:<voice name>
 //
 // Key: GEMINI_API_KEY from the environment, or from a git-ignored .env file next to index.html.
-// The key is sent only in a request header to Google. It is never printed, saved or written into a file.
+// TTS_API_KEY (same places): a standard Google Cloud key for Cloud Text-to-Speech, which refuses AI Studio keys.
+// The keys are sent only in a request header to Google. It is never printed, saved or written into a file.
 // Everything Google returns is cached in voices-work/cache, so a second run (or a run that stopped halfway)
 // does not pay again. Needs Node 18+ and ffmpeg.
 import fs from 'node:fs';
@@ -50,19 +51,21 @@ const mkdir = (d) => fs.mkdirSync(d, { recursive: true });
 const writeJson = (f, o) => { mkdir(path.dirname(f)); fs.writeFileSync(f, JSON.stringify(o, null, 1)); };
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 
-function loadKey() {
-  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
+function loadKey(name) {
+  if (process.env[name]) return process.env[name].trim();
   const envFile = path.join(ROOT, '.env');
   if (fs.existsSync(envFile)) {
     for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
-      const m = line.match(/^\s*GEMINI_API_KEY\s*=\s*["']?([^"'\s]+)["']?\s*$/);
-      if (m) return m[1];
+      const m = line.match(/^\s*([A-Z_]+)\s*=\s*["']?([^"'\s]+)["']?\s*$/);
+      if (m && m[1] === name) return m[2];
     }
   }
   return '';
 }
-const KEY = FAKE ? '' : loadKey();
-const hide = (s) => KEY ? String(s).split(KEY).join('[key]') : String(s);
+const KEY = FAKE ? '' : loadKey('GEMINI_API_KEY');
+// Cloud Text-to-Speech refuses AI Studio keys (401), so it needs its own standard key from the Google Cloud console.
+const TTS_KEY = FAKE ? '' : (loadKey('TTS_API_KEY') || KEY);
+const hide = (s) => [KEY, TTS_KEY].filter(Boolean).reduce((t, k) => t.split(k).join('[key]'), String(s));
 
 // ---------- cache and money ----------
 const CACHE = path.join(OUT, 'cache');
@@ -97,7 +100,7 @@ async function api(url, body, method = 'POST') {
     lastCall = Date.now();
     let res, text;
     try {
-      res = await fetch(url, { method, headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+      res = await fetch(url, { method, headers: { 'x-goog-api-key': url.startsWith(TTS) ? TTS_KEY : KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
       text = await res.text();
     } catch (e) {
       if (attempt < 6) { await sleep(2000 * attempt); continue; }

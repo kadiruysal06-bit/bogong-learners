@@ -93,3 +93,6 @@ Needs Node 18+, ffmpeg, and `GEMINI_API_KEY` in the environment or in a `.env` f
 Double-click `Sesleri-Uret.cmd`: it installs Node and ffmpeg if needed, asks for the key, checks Google, runs the trial,
 asks, makes everything and leaves `SONUC-review.html`. That one file holds every clip, so it is all that has to be sent back.
 review.html is in English and Turkish (button at the top), because the person who approves the sounds speaks Australian English.
+
+Two keys: `GEMINI_API_KEY` (AI Studio) and `TTS_API_KEY` (a standard key from Google Cloud console > Credentials, not bound to a
+service account, with Cloud Text-to-Speech API enabled). Cloud TTS answers 401 "API keys are not supported" to AI Studio keys.
