@@ -1561,26 +1561,36 @@ function rdClearTimers(){ RD.gen=(RD.gen||0)+1; RD.timers.forEach(clearTimeout);
 /* a result that belongs to a game the child has already left never arrives */
 function rdGuard(p){ const g=RD.gen; return p.then(v=>g===RD.gen?v:new Promise(()=>{})); }
 /* Recorded clips play through Web Audio: iPhone and iPad refuse to start new <audio> elements
-   from a timer, and clips may overlap while the finger slides along the train. */
+   from a timer. Only one voice at a time: a new clip stops the clip and the computer voice before it. */
 const _clips={}; let _live=[];
 function rdCtx(){ try{ rdAC=rdAC||new (window.AudioContext||window.webkitAudioContext)(); if(rdAC.state!=='running'&&rdAC.resume) rdAC.resume(); }catch(e){} return rdAC; }
 ['pointerdown','touchend'].forEach(ev=>window.addEventListener(ev,()=>{ const c=rdCtx(); if(c&&!rdCtx.ok){ try{ const b=c.createBufferSource(); b.buffer=c.createBuffer(1,1,22050); b.connect(c.destination); b.start(0); rdCtx.ok=true; }catch(e){} } },true));
 function rdStopClips(){ _live.forEach(n=>{ try{ n.stop(); }catch(e){} }); _live=[]; }
-async function rdClip(key){
-  const src=EMBED[key]; if(!src||!soundOn) return false; const c=rdCtx(); if(!c) return false;
-  let hit=_clips[key];
+async function rdBuf(key){
+  const src=EMBED[key], c=rdCtx(); if(!src||!c) return null; let hit=_clips[key];
   if(!hit||hit.src!==src){ const bin=atob(src.slice(src.indexOf(',')+1)); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
     const buf=await new Promise((ok,no)=>{ const p=c.decodeAudioData(u.buffer,ok,no); if(p&&p.then) p.then(ok,no); }); hit=_clips[key]={src,buf}; }
-  const n=c.createBufferSource(); n.buffer=hit.buf; n.connect(c.destination); n.start(); _live.push(n);
-  await new Promise(r=>{ const end=()=>{ _live=_live.filter(x=>x!==n); r(); }; n.onended=end; setTimeout(end,hit.buf.duration*1000+250); });
+  return hit;
+}
+/* get the clips of a question ready, so the first slide has no delay */
+function rdWarm(keys){ keys.forEach(k=>{ if(EMBED[k]) rdBuf(k).catch(()=>{}); }); }
+function rdHush(){ RD.sayTok=(RD.sayTok||0)+1; rdStopClips(); try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+async function rdClip(key,max){
+  const src=EMBED[key]; if(!src||!soundOn) return false; const c=rdCtx(); if(!c) return false;
+  const gen=RD.gen, hit=await rdBuf(key); if(!hit) return false; if(gen!==RD.gen) return true;
+  const n=c.createBufferSource(); n.buffer=hit.buf; const len=Math.min(hit.buf.duration,max||99), g=c.createGain(); n.connect(g); g.connect(c.destination);
+  rdStopClips(); try{ if('speechSynthesis' in window&&speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){}
+  if(len<hit.buf.duration){ const t=c.currentTime; g.gain.setValueAtTime(1,t+len-.06); g.gain.linearRampToValueAtTime(0,t+len); }
+  n.start(); if(len<hit.buf.duration) n.stop(c.currentTime+len); _live.push(n);
+  await new Promise(r=>{ const end=()=>{ _live=_live.filter(x=>x!==n); r(); }; n.onended=end; setTimeout(end,len*1000+250); });
   return true;
 }
-function rdPlay(key,spoken){ return EMBED[key]?rdClip(key).catch(()=>false).then(ok=>ok||playSound(key,spoken)):playSound(key,spoken); }
+function rdPlay(key,spoken,max){ return EMBED[key]?rdClip(key,max).catch(()=>false).then(ok=>ok||playSound(key,spoken)):playSound(key,spoken); }
 function rdMissing(key){ if(key.startsWith('snd_')) RD.missing.add(key.slice(4)); }
 /* A single sound (phoneme). Never spoken by the computer voice: if no recording exists
    it stays silent and is listed as missing in the teacher screen. */
-function rdPh(id){ if(!soundOn) return rdGuard(rdWait(380).then(()=>true));
-  return rdGuard(rdPlay('snd_'+id).then(ok=>{ if(!ok){ RD.missing.add(id); return rdWait(380).then(()=>false); } RD.missing.delete(id); return true; })); }
+function rdPh(id,max){ if(!soundOn) return rdGuard(rdWait(380).then(()=>true));
+  return rdGuard(rdPlay('snd_'+id,undefined,max).then(ok=>{ if(!ok){ RD.missing.add(id); return rdWait(380).then(()=>false); } RD.missing.delete(id); return true; })); }
 /* A whole word: the recording if there is one, otherwise the en-AU practice voice. */
 function rdSayWord(w){ return rdGuard(rdPlay('word_'+w.toLowerCase(), w).then(ok=>ok?true:rdWait(900).then(()=>false))); }
 function rdSpeakSeq(parts,onEach,gap){
@@ -1589,7 +1599,7 @@ function rdSpeakSeq(parts,onEach,gap){
     const step=()=>{ if(i>=parts.length){ res(); return; } const k=i++; if(onEach) onEach(k);
       let done=false; const nx=()=>{ if(done) return; done=true; rdLater(step,gap); };
       if(useVoice&&soundOn&&'speechSynthesis' in window){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(parts[k]); u.lang='en-AU'; u.rate=.8; u.pitch=1.1; u.onend=nx; u.onerror=nx; speechSynthesis.speak(u); }catch(e){} }
-      rdLater(nx,1100); };
+      rdLater(nx,Math.max(1100,600+parts[k].length*120)); };
     step(); });
 }
 let rdAC=null;
@@ -1613,7 +1623,8 @@ function rdPush(game,w){ const h=RD.hist[game]=RD.hist[game]||[]; h.push(w); if(
 function rdHist(game){ return RD.hist[game]||[]; }
 function rdArrange(right,wrong){ const pos=RD.posBag(); const out=wrong.slice(0,2); out.splice(Math.min(pos,out.length),0,right); return out; }
 function rdLock(box){ box.classList.add('locked'); }
-function rdWrong(btn,miss){ btn.classList.add('bad'); playSound(miss>=2?'awwman':'aww'); rdLater(()=>btn.classList.remove('bad'),420); }
+function rdWrong(btn,miss){ btn.classList.add('bad'); rdLater(()=>btn.classList.remove('bad'),420);
+  rdHush(); return rdGuard(Promise.race([playSound(miss>=2?'awwman':'aww'),rdWait(2500)]).then(()=>rdWait(250))); } /* done when the "aww" is over */
 
 /* ---------- Reading: rounds (5 questions, no timer, no lives) ---------- */
 const RD_GAME_EL={hunt:'rdHunt',train:'rdTrain',build:'rdBuild',read:'rdRead',clap:'rdClap',tricky:'rdTrickyGame'};
@@ -1644,18 +1655,20 @@ function rdHuntQ(){
   el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="prompt">${cue?(atEnd?'Which sound is at the <b>end</b>?':'Which sound is at the <b>start</b>?'):'Which letter makes this sound?'}</div>
     <button class="rd-speaker" id="rdHuntSpk" aria-label="Hear the sound">🔊<span class="miss"></span></button></div>
     <div class="rd-low"><div class="rd-choices" id="rdHuntCh"></div></div>`+rdDoneHTML();
-  const spk=rd$('rdHuntSpk'); const say=()=>{ spk.classList.remove('pulse'); void spk.offsetWidth; spk.classList.add('pulse');
-    if(cue){ const ask=atEnd?'What sound is at the end of':'What sound is at the start of', ck='word_'+cue;
-      if(EMBED[ck]) rdGuard(rdSpeakSeq([ask],null,120).then(()=>rdPlay(ck,cue))); else rdGuard(rdSpeakSeq([ask,cue],null,120)); return; }
-    rdPh(target.id); };
-  spk.onclick=say;
+  /* first the question, then (after it has ended) the sound */
+  const spk=rd$('rdHuntSpk'); const say=async full=>{ rdHush(); const tok=RD.sayTok, old=()=>tok!==RD.sayTok;
+    const ask=cue?(atEnd?'What sound is at the end of':'What sound is at the start of'):'Which letter makes this sound?';
+    if(cue||full===true){ await rdGuard(rdSpeakSeq([ask],null,cue?250:500)); if(old()) return; }
+    spk.classList.remove('pulse'); void spk.offsetWidth; spk.classList.add('pulse');
+    if(cue) await rdSayWord(cue); else await rdPh(id0); };
+  spk.onclick=()=>say();
   const box=rd$('rdHuntCh'); let miss=0, locked=false;
   ids.forEach(id=>{ const b=document.createElement('button'); b.className='rd-choice letter'; b.innerHTML=rdGr(id); b.dataset.ok=(id===target.id);
     b.onclick=()=>{ if(locked) return;
-      if(id===target.id){ locked=true; rdGood(b,box); if(!cue) rdPh(id); rdLater(celebrate,350); rdLater(rdNext,1500); }
-      else{ miss++; rdWrong(b,miss); rdLater(say,700); if(miss>=2) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
+      if(id===target.id){ locked=true; rdHush(); rdGood(b,box); (cue?rdWait(200):rdPh(id)).then(()=>{ celebrate(); rdLater(rdNext,1500); }); }
+      else{ miss++; const m=miss; rdWrong(b,miss).then(()=>{ if(!locked&&m===miss) say(); }); if(miss>=2) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
     box.appendChild(b); });
-  rdLater(say,450);
+  rdWarm(['snd_'+id0,'word_'+cue]); rdLater(()=>say(RD.round.q===0),450);
 }
 
 /* B: Sound Train — one carriage per sound; slide along the track to join the sounds */
@@ -1671,20 +1684,27 @@ function rdTrainQ(){
     <div class="rd-low" id="rdTrainLow"><div class="rd-track" id="rdTrack"><div class="fill"></div><div class="rail"></div><div class="knob">👆</div></div></div>`+rdDoneHTML();
   const cars=[...el.querySelectorAll('.rd-car')]; const tapped=new Set();
   const light=(i,on)=>cars[i].classList.toggle('lit',on);
-  cars.forEach((c,i)=>{ c.onclick=()=>{ c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); light(i,true); rdPh(word.g[i]).then(()=>light(i,false));
+  cars.forEach((c,i)=>{ c.onclick=()=>{ c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); if(busy||finished) return; cars.forEach((x,k)=>light(k,k===i)); rdPh(word.g[i]).then(()=>light(i,false));
     tapped.add(i); if(tapped.size===n) rd$('rdTrack').classList.add('hint'); }; });
   const track=rd$('rdTrack'), knob=track.querySelector('.knob'), fill=track.querySelector('.fill');
-  let dragging=false, passed=-1, finished=false;
+  /* The train stops at every carriage until its sound has been heard, however fast the finger goes:
+     the sounds always come one by one and in order, and the whole word only after the last one. */
+  let dragging=false, passed=-1, finished=false, busy=false, want=0;
   const thr=i=>0.08+(i+0.5)/n*0.78;
-  const setP=p=>{ p=Math.max(0,Math.min(1,p)); const w=track.clientWidth-knob.offsetWidth*0.8; knob.style.left=(p*w)+'px'; fill.style.width=(p*100)+'%';
-    while(passed+1<n && p>=thr(passed+1)){ passed++; const k=passed; light(k,true); rdPh(word.g[k]); rdLater(()=>light(k,false),600); }
-    while(passed>=0 && p<thr(passed)-0.04){ passed--; }
-    if(p>=0.97 && !finished){ finished=true; dragging=false; blended(); } };
+  const show=p=>{ const w=track.clientWidth-knob.offsetWidth*0.8; knob.style.left=(p*w)+'px'; fill.style.width=(p*100)+'%'; };
+  const setP=p=>{ if(finished) return; want=Math.max(0,Math.min(1,p));
+    while(!busy&&passed>=0&&want<thr(passed)-0.04) passed--;
+    if(busy){ show(Math.min(want,passed+1<n?thr(passed+1)-0.02:0.96)); return; }
+    if(passed+1<n&&want>=thr(passed+1)){ const k=++passed; busy=true; show(thr(k)); cars.forEach((c,i)=>light(i,i===k));
+      Promise.all([rdPh(word.g[k],0.75),rdWait(430)]).then(()=>rdWait(90)).then(()=>{ light(k,false); busy=false; setP(want); }); return; }
+    show(want);
+    if(want>=0.97){ finished=true; dragging=false; blended(); } };
   const pFrom=e=>{ const r=track.getBoundingClientRect(); return (e.clientX-r.left-knob.offsetWidth*0.4)/(r.width-knob.offsetWidth*0.8); };
   track.addEventListener('pointerdown',e=>{ if(finished) return; dragging=true; track.classList.remove('hint'); try{ track.setPointerCapture(e.pointerId); }catch(_){} setP(pFrom(e)); });
   track.addEventListener('pointermove',e=>{ if(dragging) setP(pFrom(e)); });
   const up=()=>{ dragging=false; }; track.addEventListener('pointerup',up); track.addEventListener('pointercancel',up);
-  rdLater(()=>{ if(!finished) track.classList.add('hint'); },5000);
+  rdWarm(word.g.map(g=>'snd_'+g).concat('word_'+word.w));
+  rdLater(()=>{ if(!finished&&passed<0) track.classList.add('hint'); },5000);
   /* tapping the engine slides along by itself (a model for the class) */
   const auto=()=>{ if(finished) return; let p=0; const tick=()=>{ if(finished) return; p+=0.02; setP(p); if(p<1) rdLater(tick,40); }; tick(); };
   rd$('rdEngine').onclick=auto;
@@ -1698,8 +1718,8 @@ function rdTrainQ(){
     opts.forEach(o=>{ const b=document.createElement('button'); b.className='rd-choice pic'; b.innerHTML=rdPicOf(o.w); b.dataset.ok=(o.w===word.w);
       b.onclick=async ()=>{ if(locked) return;
         if(o.w===word.w){ locked=true; rdGood(b,box); celebrate(); rdLater(rdNext,1500); }
-        else{ miss++; rdWrong(b,miss);
-          if(miss>=2){ await rdWait(500); for(let i=0;i<n;i++){ light(i,true); await rdPh(word.g[i]); light(i,false); } await rdSayWord(word.w); box.querySelector('[data-ok="true"]').classList.add('hint'); } } };
+        else{ miss++; const w=rdWrong(b,miss);
+          if(miss>=2){ locked=true; await w; for(let i=0;i<n;i++){ light(i,true); await rdPh(word.g[i]); light(i,false); } await rdSayWord(word.w); locked=false; box.querySelector('[data-ok="true"]').classList.add('hint'); } } };
       box.appendChild(b); });
   }
 }
@@ -1715,8 +1735,8 @@ function rdReadQ(){
   opts.forEach(o=>{ const b=document.createElement('button'); b.className='rd-choice pic'; b.innerHTML=rdPicOf(o.w); b.dataset.ok=(o.w===word.w);
     b.onclick=async ()=>{ if(locked) return;
       if(o.w===word.w){ locked=true; rdGood(b,box); await rdSayWord(word.w); celebrate(); rdLater(rdNext,1400); }
-      else{ miss++; rdWrong(b,miss);
-        if(miss===2){ locked=true; await rdWait(500); await rdBreakInto(rd$('rdReadWord'),word); locked=false; }
+      else{ miss++; const w=rdWrong(b,miss);
+        if(miss===2){ locked=true; await w; await rdBreakInto(rd$('rdReadWord'),word); locked=false; }
         if(miss>=3) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
     box.appendChild(b); });
 }
@@ -1734,10 +1754,10 @@ function rdBuildQ(){
   const clearHints=()=>el.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
   const hint=()=>{ clearHints(); const i=boxes.findIndex(b=>!b.classList.contains('filled')); if(i<0) return; boxes[i].classList.add('hint');
     const t=[...el.querySelectorAll('.rd-tile:not(.used)')].find(t=>t.dataset.g===word.g[i]); if(t) t.classList.add('hint'); };
-  const place=(t,i)=>{ const b=boxes[i]; b.classList.add('filled'); b.innerHTML=rdGr(word.g[i]); t.classList.add('used'); t.style.transform=''; filled++; clearHints(); rdPh(word.g[i]);
-    if(filled===word.g.length){ busy=true; rdLater(async ()=>{ boxes.forEach(x=>x.classList.add('over')); await rdSayWord(word.w); boxes.forEach(x=>x.classList.remove('over')); celebrate(); rdLater(rdNext,1400); },500); } };
-  const wrong=t=>{ miss++; t.style.transform=''; playSound(miss>=2?'awwman':'aww');
-    if(miss===2){ busy=true; rdLater(async ()=>{ for(let i=0;i<boxes.length;i++){ boxes[i].classList.add('over'); await rdPh(word.g[i]); boxes[i].classList.remove('over'); } busy=false; hint(); },500); }
+  const place=(t,i)=>{ const b=boxes[i]; b.classList.add('filled'); b.innerHTML=rdGr(word.g[i]); t.classList.add('used'); t.style.transform=''; filled++; clearHints(); const said=rdPh(word.g[i]);
+    if(filled===word.g.length){ busy=true; said.then(()=>rdWait(250)).then(async ()=>{ boxes.forEach(x=>x.classList.add('over')); await rdSayWord(word.w); boxes.forEach(x=>x.classList.remove('over')); celebrate(); rdLater(rdNext,1400); }); } };
+  const wrong=t=>{ miss++; t.style.transform=''; const aww=rdWrong(t,miss);
+    if(miss===2){ busy=true; aww.then(async ()=>{ for(let i=0;i<boxes.length;i++){ boxes[i].classList.add('over'); await rdPh(word.g[i]); boxes[i].classList.remove('over'); } busy=false; hint(); }); }
     else if(miss>2) hint(); };
   el.querySelectorAll('.rd-tile').forEach(t=>{
     let sx=0, sy=0, moved=false, on=false;
