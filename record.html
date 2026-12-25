@@ -91,13 +91,14 @@ function encodeWav(x,rate){ const buf=new ArrayBuffer(44+x.length*2), v=new Data
   for(let i=0;i<x.length;i++){ const s=Math.max(-1,Math.min(1,x[i])); v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true); }
   return new Uint8Array(buf); }
 function toBase64(bytes){ let s=''; const CH=0x8000; for(let i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH)); return btoa(s); }
-function soundsFile(map){ return JSON.stringify({format:'little-learners-sounds',version:1,sounds:map}); }
+function soundsFile(map,bad){ const o={format:'little-learners-sounds',version:1,sounds:map}; const b=(bad||[]).filter(k=>!map[k]); if(b.length) o.bad=b; return JSON.stringify(o); }
+function readBad(text){ try{ const o=JSON.parse(text); return Array.isArray(o&&o.bad)?o.bad.filter(k=>/^(snd|word)_[a-z0-9]+$/.test(k)):[]; }catch(e){ return []; } }
 function readSoundsFile(text){ const o=JSON.parse(text); const src=o&&o.sounds?o.sounds:o; const out={};
   Object.keys(src||{}).forEach(k=>{ const v=src[k]; if(/^(snd|word)_[a-z0-9]+$/.test(k)&&typeof v==='string'&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/.test(v)) out[k]=v; }); return out; }
 /*PURE-END*/
 
 const RATE=22050;
-let tab='snd', rec={}, recording=null;
+let tab='snd', rec={}, recording=null, bad=[];
 const $=id=>document.getElementById(id);
 function db(){ return new Promise((res,rej)=>{ if(!('indexedDB' in window)) return rej(); const r=indexedDB.open('ll-recorder',1); r.onupgradeneeded=()=>r.result.createObjectStore('rec'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function store(){ try{ const d=await db(); d.transaction('rec','readwrite').objectStore('rec').put(rec,'all'); }catch(e){} }
@@ -136,13 +137,13 @@ async function toggle(it,btn){
     }catch(e){ $('msg').textContent='Could not read that recording. Please try again.'; } };
   mr.start();
 }
-function fileBlob(){ return new Blob([soundsFile(rec)],{type:'application/json'}); }
+function fileBlob(){ return new Blob([soundsFile(rec,bad)],{type:'application/json'}); }
 $('save').onclick=()=>{ if(!Object.keys(rec).length){ $('msg').textContent='Nothing recorded yet.'; return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(fileBlob()); a.download='reading-sounds.json'; document.body.appendChild(a); a.click(); a.remove();
   $('msg').textContent='Saved reading-sounds.json. Add it in the game: Reading → hold 🍎 for 3 seconds → Add sounds file.'; };
 if(navigator.canShare&&window.File){ try{ const f=new File(['{}'],'x.json',{type:'application/json'}); if(navigator.canShare({files:[f]})){ $('share').style.display='';
   $('share').onclick=()=>navigator.share({files:[new File([fileBlob()],'reading-sounds.json',{type:'application/json'})],title:'Little Learners sounds'}).catch(()=>{}); } }catch(e){} }
-$('open').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const m=readSoundsFile(r.result); Object.assign(rec,m); store(); render(); $('msg').textContent='Opened '+Object.keys(m).length+' recordings.'; }catch(err){ $('msg').textContent='That is not a sounds file.'; } }; r.readAsText(f); e.target.value=''; };
+$('open').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const m=readSoundsFile(r.result); Object.assign(rec,m); bad=[...new Set(bad.concat(readBad(r.result)))]; store(); render(); $('msg').textContent='Opened '+Object.keys(m).length+' recordings.'; }catch(err){ $('msg').textContent='That is not a sounds file.'; } }; r.readAsText(f); e.target.value=''; };
 $('tabS').onclick=()=>{ tab='snd'; $('tabS').classList.add('on'); $('tabW').classList.remove('on'); render(); };
 $('tabW').onclick=()=>{ tab='word'; $('tabW').classList.add('on'); $('tabS').classList.remove('on'); render(); };
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)) $('noMic').style.display='';

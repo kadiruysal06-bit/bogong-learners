@@ -49,7 +49,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
         const bad=ch.find(c=>c.dataset.ok!=='true'); if(bad) bad.click(); await sleep(50);
         const ok=el.querySelector('[data-ok="true"]'); ok.click(); await sleep(g==='read'?2500:1600);
       }
-      const done=el.querySelector('.rd-done');
+      const done=w.document.getElementById(E("RD_GAME_EL")[g]).querySelector('.rd-done');
       if(!done||!done.classList.contains('show')) errors.push(`${g} step${step}: round did not finish`);
     }
   }

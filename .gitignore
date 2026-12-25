@@ -1,0 +1,4 @@
+.env
+.env.*
+voices-work/
+node_modules/

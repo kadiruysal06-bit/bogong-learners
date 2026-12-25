@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Learners · Ses dinleme</title>
+<style>
+  :root{ --bg:#fff8e7; --card:#ffffff; --ink:#2d2a26; --muted:#6f6a62; --sun:#ffc93c; --sky:#4fb3ff; --leaf:#3ccf7a; --berry:#ff6b6b; --line:#efe3c6; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#fff3c9 0,#fff8e7 220px,#f2fbff 100%); min-height:100vh; padding-bottom:120px; }
+  header{ position:sticky; top:0; z-index:5; background:rgba(255,248,231,.96); backdrop-filter:blur(6px); border-bottom:2px solid var(--line); padding:10px 14px 8px; }
+  h1{ font-size:20px; margin:0 0 6px; }
+  .prog{ display:flex; gap:8px; flex-wrap:wrap; font-size:15px; color:var(--muted); }
+  .prog b{ color:var(--ink); }
+  .bar{ height:8px; border-radius:8px; background:#f1e6c8; overflow:hidden; margin:6px 0 8px; }
+  .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--leaf),var(--sky)); transition:width .3s; }
+  .tabs{ display:flex; gap:8px; }
+  button{ font:inherit; min-height:48px; min-width:48px; border-radius:14px; border:2px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; cursor:pointer; }
+  button:active{ transform:scale(.97); }
+  .tabs button{ flex:1; font-weight:700; }
+  .tabs button.on{ background:var(--sun); border-color:#f2b500; }
+  main{ padding:12px; max-width:760px; margin:0 auto; }
+  .note{ background:#fff; border:2px dashed var(--line); border-radius:16px; padding:12px 14px; color:var(--muted); margin-bottom:12px; }
+  .card{ background:var(--card); border:2px solid var(--line); border-radius:18px; padding:12px; margin-bottom:12px; box-shadow:0 2px 0 #f3e9cf; }
+  .card.done{ border-color:var(--leaf); }
+  .card.none{ border-color:var(--berry); }
+  .top{ display:flex; align-items:center; gap:12px; }
+  .g{ font-size:44px; font-weight:800; min-width:72px; height:72px; border-radius:16px; background:#eaf6ff; display:flex; align-items:center; justify-content:center; }
+  .info b{ font-size:18px; }
+  .info small{ display:block; color:var(--muted); }
+  .cands{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .cand{ display:flex; flex-direction:column; gap:6px; }
+  .cand .play{ font-size:22px; font-weight:800; background:#eaf6ff; border-color:#bfe3ff; }
+  .cand .play.lit{ background:var(--sky); color:#fff; }
+  .cand .pick{ font-size:15px; }
+  .cand .pick.on{ background:var(--leaf); border-color:#22a85c; color:#fff; font-weight:700; }
+  .cand .how{ font-size:12px; color:var(--muted); text-align:center; min-height:2.4em; }
+  .cand.miss .play{ opacity:.35; }
+  .nonebtn{ width:100%; margin-top:8px; }
+  .nonebtn.on{ background:var(--berry); border-color:#e24c4c; color:#fff; font-weight:700; }
+  .row{ display:flex; align-items:center; gap:8px; background:var(--card); border:2px solid var(--line); border-radius:16px; padding:8px 10px; margin-bottom:8px; }
+  .row.flag{ border-color:#ffb347; background:#fff6ea; }
+  .row.lit{ border-color:var(--sky); box-shadow:0 0 0 3px #bfe3ff; }
+  .row.bad{ background:#fff0f0; border-color:var(--berry); }
+  .row .w{ flex:1; font-size:22px; font-weight:700; }
+  .row .w small{ display:block; font-size:13px; font-weight:400; color:#a05a00; }
+  .row .heard{ font-size:13px; color:var(--leaf); }
+  .row .badbtn.on{ background:var(--berry); border-color:#e24c4c; color:#fff; font-weight:700; }
+  .tools{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  footer{ position:fixed; left:0; right:0; bottom:0; z-index:6; background:rgba(255,255,255,.97); border-top:2px solid var(--line); padding:8px 10px calc(8px + env(safe-area-inset-bottom)); display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  footer button{ flex:1; max-width:260px; font-weight:700; }
+  #finish{ background:var(--leaf); border-color:#22a85c; color:#fff; }
+  #toast{ position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:#2d2a26; color:#fff; padding:10px 16px; border-radius:14px; font-size:15px; opacity:0; transition:opacity .25s; pointer-events:none; max-width:90vw; text-align:center; z-index:9; }
+  #toast.show{ opacity:.94; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Little Learners · Ses dinleme</h1>
+  <div class="prog"><span>Sesler: <b id="pS">0 / 0</b></span><span>·</span><span>Kelimeler dinlenen: <b id="pW">0 / 0</b></span><span>·</span><span>Kötü: <b id="pB">0</b></span></div>
+  <div class="bar"><i id="pBar"></i></div>
+  <div class="tabs"><button id="tabS" class="on">Sesler</button><button id="tabW">Kelimeler</button></div>
+</header>
+<main>
+  <div id="empty" class="note hidden">Bu sayfada henüz ses yok. Önce <b>tools/make-voices.mjs</b> çalıştırılmalı; o, sesleri bu sayfanın içine koyar.</div>
+  <section id="secS">
+    <div class="note">Her sesi A, B, C, D düğmeleriyle dinle. Doğru olanın altındaki <b>Bunu seç</b>'e bas. Hiçbiri doğru değilse <b>Hiçbiri olmadı</b>. Emin değilsen seçme: eksik ses, yanlış sesten iyidir. Bu sesler sonra record.html ile kaydedilebilir.</div>
+    <div id="listS"></div>
+  </section>
+  <section id="secW" class="hidden">
+    <div class="note">Kelimeler, <b>Kötü</b> diye işaretlemedikçe iyi sayılır. Turuncu olanları otomatik kontrol beğenmedi ya da bir kişinin dinlemesi gerekiyor; onlar en üstte.</div>
+    <div class="tools"><button id="playAll">▶ Hepsini sırayla çal</button><button id="playFlag">▶ Sadece turuncuları çal</button><button id="stopAll" class="hidden">■ Durdur</button></div>
+    <div id="listW"></div>
+  </section>
+</main>
+<footer>
+  <button id="saveSel">Seçimleri kaydet</button>
+  <button id="finish">Bitti, dosyayı kaydet</button>
+  <button id="share" class="hidden">Paylaş</button>
+</footer>
+<div id="toast"></div>
+<script>
+/*REVIEW-DATA-START*/const REVIEW={"made":"","fake":false,"voice":"","sounds":[],"words":[]};/*REVIEW-DATA-END*/
+
+/*PURE-START*/
+// state: { snd: {snd_s:'A'|'none'}, bad: {word_cat:true}, heard: {word_cat:1} }
+function reviewProgress(R,st){
+  const s=R.sounds.filter(x=>st.snd[x.key]).length, w=R.words.filter(x=>st.heard[x.key]).length, b=R.words.filter(x=>st.bad[x.key]).length;
+  return { soundsDone:s, soundsAll:R.sounds.length, heard:w, wordsAll:R.words.length, bad:b,
+    share: (R.sounds.length+R.words.length) ? (s+w)/(R.sounds.length+R.words.length) : 0 };
+}
+// The file for record.html and the game: ONLY chosen sounds (copied to their twins) and words not marked bad.
+// "bad" lists the words marked Kötü, so tools/embed-sounds.mjs can take them out of index.html too.
+function reviewOutput(R,st){
+  const sounds={}, bad=[];
+  for(const s of R.sounds){ const pick=st.snd[s.key]; if(!pick||pick==='none') continue;
+    const c=s.cands.find(c=>c.label===pick); if(!c) continue;
+    sounds[s.key]=c.data; for(const t of (s.twins||[])) sounds[t]=c.data; }
+  for(const w of R.words){ if(st.bad[w.key]) bad.push(w.key); else sounds[w.key]=w.data; }
+  return { format:'little-learners-sounds', version:1, sounds, bad };
+}
+/*PURE-END*/
+
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ll_review_v1_'+(REVIEW.made||'x');
+let st={snd:{},bad:{},heard:{}};
+try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.snd) st=Object.assign(st,s); }catch(e){}
+function save(quiet){ try{ localStorage.setItem(KEY,JSON.stringify(st)); if(!quiet) toast('Seçimler kaydedildi.'); return true; }catch(e){ if(!quiet) toast('Bu tarayıcı seçimleri saklayamadı. Sayfayı kapatmadan bitir.'); return false; } }
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600); }
+
+// ---------- sound (Web Audio, unlocked by the first tap for iOS Safari) ----------
+let ac=null, cur=null; const bufs={};
+function ctx(){ if(!ac){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C();
+  try{ const b=ac.createBuffer(1,1,22050), n=ac.createBufferSource(); n.buffer=b; n.connect(ac.destination); n.start(0); }catch(e){} }
+  if(ac.state==='suspended'&&ac.resume) ac.resume(); return ac; }
+['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,()=>ctx(),{capture:true,passive:true}));
+function decodeData(c,url){ if(bufs[url]) return Promise.resolve(bufs[url]);
+  const bin=atob(url.slice(url.indexOf(',')+1)); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return new Promise((ok,no)=>{ const p=c.decodeAudioData(u.buffer,ok,no); if(p&&p.then) p.then(ok,no); }).then(b=>(bufs[url]=b)); }
+function stop(){ if(cur){ try{ cur.onended=null; cur.stop(); }catch(e){} cur=null; } }
+function play(url){ const c=ctx(); if(!c||!url) return Promise.resolve(false); stop();
+  return decodeData(c,url).then(b=>new Promise(res=>{ const n=c.createBufferSource(); n.buffer=b; n.connect(c.destination); cur=n;
+    let done=false; const end=()=>{ if(done) return; done=true; if(cur===n) cur=null; res(true); };
+    n.onended=end; setTimeout(end,b.duration*1000+300); n.start(0); })).catch(()=>{ toast('Bu ses çalınamadı.'); return false; }); }
+
+// ---------- drawing ----------
+function progress(){ const p=reviewProgress(REVIEW,st);
+  $('pS').textContent=p.soundsDone+' / '+p.soundsAll; $('pW').textContent=p.heard+' / '+p.wordsAll; $('pB').textContent=p.bad;
+  $('pBar').style.width=Math.round(p.share*100)+'%'; }
+function drawSounds(){ const list=$('listS'); list.innerHTML='';
+  REVIEW.sounds.forEach(s=>{ const pick=st.snd[s.key]; const card=document.createElement('div');
+    card.className='card'+(pick==='none'?' none':pick?' done':''); card.dataset.key=s.key;
+    const twins=(s.twins||[]).map(t=>t.replace('snd_','')).join(', ');
+    card.innerHTML=`<div class="top"><div class="g">${esc(s.text)}</div><div class="info"><b>"${esc(s.ex)}" kelimesindeki gibi</b><small>${esc(s.tr)}</small><small>${esc(s.tip)}${twins?' · aynı ses: '+twins:''}</small></div></div><div class="cands"></div>
+      <button class="nonebtn${pick==='none'?' on':''}">Hiçbiri olmadı</button>`;
+    const box=card.querySelector('.cands');
+    ['A','B','C','D'].forEach(L=>{ const c=s.cands.find(x=>x.label===L); const d=document.createElement('div'); d.className='cand'+(c?'':' miss');
+      d.innerHTML=`<button class="play" ${c?'':'disabled'} aria-label="${L} dinle">▶ ${L}</button><button class="pick${pick===L?' on':''}" ${c?'':'disabled'}>${pick===L?'Seçildi':'Bunu seç'}</button><div class="how">${c?esc(c.how):'aday yok'}</div>`;
+      if(c){ const pb=d.querySelector('.play'); pb.onclick=async()=>{ pb.classList.add('lit'); await play(c.data); pb.classList.remove('lit'); };
+        d.querySelector('.pick').onclick=()=>{ st.snd[s.key]=(st.snd[s.key]===L?undefined:L); if(!st.snd[s.key]) delete st.snd[s.key]; save(true); drawSounds(); progress(); }; }
+      box.appendChild(d); });
+    card.querySelector('.nonebtn').onclick=()=>{ if(st.snd[s.key]==='none') delete st.snd[s.key]; else st.snd[s.key]='none'; save(true); drawSounds(); progress(); };
+    list.appendChild(card); });
+}
+function drawWords(){ const list=$('listW'); list.innerHTML='';
+  REVIEW.words.forEach(w=>{ const r=document.createElement('div'); r.className='row'+(w.flag?' flag':'')+(st.bad[w.key]?' bad':''); r.dataset.key=w.key;
+    r.innerHTML=`<div class="w">${esc(w.text)}${w.flag?`<small>${esc(w.flag)}</small>`:''}</div><span class="heard">${st.heard[w.key]?'✓':''}</span>
+      <button class="play" aria-label="Dinle">▶</button><button class="badbtn${st.bad[w.key]?' on':''}">Kötü</button>`;
+    r.querySelector('.play').onclick=()=>playWord(w,r);
+    r.querySelector('.badbtn').onclick=()=>{ if(st.bad[w.key]) delete st.bad[w.key]; else st.bad[w.key]=true; save(true); drawWords(); progress(); };
+    list.appendChild(r); });
+}
+async function playWord(w,row){ row=row||document.querySelector(`.row[data-key="${w.key}"]`); if(row) row.classList.add('lit');
+  await play(w.data); st.heard[w.key]=1; save(true); if(row){ row.classList.remove('lit'); const h=row.querySelector('.heard'); if(h) h.textContent='✓'; } progress(); }
+let running=false;
+async function playMany(list){ running=true; $('stopAll').classList.remove('hidden'); $('playAll').classList.add('hidden'); $('playFlag').classList.add('hidden');
+  for(const w of list){ if(!running) break; const row=document.querySelector(`.row[data-key="${w.key}"]`); if(row&&row.scrollIntoView) row.scrollIntoView({block:'center',behavior:'smooth'});
+    await playWord(w,row); await new Promise(r=>setTimeout(r,350)); }
+  running=false; $('stopAll').classList.add('hidden'); $('playAll').classList.remove('hidden'); $('playFlag').classList.remove('hidden'); }
+$('playAll').onclick=()=>playMany(REVIEW.words);
+$('playFlag').onclick=()=>playMany(REVIEW.words.filter(w=>w.flag));
+$('stopAll').onclick=()=>{ running=false; stop(); };
+$('tabS').onclick=()=>{ $('tabS').classList.add('on'); $('tabW').classList.remove('on'); $('secS').classList.remove('hidden'); $('secW').classList.add('hidden'); };
+$('tabW').onclick=()=>{ $('tabW').classList.add('on'); $('tabS').classList.remove('on'); $('secW').classList.remove('hidden'); $('secS').classList.add('hidden'); };
+$('saveSel').onclick=()=>save(false);
+
+// ---------- the file ----------
+function outBlob(){ return new Blob([JSON.stringify(reviewOutput(REVIEW,st))],{type:'application/json'}); }
+function summary(){ const o=reviewOutput(REVIEW,st); const s=Object.keys(o.sounds).filter(k=>k.startsWith('snd_')).length, w=Object.keys(o.sounds).filter(k=>k.startsWith('word_')).length;
+  return `${s} harf sesi (eşleriyle) ve ${w} kelime dosyaya yazıldı.`; }
+$('finish').onclick=()=>{ save(true); const a=document.createElement('a'); a.href=URL.createObjectURL(outBlob()); a.download='reading-sounds.json';
+  document.body.appendChild(a); a.click(); a.remove(); toast('reading-sounds.json kaydedildi. '+summary()); };
+try{ if(navigator.canShare&&window.File){ const f=new File(['{}'],'x.json',{type:'application/json'}); if(navigator.canShare({files:[f]})){ $('share').classList.remove('hidden');
+  $('share').onclick=()=>{ save(true); navigator.share({files:[new File([outBlob()],'reading-sounds.json',{type:'application/json'})],title:'Little Learners sesleri'}).catch(()=>{}); }; } } }catch(e){}
+
+if(!REVIEW.sounds.length&&!REVIEW.words.length) $('empty').classList.remove('hidden');
+if(REVIEW.fake){ const n=document.createElement('div'); n.className='note'; n.textContent='DENEME: bu sayfadaki sesler sahte (bip ve hışırtı). Sadece sayfayı denemek için.'; document.querySelector('main').prepend(n); }
+drawSounds(); drawWords(); progress();
+</script>
+</body>
+</html>

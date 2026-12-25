@@ -1645,7 +1645,8 @@ function rdHuntQ(){
     <button class="rd-speaker" id="rdHuntSpk" aria-label="Hear the sound">🔊<span class="miss"></span></button></div>
     <div class="rd-low"><div class="rd-choices" id="rdHuntCh"></div></div>`+rdDoneHTML();
   const spk=rd$('rdHuntSpk'); const say=()=>{ spk.classList.remove('pulse'); void spk.offsetWidth; spk.classList.add('pulse');
-    if(cue){ rdGuard(rdSpeakSeq([atEnd?'What sound is at the end of':'What sound is at the start of',cue],null,120)); return; }
+    if(cue){ const ask=atEnd?'What sound is at the end of':'What sound is at the start of', ck='word_'+cue;
+      if(EMBED[ck]) rdGuard(rdSpeakSeq([ask],null,120).then(()=>rdPlay(ck,cue))); else rdGuard(rdSpeakSeq([ask,cue],null,120)); return; }
     rdPh(target.id); };
   spk.onclick=say;
   const box=rd$('rdHuntCh'); let miss=0, locked=false;
@@ -1767,7 +1768,7 @@ function rdClapQ(){
     <button class="rd-speaker" id="rdClapSpk" aria-label="Hear the word">🔊</button></div><div class="rd-beats" id="rdBeats"></div></div>
     <div class="rd-low"><button class="rd-drum" id="rdDrum" aria-label="Drum">${rdDrumSVG()}</button></div>`+rdDoneHTML();
   const beats=rd$('rdBeats'), drum=rd$('rdDrum'); let count=0, timer=null, busy=false, miss=0;
-  const say=()=>speak(word.replace('-',' ')); rd$('rdClapPic').onclick=say; rd$('rdClapSpk').onclick=say;
+  const ck='word_'+word.replace(/[^a-z]/g,''); const say=()=>{ if(EMBED[ck]) rdPlay(ck,word.replace('-',' ')); else speak(word.replace('-',' ')); }; rd$('rdClapPic').onclick=say; rd$('rdClapSpk').onclick=say;
   const show=async ()=>{ beats.innerHTML=syl.map(()=>'<span class="ghost"></span>').join(''); const dots=[...beats.children];
     await rdSpeakSeq(syl,k=>{ dots[k].className='lit'; rdDrum(); drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit'); },500); };
   const check=async ()=>{ busy=true;
