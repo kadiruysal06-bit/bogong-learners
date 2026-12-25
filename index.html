@@ -305,8 +305,8 @@
 
   /* Sound Train */
   .rd-train{ display:flex; align-items:flex-end; gap:clamp(4px,1vmin,12px); padding-bottom:6px; }
-  .rd-engine{ width:clamp(90px,17vmin,200px); flex:none; }
-  .rd-car{ position:relative; width:clamp(92px,17vmin,200px); height:clamp(92px,17vmin,200px); background:#fff; border-radius:18px; box-shadow:var(--shadow);
+  .rd-engine{ width:clamp(56px,15vmin,190px); flex:none; display:block; }
+  .rd-car{ position:relative; --cw:min(17vmin, calc((94vw - 18vmin) / var(--n,3) - 14px)); width:clamp(50px,var(--cw),200px); height:clamp(50px,var(--cw),200px); background:#fff; border-radius:18px; box-shadow:var(--shadow);
     border:5px solid #ffd23f; display:grid; place-items:center; transition:transform .12s, background .12s; }
   .rd-car svg.rd-glyphs{ height:70%; width:auto; max-width:88%; }
   .rd-car::before,.rd-car::after{ content:''; position:absolute; bottom:-16px; width:24%; aspect-ratio:1; border-radius:50%; background:var(--ink); border:4px solid #c9ced6; }
@@ -326,13 +326,13 @@
   .rd-twordin .ch svg.rd-glyphs{ height:clamp(50px,10vmin,120px); width:auto; }
   /* Word Builder */
   .rd-boxes{ display:flex; gap:clamp(8px,1.8vmin,20px); }
-  .rd-box{ width:clamp(88px,15vmin,180px); height:clamp(88px,15vmin,180px); border-radius:18px; border:5px dashed #9aa3b2; background:rgba(255,255,255,.7); display:grid; place-items:center; transition:background .15s; }
+  .rd-box{ --bw:min(15vmin, calc(92vw / var(--n,3) - 14px)); width:clamp(56px,var(--bw),180px); height:clamp(56px,var(--bw),180px); border-radius:18px; border:5px dashed #9aa3b2; background:rgba(255,255,255,.7); display:grid; place-items:center; transition:background .15s; }
   .rd-box.filled{ border-style:solid; border-color:#7cc576; background:#fff; }
   .rd-box.over{ background:#fff3a0; }
   .rd-box.hint{ animation:hintpulse 1s ease-in-out infinite; }
   .rd-box svg.rd-glyphs{ height:70%; width:auto; max-width:88%; }
   .rd-tiles{ display:flex; gap:clamp(10px,2vmin,24px); flex-wrap:wrap; justify-content:center; }
-  .rd-tile{ width:clamp(84px,14vmin,170px); height:clamp(84px,14vmin,170px); border-radius:18px; background:#fff; box-shadow:var(--shadow);
+  .rd-tile{ width:clamp(64px,14vmin,170px); height:clamp(64px,14vmin,170px); border-radius:18px; background:#fff; box-shadow:var(--shadow);
     display:grid; place-items:center; touch-action:none; transition:transform .35s ease; position:relative; z-index:2; }
   .rd-tile.drag{ transition:none; z-index:20; box-shadow:0 1rem 2rem rgba(0,0,0,.25); }
   .rd-tile.used{ visibility:hidden; }
@@ -365,7 +365,7 @@
   .rd-cover.locked{ opacity:.45; }
   .rd-cover.locked::after{ content:'🔒'; position:absolute; top:8px; right:10px; font-size:clamp(20px,3.6vmin,36px); }
   .rd-page{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); width:min(94vw,1100px); flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(8px,2vmin,24px); gap:clamp(8px,2vmin,24px); }
-  .rd-page .rd-scene{ width:auto; max-width:100%; flex:1; min-height:0; border-radius:16px; }
+  .rd-page .rd-scene{ width:100%; flex:1; min-height:0; }
   .rd-sentence{ display:flex; flex-wrap:wrap; gap:clamp(10px,2.4vmin,30px); justify-content:center; align-items:flex-end; }
   .rd-sword{ border-radius:14px; padding:2px 6px; }
   .rd-sword.lit{ background:#fff3a0; }
@@ -1632,7 +1632,7 @@ const RD_ENGINE=`<svg class="rd-engine" viewBox="0 0 122 110" xmlns="http://www.
 function rdTrainQ(){
   const el=rd$('rdTrain'); const word=rdPickWord(RD.step,rdHist('train')); rdPush('train',word.w);
   const n=word.g.length;
-  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-train" id="rdCars">${word.g.map((g,i)=>`<button class="rd-car" data-i="${i}">${rdGr(g)}</button>`).join('')}<button class="rd-enginebtn" id="rdEngine" aria-label="Show me">${RD_ENGINE}</button></div></div>
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-train" id="rdCars" style="--n:${n}">${word.g.map((g,i)=>`<button class="rd-car" data-i="${i}">${rdGr(g)}</button>`).join('')}<button class="rd-enginebtn" id="rdEngine" aria-label="Show me">${RD_ENGINE}</button></div></div>
     <div class="rd-low" id="rdTrainLow"><div class="rd-track" id="rdTrack"><div class="fill"></div><div class="rail"></div><div class="knob">👆</div></div></div>`+rdDoneHTML();
   const cars=[...el.querySelectorAll('.rd-car')]; const tapped=new Set();
   const light=(i,on)=>cars[i].classList.toggle('lit',on);
@@ -1692,7 +1692,7 @@ function rdBuildQ(){
   const tiles=rdShuffle(word.g.concat(rdTileDistractors(word,RD.step)));
   el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-trow" style="gap:clamp(10px,2vmin,24px)"><button class="rd-bigpic" id="rdBuildPic">${rdPicOf(word.w)}</button>
     <button class="rd-speaker" id="rdBuildSpk" aria-label="Hear the word">🔊</button></div>
-    <div class="rd-boxes" id="rdBoxes">${word.g.map((g,i)=>`<div class="rd-box" data-i="${i}"></div>`).join('')}</div></div>
+    <div class="rd-boxes" id="rdBoxes" style="--n:${word.g.length}">${word.g.map((g,i)=>`<div class="rd-box" data-i="${i}"></div>`).join('')}</div></div>
     <div class="rd-low"><div class="rd-tiles" id="rdTiles">${tiles.map((g,i)=>`<button class="rd-tile" data-g="${g}">${rdGr(g)}</button>`).join('')}</div></div>`+rdDoneHTML();
   const say=()=>rdSayWord(word.w); rd$('rdBuildPic').onclick=say; rd$('rdBuildSpk').onclick=say;
   const boxes=[...el.querySelectorAll('.rd-box')]; let filled=0, miss=0, busy=false;
