@@ -13,7 +13,7 @@ const between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b); assert.
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext(between(html, '/*RD-DATA-START*/', '/*RD-DATA-END*/') + between(html, '/*RD-PICS-START*/', '/*RD-PICS-END*/') +
-  ';this.R={RD_GRAPHEMES,RD_G,RD_WORDS,RD_WORD,RD_TRICKY,RD_BOOKS,RD_PICS,RD_PIC_FROM_LETTER,RD_PIC_WORDS,RD_CLAP,RD_SAME,rdText,rdWordStep,rdTaught,rdSameSound,rdPickWord,rdPicDistractors,rdSoundDistractors,rdTileDistractors,rdPosBag,rdBookStep,rdBookTokens,rdTrickyTaught,RD_SCENES};', ctx);
+  ';this.R={RD_GRAPHEMES,RD_G,RD_WORDS,RD_WORD,RD_TRICKY,RD_BOOKS,RD_PICS,RD_PIC_FROM_LETTER,RD_PIC_WORDS,RD_CLAP,RD_SAME,rdText,rdWordStep,rdTaught,rdSameSound,rdPickWord,rdPicDistractors,rdSoundDistractors,rdTileDistractors,rdPosBag,rdBookStep,rdBookTokens,rdTrickyTaught,RD_SCENES,rdLooksAlike};', ctx);
 const R = ctx.R;
 const plain = (x) => JSON.parse(JSON.stringify(x)); // values from the sandbox, as ordinary arrays
 // a seeded random number generator so the tests always run the same way
@@ -183,4 +183,22 @@ test('record.html: trims silence, writes a WAV, and reads back only sound keys',
   // every sound in the game is in the recorder list
   const lists = JSON.parse(rec.match(/const LISTS=(\{.*?\});/s)[1]);
   assert.deepEqual(lists.sounds.map(s => s.key).sort(), plain(R.RD_GRAPHEMES.map(g => 'snd_' + g.id)).sort());
+});
+
+test('no words with the long Australian "a" (bath, plant ...): a short-a reader cannot sound them out', () => {
+  const longA = ['bath','path','fast','last','past','mask','ask','task','plant','grass','glass','class','pass','raft','calf','half','staff','branch','grasp','clasp'];
+  const rec = fs.readFileSync(path.join(root, 'record.html'), 'utf8');
+  for (const w of longA) { assert.ok(!R.RD_WORD[w], w); assert.ok(!rec.includes('"word_' + w + '"'), w + ' in record.html'); }
+});
+
+test('pictures that look alike are never offered together', () => {
+  const rng = seeded(11);
+  for (const w of R.RD_WORDS.filter(x => x.pic)) for (let i = 0; i < 60; i++) {
+    const d = R.rdPicDistractors(w, w.step, rng); assert.equal(d.length, 2, w.w);
+    for (const [a, b] of [[w, d[0]], [w, d[1]], [d[0], d[1]]]) assert.ok(!R.rdLooksAlike(a.w, b.w), `${a.w} / ${b.w}`);
+  }
+});
+
+test('the end-of-round screen has no fixed id (several games keep one in the page at once)', () => {
+  assert.ok(!html.includes('id="rdDone"'));
 });

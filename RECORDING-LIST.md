@@ -53,7 +53,7 @@ sound is recorded it stays silent and shows as "missing" in the teacher screen.
 Note: c, k and ck are the same sound; so are s/ss, l/ll, f/ff, z/zz and w/wh. They have
 separate keys so each can be recorded, but the same recording can be used for each pair.
 
-## 2. Whole words (308) — optional
+## 2. Whole words (303) — optional
 
 Until a word is recorded the game uses the Australian English practice voice for it.
 
@@ -71,7 +71,7 @@ Until a word is recorded the game uses the Australian English practice voice for
 
 **Step 7:** box, fix, fox, go (tricky), mix, no (tricky), quip, quit, quiz, six, tax, wax
 
-**Step 8:** back, bath, deck, duck, kick, lick, lock, moth, neck, pack, path, peck, pick, rock, sick, sock, that, them, then, thick, thin, this, tick, when, whip, whiz
+**Step 8:** back, deck, duck, kick, lick, lock, moth, neck, pack, peck, pick, rock, sick, sock, that, them, then, thick, thin, this, tick, when, whip, whiz
 
 **Step 9:** bell, boss, buzz, cuff, doll, fell, fill, fizz, fuss, fuzz, hill, hiss, jazz, kiss, less, mess, miss, moss, off, puff, tell, will, yell
 
@@ -79,9 +79,9 @@ Until a word is recorded the game uses the Australian English practice voice for
 
 **Step 11:** black, block, brick, clap, clock, crab, dress, drip, drum, flag, flip, frog, glad, grab, grin, plug, plum, skip, sled, slip, slug, smell, snap, sniff, spin, spot, stem, step, stop, swim, trip, trot, truck, twig
 
-**Step 12:** ant, belt, bench, best, bulb, bump, chest, desk, fast, gift, hand, help, hunt, jump, lamp, lift, lost, lunch, mask, melt, milk, mint, nest, pond, sand, soft, tent, tusk, went
+**Step 12:** ant, belt, bench, best, bulb, bump, chest, desk, gift, hand, help, hunt, jump, lamp, lift, lost, lunch, melt, milk, mint, nest, pond, sand, soft, tent, tusk, went
 
-**Step 13:** blend, blimp, crisp, crust, frost, grand, plant, print, spend, stamp, stand, stump, trust, twist
+**Step 13:** blend, blimp, crisp, crust, frost, grand, print, spend, stamp, stand, stump, trust, twist
 
 **Book words:** a, had, josh, pip, shot
 

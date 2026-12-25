@@ -18,7 +18,16 @@ Everything is inside `index.html` (single file, works offline). Search for `Read
 - `node --test tests/reading.test.mjs` (no packages needed)
 - `node tests/smoke-jsdom.cjs` (needs `npm install jsdom`): plays 5 rounds of every game at steps 1, 4, 8, 10, 13.
 
+## Tested in Chrome
+- Every game played to the end at steps 1, 4, 10 and 13, with and without a sounds file.
+- Layout at 1920x1080, 1024x768, 768x1024, 390x664 and 844x390.
+- record.html with a simulated microphone: record, save, then load the file in the game.
+
 ## Not tested yet
-- Real browsers and touch: layout on the SMART Board, iPad and phones, drag in Word Builder, the train slide.
-- Real audio: no sounds are recorded yet, so every single sound is silent (Sound Hunt needs the teacher
-  to say the sound until then). record.html has not been tried on a phone.
+- Real devices: SMART Board, iPad and phones (touch, Safari audio, a real microphone).
+- Real audio: no sounds are recorded yet, so single sounds are silent. Until they are, Sound Hunt says
+  whole words instead ("What sound is at the start of ... sun").
+
+## Word rules
+- No words with the long Australian "a" (bath, path, fast, mask, plant). A child sounding out a short a gets the wrong word.
+- Pictures that look alike (cup/mug, hat/cap, pot/pan) are never offered together; see RD_LOOKALIKE.
