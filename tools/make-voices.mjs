@@ -64,7 +64,7 @@ function loadKey(name) {
 }
 const KEY = FAKE ? '' : loadKey('GEMINI_API_KEY');
 // Cloud Text-to-Speech refuses AI Studio keys (401), so it needs its own standard key from the Google Cloud console.
-const TTS_KEY = FAKE ? '' : (loadKey('TTS_API_KEY') || KEY);
+const TTS_KEY = FAKE ? '' : loadKey('TTS_API_KEY'); // optional: without it everything uses Gemini TTS and its Australian library voices
 const hide = (s) => [KEY, TTS_KEY].filter(Boolean).reduce((t, k) => t.split(k).join('[key]'), String(s));
 
 // ---------- cache and money ----------
@@ -152,7 +152,7 @@ async function geminiTts(text, style, voice) {
       if (!audio || !audio.data) throw new Error('No audio in the answer');
       buf = Buffer.from(audio.data, 'base64');
     } catch (e) {
-      if (e.status && e.status !== 404 && e.status !== 400) throw e;
+      if ((e.status && e.status !== 404 && e.status !== 400) || !/^[A-Z][a-z]+$/.test(voice)) throw e; // library voices only work with the call above
       // older models: generateContent returns raw 16-bit PCM at 24 kHz
       r = await api(`${GL}/models/${model}:generateContent`, {
         contents: [{ parts: [{ text: style ? `${style}\n\nSay exactly: ${text}` : text }] }],
@@ -180,6 +180,7 @@ function tokens(r) {
 let cloudVoices = null;
 async function listCloudVoices() {
   if (cloudVoices) return cloudVoices;
+  if (!FAKE && !TTS_KEY) return (cloudVoices = []);
   if (FAKE) return (cloudVoices = [{ name: 'en-AU-Chirp3-HD-Aoede', ssmlGender: 'FEMALE' }, { name: 'en-AU-Neural2-C', ssmlGender: 'FEMALE' }]);
   const r = await api(`${TTS}/voices?languageCode=en-AU`, null, 'GET');
   return (cloudVoices = (r.voices || []).filter(v => (v.languageCodes || []).includes('en-AU')));
@@ -258,10 +259,28 @@ function fakeTranscribe(expect) {
   return { buf: Buffer.from(text), meta: { usd: 0.00005, fake: true } };
 }
 
+// Australian voices in Gemini's own voice library (works with the AI Studio key). Best first: a warm, clear woman, teacher-like.
+let auVoices = null;
+async function listAustralianVoices() {
+  if (auVoices) return auVoices;
+  if (FAKE) return (auVoices = []);
+  let page = '', all = [];
+  do { const r = await api(`${GL}/voices?language_code=en-AU&page_size=1000${page ? '&page_token=' + encodeURIComponent(page) : ''}`, null, 'GET'); all.push(...(r.voices || [])); page = r.next_page_token || r.nextPageToken || ''; } while (page);
+  const id = (v) => v.id || String(v.name || '').replace(/^voices\//, '');
+  const score = (v) => { const t = [id(v), v.display_name, v.description, v.accent, v.persona, v.pitch, ...[].concat(v.contexts || v.context || [])].join(' ').toLowerCase();
+    let n = /female/i.test(v.gender || '') ? 10 : 0;
+    for (const w of ['teacher', 'educat', 'tutor', 'learning']) if (t.includes(w)) n += 4;
+    for (const w of ['warm', 'friendly', 'clear', 'calm', 'gentle', 'kind', 'caring']) if (t.includes(w)) n += 2;
+    for (const w of ['child', 'elder', 'old ', 'villain', 'witch', 'monster', 'gravel', 'rough', 'robot', 'whisper', 'sarcas', 'angry', 'broad', 'outback']) if (t.includes(w)) n -= 5;
+    return n; };
+  auVoices = all.filter(v => id(v) && !/replicated|prompted/i.test(v.type || '')).map(v => ({ id: id(v), about: [v.display_name, v.accent, v.description].filter(Boolean).join(', '), n: score(v) })).sort((a, b) => b.n - a.n || (a.id < b.id ? -1 : 1));
+  return auVoices;
+}
+
 // ---------- the word voice ----------
-const GEMINI_WORD_STYLE = 'A warm, calm, friendly Australian English (en-AU) early-years teacher. Say this single word once, clearly, at a gentle pace, ' +
-  'with a falling tone (not a question). No other words.';
+const GEMINI_WORD_STYLE = 'warm, calm and very clear, like a teacher saying one word to a young child, gentle pace, falling tone';
 let wordVoice = null; // { kind:'cloud'|'gemini', name }
+let altVoice = null;  // a second Australian Gemini voice, for one more letter-sound candidate
 let ipaVoice = null;  // cloud voice that reads IPA (Neural2 / WaveNet / Standard)
 async function chooseVoices() {
   if (VOICE.startsWith('gemini:')) wordVoice = { kind: 'gemini', name: VOICE.slice(7) };
@@ -276,7 +295,13 @@ async function chooseVoices() {
     const female = list.filter(v => v.ssmlGender === 'FEMALE').map(v => v.name);
     const pref = ['Chirp3-HD-Aoede', 'Chirp3-HD-Leda', 'Chirp3-HD-Kore', 'Chirp3-HD-Despina', 'Chirp3-HD-Callirrhoe', 'Chirp3-HD', 'Neural2-C', 'Neural2', 'Wavenet'];
     let name = null; for (const p of pref) { name = female.find(n => n.includes(p)); if (name) break; }
-    wordVoice = name ? { kind: 'cloud', name } : { kind: 'gemini', name: process.env.GEMINI_VOICE || 'Leda' };
+    if (name) wordVoice = { kind: 'cloud', name };
+    else {
+      const au = await listAustralianVoices();
+      if (!au.length && !process.env.GEMINI_VOICE && !FAKE) throw new Error('Google showed no Australian voice for this key. Nothing was made and nothing was spent.');
+      wordVoice = { kind: 'gemini', name: process.env.GEMINI_VOICE || au[0]?.id || 'Leda' }; altVoice = au[1]?.id || null;
+      log(`  ${au.length} Australian voices found. Chosen: ${wordVoice.name}${au[0] ? ' (' + au[0].about.slice(0, 140) + ')' : ''}`);
+    }
   }
   if (wordVoice.kind === 'cloud') {
     try { await cloudTts({ text: 'cat' }, wordVoice.name, 0.9); }
@@ -288,7 +313,7 @@ async function chooseVoices() {
   const ipaOk = list.map(v => v.name).filter(n => /Neural2|Wavenet|Standard/.test(n));
   ipaVoice = ipaOk.find(n => /Neural2-C/.test(n)) || ipaOk.find(n => /Neural2/.test(n)) || ipaOk[0] || null;
   log(`  Word voice: ${wordVoice.kind === 'cloud' ? 'Google Cloud TTS ' : 'Gemini TTS '}${wordVoice.name}${wordVoice.kind === 'gemini' ? ' (model ' + await ttsModel() + ')' : ''}`);
-  log(`  IPA voice for letter sounds: ${ipaVoice || 'none (Cloud TTS not reachable): method A is skipped'}`);
+  log(`  IPA voice for letter sounds: ${ipaVoice || 'not used'}`);
 }
 // variant 0..3: the 3 tries after a failed check say it a little differently
 async function sayWord(w, variant = 0) {
@@ -391,8 +416,8 @@ function badClip(id, kind, x) {
   if ((kind === 'stretch' || kind === 'vowel') && sec < 0.08) return 'too short';
   return '';
 }
-const PURE_STYLE = (id, s) => `An Australian early-years teacher modelling a phonics sound. Say ONLY the pure sound of "${s.text}" as heard in "${s.ex || SOUND_PLAN[id].word}". ` +
-  'NOT the letter name, and no "uh" after it. ' + (['stop', 'breath'].includes(SOUND_PLAN[id].kind) ? 'Very short and whispered.' : SOUND_PLAN[id].kind === 'stretch' ? 'Hold it steady for about one second.' : 'Short and clear.');
+const PURE_STYLE = (id, s) => `a phonics teacher making only the pure sound of "${s.text}" as in "${s.ex || SOUND_PLAN[id].word}", not the letter name, no "uh" after it, ` +
+  (['stop', 'breath'].includes(SOUND_PLAN[id].kind) ? 'very short and whispered' : SOUND_PLAN[id].kind === 'stretch' ? 'held steady for about one second' : 'short and clear');
 async function makeSound(s, words) {
   const p = SOUND_PLAN[s.id], tries = [], cands = [];
   const keep = (label, how, x, cut) => {
@@ -410,6 +435,10 @@ async function makeSound(s, words) {
     const r = await cloudTts({ ssml: `<speak><phoneme alphabet="ipa" ph="${p.ipa}">${s.text}</phoneme></speak>` }, ipaVoice, 0.9);
     keep('A', `Google ${ipaVoice}, IPA /${p.ipa}/`, decode(r.buf), false);
   });
+  else if (altVoice) await safe('A', 'second Gemini voice, told to say the pure sound', async () => {
+    const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), altVoice);
+    keep('A', 'second Gemini voice, told to say the pure sound', decode(r.buf, r.meta.inputArgs || []), false);
+  });
   // B: Gemini TTS told to say the pure sound
   await safe('B', 'Gemini TTS, told to say the pure sound', async () => {
     const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'));
@@ -423,7 +452,7 @@ async function makeSound(s, words) {
   });
   // D: cut from a stretched word (Gemini), or from a second word for the short sounds
   if (p.long) await safe('D', `cut from stretched "${p.long}" (Gemini TTS)`, async () => {
-    const r = await geminiTts(p.long, 'An Australian early-years teacher. Stretch the FIRST sound of the word for about one second, then finish the word.',
+    const r = await geminiTts(p.long, 'a phonics teacher stretching the first sound of the word for about one second, then finishing the word',
       process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'));
     keep('D', `cut from stretched "${p.long}" (Gemini TTS)`, cutSound(decode(r.buf, r.meta.inputArgs || []), p.kind), true);
   });
