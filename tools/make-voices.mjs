@@ -19,7 +19,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readGame, collectWords, collectSounds, wordKey } from './voice-words.mjs';
-import { RATE, hasFfmpeg, decode, encodeMp3, finish, cutSound, seconds, voicedShare, peak, dataUrl, mp3Info } from './voice-audio.mjs';
+import { RATE, hasFfmpeg, decode, encodeMp3, finish, cutSound, splitWords, seconds, voicedShare, peak, dataUrl, mp3Info } from './voice-audio.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -111,6 +111,7 @@ async function api(url, body, method = 'POST') {
       let ms = 2000 * Math.pow(2, attempt - 1);
       const ra = res.headers.get('retry-after'); if (ra && +ra) ms = +ra * 1000;
       const rd = text.match(/"retryDelay":\s*"(\d+(?:\.\d+)?)s"/); if (rd) ms = Math.ceil(+rd[1] * 1000) + 500;
+      if (ms > 300000) { const e = new Error('Daily limit reached'); e.daily = true; e.until = Date.now() + ms; throw e; }
       log(`  (Google says slow down / busy: waiting ${Math.round(ms / 1000)} s)`); await sleep(ms); continue;
     }
     const err = new Error(`Google answered ${res.status}: ${hide(text).slice(0, 400)}`); err.status = res.status; throw err;
@@ -139,8 +140,15 @@ const textModel = () => pickModel('TRANSCRIBE_MODEL', n => /gemini/.test(n) && /
   [/gemini-[\d.]+-flash$/, /flash-latest$/, /gemini-[\d.]+-flash-lite$/]);
 
 // Gemini TTS. Returns audio bytes and how to decode them.
-async function geminiTts(text, style, voice) {
-  const model = await ttsModel();
+// The 3.8 TTS models allow 100 requests a day each. liteOk: when the main model's day is used up, ask the Flash-Lite model instead.
+const LITE = () => process.env.TTS_LITE_MODEL || 'gemini-3.8-flash-lite-tts';
+let mainUsedUp = false;
+async function geminiTts(text, style, voice, { lite = false, liteOk = false } = {}) {
+  if (lite || (liteOk && mainUsedUp)) return geminiTtsWith(LITE(), text, style, voice);
+  try { return await geminiTtsWith(await ttsModel(), text, style, voice); }
+  catch (e) { if (!e.daily || !liteOk) throw e; mainUsedUp = true; return geminiTtsWith(LITE(), text, style, voice); }
+}
+async function geminiTtsWith(model, text, style, voice) {
   return cached('gemini-tts', { model, text, style, voice }, async () => {
     if (FAKE) return fakeTts(text, style);
     let r, buf, inputArgs = [];
@@ -346,13 +354,13 @@ function matches(w, heard) {
   if (want.includes(h)) return true;
   return HOMOPHONES.some(set => set.some(s => want.includes(s.replace(/[^a-z]/g, ''))) && set.some(s => s.replace(/[^a-z]/g, '') === h));
 }
-async function makeWord(w) {
-  try { return await makeWordTries(w); }
-  catch (e) { log(`   ${w.text}: ERROR ${hide(e.message).slice(0, 200)}`); return { ok: false, why: 'error: ' + hide(e.message).slice(0, 120), heard: '' }; }
+async function makeWord(w, tries = 4) {
+  try { return await makeWordTries(w, tries); }
+  catch (e) { if (e.daily) throw e; log(`   ${w.text}: ERROR ${hide(e.message).slice(0, 200)}`); return { ok: false, why: 'error: ' + hide(e.message).slice(0, 120), heard: '' }; }
 }
-async function makeWordTries(w) {
+async function makeWordTries(w, tries) {
   let last = null;
-  for (let variant = 0; variant < 4; variant++) {
+  for (let variant = 0; variant < tries; variant++) {
     const r = await sayWord(w, variant);
     const x = finish(decode(r.buf, r.inputArgs));
     const sec = seconds(x);
@@ -364,6 +372,34 @@ async function makeWordTries(w) {
     if (ok) break;
   }
   return last;
+}
+
+// Many words in one request (the daily limit counts requests), then cut apart at the pauses and check every word on its own.
+const BATCH = 10, BATCH_STYLE = GEMINI_WORD_STYLE + '. Each word is its own separate sentence, with a clear silence after it';
+const batchText = (list) => list.map(w => w.say.replace(/[.?!]*$/, '.')).join(' <long pause> ');
+const isCached = async (w) => fs.existsSync(path.join(CACHE, 'gemini-tts', sha(['gemini-tts', { model: await ttsModel(), text: w.say, style: GEMINI_WORD_STYLE + (w.listen ? ' ' + w.listen : ''), voice: wordVoice.name }]) + '.bin'));
+async function checkClip(w, raw) {
+  const x = finish(raw), sec = seconds(x);
+  if (sec < 0.1 || sec > 2.5) return { ok: false, why: `length ${sec.toFixed(2)} s`, x, sec, heard: '' };
+  const mp3 = encodeMp3(x), heard = await transcribe(mp3, w.text.toLowerCase()), ok = matches(w, heard);
+  return { ok, why: ok ? '' : `heard "${heard || '(nothing)'}"`, x, sec, heard, mp3 };
+}
+async function makeWordsInBatches(todo, results) {
+  for (let pass = 0; pass < 3 && todo.length; pass++) {
+    const size = [BATCH, 7, 5][pass], again = [];
+    for (let i = 0; i < todo.length; i += size) {
+      const list = todo.slice(i, i + size);
+      let parts = null;
+      try {
+        const r = await geminiTts(batchText(list), BATCH_STYLE + (pass ? ` (take ${pass + 1})` : ''), wordVoice.name);
+        parts = splitWords(decode(r.buf, r.meta.inputArgs || []), list.length);
+      } catch (e) { if (e.daily) throw e; log('   ERROR ' + hide(e.message).slice(0, 200)); }
+      if (!parts) { log(`   could not cut ${list.length} words apart, trying again later`); again.push(...list); continue; }
+      for (let k = 0; k < list.length; k++) { const c = await checkClip(list[k], parts[k]); if (c.ok || c.mp3 || !results[list[k].key]) results[list[k].key] = c; if (!c.ok) again.push(list[k]); }
+      log(`   round ${pass + 1}: ${Math.min(i + size, todo.length)}/${todo.length}  (spent so far US$${ledger.spentUsd.toFixed(3)})`);
+    }
+    todo = again;
+  }
 }
 
 // ---------- letter sounds ----------
@@ -418,7 +454,7 @@ function badClip(id, kind, x) {
 }
 const PURE_STYLE = (id, s) => `a phonics teacher making only the pure sound of "${s.text}" as in "${s.ex || SOUND_PLAN[id].word}", not the letter name, no "uh" after it, ` +
   (['stop', 'breath'].includes(SOUND_PLAN[id].kind) ? 'very short and whispered' : SOUND_PLAN[id].kind === 'stretch' ? 'held steady for about one second' : 'short and clear');
-async function makeSound(s, words) {
+async function makeSound(s, words, results = {}) {
   const p = SOUND_PLAN[s.id], tries = [], cands = [];
   const keep = (label, how, x, cut) => {
     if (!x) { tries.push({ label, how, dropped: 'could not cut it out' }); return; }
@@ -429,37 +465,37 @@ async function makeSound(s, words) {
     tries.push({ label, how, sec: +seconds(y).toFixed(3) });
     cands.push({ how, sec: +seconds(y).toFixed(3), mp3 });
   };
-  const safe = async (label, how, fn) => { try { await fn(); } catch (e) { tries.push({ label, how, dropped: 'error: ' + hide(e.message).slice(0, 160) }); } };
+  const safe = async (label, how, fn) => { try { await fn(); } catch (e) { if (e.daily) throw e; tries.push({ label, how, dropped: 'error: ' + hide(e.message).slice(0, 160) }); } };
+  // the word is already made: use it again instead of asking for it once more
+  const rawWord = async (w) => { if (results[w.key]?.ok) return results[w.key].x; const r = await sayWord(w, 0); return decode(r.buf, r.inputArgs); };
   // A: a Google voice reading the IPA symbol
   if (ipaVoice) await safe('A', `Google ${ipaVoice}, IPA /${p.ipa}/`, async () => {
     const r = await cloudTts({ ssml: `<speak><phoneme alphabet="ipa" ph="${p.ipa}">${s.text}</phoneme></speak>` }, ipaVoice, 0.9);
     keep('A', `Google ${ipaVoice}, IPA /${p.ipa}/`, decode(r.buf), false);
   });
   else if (altVoice) await safe('A', 'second Gemini voice, told to say the pure sound', async () => {
-    const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), altVoice);
+    const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), altVoice, { lite: true });
     keep('A', 'second Gemini voice, told to say the pure sound', decode(r.buf, r.meta.inputArgs || []), false);
   });
   // B: Gemini TTS told to say the pure sound
   await safe('B', 'Gemini TTS, told to say the pure sound', async () => {
-    const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'));
+    const r = await geminiTts(p.hint, PURE_STYLE(s.id, s), process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'), { liteOk: true });
     keep('B', 'Gemini TTS, told to say the pure sound', decode(r.buf, r.meta.inputArgs || []), false);
   });
   // C: cut from the example word, in the word voice
   const w1 = words.find(w => w.text.toLowerCase() === p.word) || { key: wordKey(p.word), text: p.word, say: p.word, check: [p.word] };
   await safe('C', `cut from "${p.word}" (word voice)`, async () => {
-    const r = await sayWord(w1, 0);
-    keep('C', `cut from "${p.word}" (word voice)`, cutSound(decode(r.buf, r.inputArgs), p.kind), true);
+    keep('C', `cut from "${p.word}" (word voice)`, cutSound(await rawWord(w1), p.kind), true);
   });
   // D: cut from a stretched word (Gemini), or from a second word for the short sounds
   if (p.long) await safe('D', `cut from stretched "${p.long}" (Gemini TTS)`, async () => {
     const r = await geminiTts(p.long, 'a phonics teacher stretching the first sound of the word for about one second, then finishing the word',
-      process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'));
+      process.env.GEMINI_VOICE || (wordVoice.kind === 'gemini' ? wordVoice.name : 'Leda'), { liteOk: true });
     keep('D', `cut from stretched "${p.long}" (Gemini TTS)`, cutSound(decode(r.buf, r.meta.inputArgs || []), p.kind), true);
   });
   else if (p.word2) await safe('D', `cut from "${p.word2}" (word voice)`, async () => {
     const w2 = words.find(w => w.text.toLowerCase() === p.word2) || { key: wordKey(p.word2), text: p.word2, say: p.word2, check: [p.word2] };
-    const r = await sayWord(w2, 0);
-    keep('D', `cut from "${p.word2}" (word voice)`, cutSound(decode(r.buf, r.inputArgs), p.kind), true);
+    keep('D', `cut from "${p.word2}" (word voice)`, cutSound(await rawWord(w2), p.kind), true);
   });
   return { tries, cands: cands.slice(0, 4).map((c, i) => ({ ...c, label: 'ABCD'[i] })) };
 }
@@ -519,9 +555,15 @@ async function main() {
 
   // 2. All words
   log('\n2. All words');
+  if (wordVoice.kind === 'gemini') {
+    const todo = [];
+    for (const w of words) { if (!results[w.key] && await isCached(w)) results[w.key] = await makeWord(w, 1); if (!results[w.key]?.ok) todo.push(w); }
+    log(`   ${words.length - todo.length} words are ready from before, ${todo.length} to make, ${BATCH} in one request.`);
+    await makeWordsInBatches(todo, results);
+  }
   let n = 0;
   for (const w of words) {
-    if (!results[w.key]) results[w.key] = await makeWord(w);
+    if (!results[w.key]) results[w.key] = wordVoice.kind === 'gemini' ? { ok: false, why: 'could not be made', heard: '' } : await makeWord(w);
     n++; if (n % 25 === 0 || n === words.length) log(`   ${n}/${words.length}  (spent so far US$${ledger.spentUsd.toFixed(3)})`);
   }
   const passed = words.filter(w => results[w.key]?.ok && results[w.key].mp3);
@@ -531,7 +573,7 @@ async function main() {
   // 3. Letter sounds
   log('\n3. Letter sound candidates');
   const soundOut = {};
-  for (const s of sounds) { soundOut[s.id] = await makeSound(s, words); log(`   ${s.id.padEnd(4)} ${soundOut[s.id].cands.length} candidate(s)` + (soundOut[s.id].tries.some(t => t.dropped) ? '  dropped: ' + soundOut[s.id].tries.filter(t => t.dropped).map(t => t.label + ' ' + t.dropped).join('; ') : '')); }
+  for (const s of sounds) { soundOut[s.id] = await makeSound(s, words, results); log(`   ${s.id.padEnd(4)} ${soundOut[s.id].cands.length} candidate(s)` + (soundOut[s.id].tries.some(t => t.dropped) ? '  dropped: ' + soundOut[s.id].tries.filter(t => t.dropped).map(t => t.label + ' ' + t.dropped).join('; ') : '')); }
 
   // 4. Files
   const outDir = path.join(OUT, 'out');
@@ -584,4 +626,6 @@ async function main() {
   Details: ${path.relative(ROOT, path.join(outDir, 'report.json'))}`);
 }
 
-main().catch(e => { console.error('\nERROR: ' + hide(e.message)); process.exit(1); });
+main().catch(e => {
+  if (e.daily) { log(`\nGoogle's daily limit is used up. It opens again at ${new Date(e.until).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })}. Everything made so far is kept.`); process.exit(4); }
+  console.error('\nERROR: ' + hide(e.message)); process.exit(1); });

@@ -13,6 +13,13 @@ const ask = async (q) => (await rl.question(q)).trim();
 const yes = async (q) => /^(e|y)/i.test(await ask(q + ' (E = evet, H = hayır): '));
 const readKey = (name) => { try { return (fs.readFileSync(ENV, 'utf8').match(new RegExp('^\\s*' + name + '\\s*=\\s*["\']?([^"\'\\s]+)', 'm')) || [])[1] || ''; } catch { return ''; } };
 // The key saved by an earlier copy of this package (next to this folder), so it does not have to be pasted again
+// Clips already made (and paid for) by an earlier copy of this package
+function oldClips() {
+  const here = path.join(ROOT, 'voices-work'); if (fs.existsSync(path.join(here, 'ledger.json'))) return;
+  for (const up of ['..', '../..']) { const base = path.resolve(ROOT, up); let names = []; try { names = fs.readdirSync(base); } catch { continue; }
+    for (const n of names.filter(n => /^Little-Learners-Sesler/.test(n))) for (const d of [path.join(base, n, 'voices-work'), path.join(base, n, 'Little-Learners-Sesler', 'voices-work')])
+      if (d !== here && fs.existsSync(path.join(d, 'cache', 'gemini-tts')) && fs.existsSync(path.join(d, 'ledger.json'))) { fs.cpSync(d, here, { recursive: true }); say('Daha önce üretilen sesler bulundu, onlar yeniden üretilmeyecek.'); return; } }
+}
 function oldKey() {
   for (const up of ['..', '../..']) { const base = path.resolve(ROOT, up); let names = []; try { names = fs.readdirSync(base); } catch { continue; }
     for (const n of names.filter(n => /^Little-Learners-Sesler/.test(n))) for (const f of [path.join(base, n, '.env'), path.join(base, n, 'Little-Learners-Sesler', '.env')])
@@ -39,11 +46,15 @@ async function main() {
   }
   fs.writeFileSync(ENV, `GEMINI_API_KEY=${key}\n`);
   say('Anahtar çalışıyor. Başka anahtar gerekmiyor.');
+  oldClips();
   say('\n10 kelimeyle deneme yapılıyor...\n');
-  if (run('--trial') !== 0) { say('\nDeneme bitmedi. Bu pencerenin ekran görüntüsünü Claude\'a gönder.'); return; }
+  const full = () => { say('\nGoogle\'ın bugünkü sınırı doldu. Yukarıda yazan saatten sonra bu dosyayı yeniden aç, kaldığı yerden devam eder.'); };
+  const t = run('--trial'); if (t === 4) return full();
+  if (t !== 0) { say('\nDeneme bitmedi. Bu pencerenin ekran görüntüsünü Claude\'a gönder.'); return; }
   if (!await yes('\nYukarıda "Estimated cost" tahmini ücreti gösteriyor. Hepsini üreteyim mi?')) return;
   say('\nBaşlıyor. Yarıda kalırsa bu dosyayı yeniden aç, kaldığı yerden devam eder.\n');
-  if (run() !== 0) { say('\nYarıda kaldı. Yeniden açarsan kaldığı yerden devam eder. Yine olmazsa ekran görüntüsünü Claude\'a gönder.'); return; }
+  const r = run(); if (r === 4) return full();
+  if (r !== 0) { say('\nYarıda kaldı. Yeniden açarsan kaldığı yerden devam eder. Yine olmazsa ekran görüntüsünü Claude\'a gönder.'); return; }
   fs.copyFileSync(path.join(ROOT, 'review.html'), RESULT);
   say('\nBİTTİ. Claude\'a tek dosya gönder: SONUC-review.html');
   say('Anahtarın bu klasördeki .env dosyasında. O dosyayı kimseye gönderme.');

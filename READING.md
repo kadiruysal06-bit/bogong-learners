@@ -94,6 +94,9 @@ Double-click `Sesleri-Uret.cmd`: it installs Node and ffmpeg if needed, asks for
 asks, makes everything and leaves `SONUC-review.html`. That one file holds every clip, so it is all that has to be sent back.
 review.html is in English and Turkish (button at the top), because the person who approves the sounds speaks Australian English.
 
+The TTS model allows 100 requests a day (Tier 1), so words are asked for ten at a time and cut apart at the pauses (`splitWords`).
+If the day is used up the script stops, says when it opens again, and carries on from the cache next time.
+
 **One key is enough** (AI Studio, `GEMINI_API_KEY`). Words then use an en-AU voice from Gemini's own voice library
 (`GET /v1beta/voices?language_code=en-AU`); `GEMINI_VOICE` in `.env` picks another one. Optional `TTS_API_KEY`: a standard Google
 Cloud key for Cloud Text-to-Speech (adds IPA candidates); Cloud TTS refuses AI Studio keys with a 401.

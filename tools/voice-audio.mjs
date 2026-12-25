@@ -152,3 +152,17 @@ export function mp3Info(buf) {
 }
 
 export const dataUrl = (mp3) => 'data:audio/mpeg;base64,' + Buffer.from(mp3).toString('base64');
+
+// One clip with n words and pauses between them -> n clips, or null if it cannot be cut into exactly n.
+export function splitWords(x, n) {
+  const f = frames(x), top = Math.max(...f.map(q => q.rms));
+  for (const db of [-40, -35, -45, -30]) for (const gapMs of [450, 350, 250, 600, 180, 800, 1000]) {
+    const thr = top * Math.pow(10, db / 20), gap = gapMs / 10, runs = [];
+    f.forEach((q, i) => { if (q.rms <= thr) return; const r = runs[runs.length - 1]; if (r && i - r[1] <= gap) r[1] = i; else runs.push([i, i]); });
+    const real = runs.filter(r => r[1] - r[0] >= 6);
+    if (real.length !== n) continue;
+    const pad = Math.round(RATE * 0.08);
+    return real.map((r, k) => { const a = Math.max(k ? f[real[k - 1][1]].start + WIN : 0, f[r[0]].start - pad), b = Math.min(k + 1 < n ? f[real[k + 1][0]].start : x.length, f[r[1]].start + WIN + pad); return x.slice(a, b); });
+  }
+  return null;
+}
