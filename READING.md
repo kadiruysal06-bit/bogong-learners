@@ -88,3 +88,8 @@ Needs Node 18+, ffmpeg, and `GEMINI_API_KEY` in the environment or in a `.env` f
   key embedded, no API key pattern in any file, `index.html` under 4 MB, review.html output rules, record.html and
   embed-sounds with MP3. `VOICES_HTML=... VOICES_REVIEW=...` checks other copies.
 - `tests/review-jsdom.cjs` (needs jsdom): plays review.html end to end with fake sounds.
+
+## The easy way on Windows
+Double-click `Sesleri-Uret.cmd`: it installs Node and ffmpeg if needed, asks for the key, checks Google, runs the trial,
+asks, makes everything and leaves `SONUC-review.html`. That one file holds every clip, so it is all that has to be sent back.
+review.html is in English and Turkish (button at the top), because the person who approves the sounds speaks Australian English.

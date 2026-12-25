@@ -309,7 +309,7 @@ const HOMOPHONES = [['i', 'eye', 'aye'], ['to', 'two', 'too'], ['no', 'know'], [
   ['mix', 'micks'], ['fix', 'ficks'], ['tick', 'tic'], ['wet', 'whet'], ['wit', 'whit'], ['jam', 'jamb'], ['cash', 'cache'], ['lock', 'loch'], ['plum', 'plumb'],
   ['bear', 'bare'], ['chick', 'chic'], ['miss', 'mis'], ['the', 'thuh'], ['a', 'uh', 'ah', 'er'], ['pip', 'pipp'], ['josh', 'josh'], ['mum', 'mom', 'mam'],
   ['yum', 'yumm'], ['whiz', 'wiz', 'whizz'], ['quip', 'quipp'], ['zap', 'zapp'], ['yap', 'yapp'], ['tin', 'tinn'], ['he', 'hee'], ['she', 'shee'],
-  ['cot', 'caught', 'court'], ['cod', 'cord'], ['pod', 'pawed'], ['nod', 'gnawed'], ['rod', 'roared'], ['dot', 'daughter'], ['pot', 'port'], ['moth', 'mouth'],
+  
   ['yoyo', 'yo-yo', 'yo yo'], ['aeroplane', 'airplane'], ['hippo', 'hippopotamus'], ['koala', 'koala bear'], ['sing', 'sing'], ['mint', 'mint'], ['been', 'bean'],
   ['did', 'did'], ['which', 'witch'], ['when', 'wen'], ['whip', 'wip'], ['shed', 'shead'], ['bun', 'bunn'], ['hut', 'hutt'], ['hum', 'hmm', 'hum'], ['rug', 'rugg']];
 function matches(w, heard) {

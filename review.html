@@ -10,7 +10,7 @@
   body{ margin:0; font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink);
     background:linear-gradient(180deg,#fff3c9 0,#fff8e7 220px,#f2fbff 100%); min-height:100vh; padding-bottom:120px; }
   header{ position:sticky; top:0; z-index:5; background:rgba(255,248,231,.96); backdrop-filter:blur(6px); border-bottom:2px solid var(--line); padding:10px 14px 8px; }
-  h1{ font-size:20px; margin:0 0 6px; }
+  h1{ font-size:20px; margin:0 0 6px; padding-right:100px; min-height:42px; }
   .prog{ display:flex; gap:8px; flex-wrap:wrap; font-size:15px; color:var(--muted); }
   .prog b{ color:var(--ink); }
   .bar{ height:8px; border-radius:8px; background:#f1e6c8; overflow:hidden; margin:6px 0 8px; }
@@ -29,13 +29,13 @@
   .g{ font-size:44px; font-weight:800; min-width:72px; height:72px; border-radius:16px; background:#eaf6ff; display:flex; align-items:center; justify-content:center; }
   .info b{ font-size:18px; }
   .info small{ display:block; color:var(--muted); }
-  .cands{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
-  .cand{ display:flex; flex-direction:column; gap:6px; }
-  .cand .play{ font-size:22px; font-weight:800; background:#eaf6ff; border-color:#bfe3ff; }
+  .cands{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:10px; }
+  .cand{ min-width:0; display:flex; flex-direction:column; gap:6px; }
+  .cand .play{ padding:8px 0; font-size:20px; white-space:nowrap; font-weight:800; background:#eaf6ff; border-color:#bfe3ff; }
   .cand .play.lit{ background:var(--sky); color:#fff; }
-  .cand .pick{ font-size:15px; }
+  .cand .pick{ padding:8px 2px; font-size:15px; }
   .cand .pick.on{ background:var(--leaf); border-color:#22a85c; color:#fff; font-weight:700; }
-  .cand .how{ font-size:12px; color:var(--muted); text-align:center; min-height:2.4em; }
+  .cand .how{ font-size:12px; color:var(--muted); text-align:center; overflow-wrap:anywhere; min-height:2.4em; }
   .cand.miss .play{ opacity:.35; }
   .nonebtn{ width:100%; margin-top:8px; }
   .nonebtn.on{ background:var(--berry); border-color:#e24c4c; color:#fff; font-weight:700; }
@@ -58,27 +58,28 @@
 </head>
 <body>
 <header>
-  <h1>Little Learners · Ses dinleme</h1>
-  <div class="prog"><span>Sesler: <b id="pS">0 / 0</b></span><span>·</span><span>Kelimeler dinlenen: <b id="pW">0 / 0</b></span><span>·</span><span>Kötü: <b id="pB">0</b></span></div>
+  <h1 data-t="title">Little Learners · Ses dinleme</h1>
+  <button id="lang" style="position:absolute;right:12px;top:6px;min-height:48px;font-weight:700"></button>
+  <div class="prog"><span><span data-t="sounds">Sesler</span>: <b id="pS">0 / 0</b></span><span>·</span><span><span data-t="heard">Kelimeler dinlenen</span>: <b id="pW">0 / 0</b></span><span>·</span><span><span data-t="bad">Kötü</span>: <b id="pB">0</b></span></div>
   <div class="bar"><i id="pBar"></i></div>
-  <div class="tabs"><button id="tabS" class="on">Sesler</button><button id="tabW">Kelimeler</button></div>
+  <div class="tabs"><button id="tabS" class="on" data-t="sounds">Sesler</button><button id="tabW" data-t="words">Kelimeler</button></div>
 </header>
 <main>
   <div id="empty" class="note hidden">Bu sayfada henüz ses yok. Önce <b>tools/make-voices.mjs</b> çalıştırılmalı; o, sesleri bu sayfanın içine koyar.</div>
   <section id="secS">
-    <div class="note">Her sesi A, B, C, D düğmeleriyle dinle. Doğru olanın altındaki <b>Bunu seç</b>'e bas. Hiçbiri doğru değilse <b>Hiçbiri olmadı</b>. Emin değilsen seçme: eksik ses, yanlış sesten iyidir. Bu sesler sonra record.html ile kaydedilebilir.</div>
+    <div class="note" data-t="noteS">Her sesi A, B, C, D düğmeleriyle dinle. Doğru olanın altındaki <b>Bunu seç</b>'e bas. Hiçbiri doğru değilse <b>Hiçbiri olmadı</b>. Emin değilsen seçme: eksik ses, yanlış sesten iyidir. Bu sesler sonra record.html ile kaydedilebilir.</div>
     <div id="listS"></div>
   </section>
   <section id="secW" class="hidden">
-    <div class="note">Kelimeler, <b>Kötü</b> diye işaretlemedikçe iyi sayılır. Turuncu olanları otomatik kontrol beğenmedi ya da bir kişinin dinlemesi gerekiyor; onlar en üstte.</div>
-    <div class="tools"><button id="playAll">▶ Hepsini sırayla çal</button><button id="playFlag">▶ Sadece turuncuları çal</button><button id="stopAll" class="hidden">■ Durdur</button></div>
+    <div class="note" data-t="noteW">Kelimeler, <b>Kötü</b> diye işaretlemedikçe iyi sayılır. Turuncu olanları otomatik kontrol beğenmedi ya da bir kişinin dinlemesi gerekiyor; onlar en üstte.</div>
+    <div class="tools"><button id="playAll" data-t="all">▶ Hepsini sırayla çal</button><button id="playFlag" data-t="flagged">▶ Sadece turuncuları çal</button><button id="stopAll" class="hidden" data-t="stop">■ Durdur</button></div>
     <div id="listW"></div>
   </section>
 </main>
 <footer>
-  <button id="saveSel">Seçimleri kaydet</button>
-  <button id="finish">Bitti, dosyayı kaydet</button>
-  <button id="share" class="hidden">Paylaş</button>
+  <button id="saveSel" data-t="save">Seçimleri kaydet</button>
+  <button id="finish" data-t="finish">Bitti, dosyayı kaydet</button>
+  <button id="share" class="hidden" data-t="share">Paylaş</button>
 </footer>
 <div id="toast"></div>
 <script>
@@ -104,11 +105,22 @@ function reviewOutput(R,st){
 /*PURE-END*/
 
 const $=id=>document.getElementById(id);
+// The person who approves the sounds is an Australian English speaker, so the page is in English and Turkish.
+const EN={ title:'Little Learners · Sound check', sounds:'Sounds', words:'Words', heard:'Words heard', bad:'Bad', all:'▶ Play all', flagged:'▶ Play orange ones only', stop:'■ Stop', save:'Save my choices', finish:'Done, save the file', share:'Share',
+  noteS:'Listen to A, B, C and D. Tap <b>Choose</b> under the one that is the pure letter sound: not the letter name ("ess"), and no "uh" after it ("tuh"). If none is right, tap <b>None is right</b>. If you are not sure, choose none: a missing sound is better than a wrong one.',
+  noteW:'A word counts as good unless you tap <b>Bad</b>. Please listen to the orange ones first. Tap Bad if the word is unclear or does not sound Australian.',
+  as:x=>`as in "${x}"`, same:'same sound', none:'None is right', pick:'Choose', picked:'Chosen', no:'no clip', listen:'Please listen to this one', auto:'Automatic check', saved:'Your choices are saved.', nosave:'This browser cannot keep your choices. Finish before you close the page.', noplay:'This clip did not play.', done:'reading-sounds.json is saved.', sum:(s,w)=>`${s} letter sounds (with twins) and ${w} words are in the file.` };
+const TR={ title:'Little Learners · Ses dinleme', sounds:'Sesler', words:'Kelimeler', heard:'Kelimeler dinlenen', bad:'Kötü', all:'▶ Hepsini sırayla çal', flagged:'▶ Sadece turuncuları çal', stop:'■ Durdur', save:'Seçimleri kaydet', finish:'Bitti, dosyayı kaydet', share:'Paylaş',
+  noteS:$('secS').querySelector('.note').innerHTML, noteW:$('secW').querySelector('.note').innerHTML,
+  as:x=>`"${x}" kelimesindeki gibi`, same:'aynı ses', none:'Hiçbiri olmadı', pick:'Bunu seç', picked:'Seçildi', no:'aday yok', listen:'', auto:'Otomatik kontrol', saved:'Seçimler kaydedildi.', nosave:'Bu tarayıcı seçimleri saklayamadı. Sayfayı kapatmadan bitir.', noplay:'Bu ses çalınamadı.', done:'reading-sounds.json kaydedildi.', sum:(s,w)=>`${s} harf sesi (eşleriyle) ve ${w} kelime dosyaya yazıldı.` };
+let lang='en'; try{ lang=localStorage.getItem('ll_review_lang')||(/^tr/i.test(navigator.language||'')?'tr':'en'); }catch(e){}
+let T=lang==='tr'?TR:EN;
+function setLang(l){ lang=l; T=l==='tr'?TR:EN; document.documentElement.lang=l; document.querySelectorAll('[data-t]').forEach(e=>{ e.innerHTML=T[e.dataset.t]; }); $('lang').textContent=l==='tr'?'English':'Türkçe'; }
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='ll_review_v1_'+(REVIEW.made||'x');
 let st={snd:{},bad:{},heard:{}};
 try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.snd) st=Object.assign(st,s); }catch(e){}
-function save(quiet){ try{ localStorage.setItem(KEY,JSON.stringify(st)); if(!quiet) toast('Seçimler kaydedildi.'); return true; }catch(e){ if(!quiet) toast('Bu tarayıcı seçimleri saklayamadı. Sayfayı kapatmadan bitir.'); return false; } }
+function save(quiet){ try{ localStorage.setItem(KEY,JSON.stringify(st)); if(!quiet) toast(T.saved); return true; }catch(e){ if(!quiet) toast(T.nosave); return false; } }
 function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2600); }
 
 // ---------- sound (Web Audio, unlocked by the first tap for iOS Safari) ----------
@@ -124,7 +136,7 @@ function stop(){ if(cur){ try{ cur.onended=null; cur.stop(); }catch(e){} cur=nul
 function play(url){ const c=ctx(); if(!c||!url) return Promise.resolve(false); stop();
   return decodeData(c,url).then(b=>new Promise(res=>{ const n=c.createBufferSource(); n.buffer=b; n.connect(c.destination); cur=n;
     let done=false; const end=()=>{ if(done) return; done=true; if(cur===n) cur=null; res(true); };
-    n.onended=end; setTimeout(end,b.duration*1000+300); n.start(0); })).catch(()=>{ toast('Bu ses çalınamadı.'); return false; }); }
+    n.onended=end; setTimeout(end,b.duration*1000+300); n.start(0); })).catch(()=>{ toast(T.noplay); return false; }); }
 
 // ---------- drawing ----------
 function progress(){ const p=reviewProgress(REVIEW,st);
@@ -134,11 +146,11 @@ function drawSounds(){ const list=$('listS'); list.innerHTML='';
   REVIEW.sounds.forEach(s=>{ const pick=st.snd[s.key]; const card=document.createElement('div');
     card.className='card'+(pick==='none'?' none':pick?' done':''); card.dataset.key=s.key;
     const twins=(s.twins||[]).map(t=>t.replace('snd_','')).join(', ');
-    card.innerHTML=`<div class="top"><div class="g">${esc(s.text)}</div><div class="info"><b>"${esc(s.ex)}" kelimesindeki gibi</b><small>${esc(s.tr)}</small><small>${esc(s.tip)}${twins?' · aynı ses: '+twins:''}</small></div></div><div class="cands"></div>
-      <button class="nonebtn${pick==='none'?' on':''}">Hiçbiri olmadı</button>`;
+    card.innerHTML=`<div class="top"><div class="g">${esc(s.text)}</div><div class="info"><b>${esc(T.as(s.ex))}</b>${lang==='tr'?`<small>${esc(s.tr)}</small>`:''}<small>${esc(s.tip)}${twins?' · '+T.same+': '+twins:''}</small></div></div><div class="cands"></div>
+      <button class="nonebtn${pick==='none'?' on':''}">${T.none}</button>`;
     const box=card.querySelector('.cands');
     ['A','B','C','D'].forEach(L=>{ const c=s.cands.find(x=>x.label===L); const d=document.createElement('div'); d.className='cand'+(c?'':' miss');
-      d.innerHTML=`<button class="play" ${c?'':'disabled'} aria-label="${L} dinle">▶ ${L}</button><button class="pick${pick===L?' on':''}" ${c?'':'disabled'}>${pick===L?'Seçildi':'Bunu seç'}</button><div class="how">${c?esc(c.how):'aday yok'}</div>`;
+      d.innerHTML=`<button class="play" ${c?'':'disabled'} aria-label="${L} dinle">▶ ${L}</button><button class="pick${pick===L?' on':''}" ${c?'':'disabled'}>${pick===L?T.picked:T.pick}</button><div class="how">${c?esc(c.how):T.no}</div>`;
       if(c){ const pb=d.querySelector('.play'); pb.onclick=async()=>{ pb.classList.add('lit'); await play(c.data); pb.classList.remove('lit'); };
         d.querySelector('.pick').onclick=()=>{ st.snd[s.key]=(st.snd[s.key]===L?undefined:L); if(!st.snd[s.key]) delete st.snd[s.key]; save(true); drawSounds(); progress(); }; }
       box.appendChild(d); });
@@ -147,8 +159,8 @@ function drawSounds(){ const list=$('listS'); list.innerHTML='';
 }
 function drawWords(){ const list=$('listW'); list.innerHTML='';
   REVIEW.words.forEach(w=>{ const r=document.createElement('div'); r.className='row'+(w.flag?' flag':'')+(st.bad[w.key]?' bad':''); r.dataset.key=w.key;
-    r.innerHTML=`<div class="w">${esc(w.text)}${w.flag?`<small>${esc(w.flag)}</small>`:''}</div><span class="heard">${st.heard[w.key]?'✓':''}</span>
-      <button class="play" aria-label="Dinle">▶</button><button class="badbtn${st.bad[w.key]?' on':''}">Kötü</button>`;
+    r.innerHTML=`<div class="w">${esc(w.text)}${w.flag?`<small>${esc(lang==='tr'?w.flag:(w.auto?T.listen:T.auto+': '+w.flag.replace(/^Otomatik kontrol: /,'')))}</small>`:''}</div><span class="heard">${st.heard[w.key]?'✓':''}</span>
+      <button class="play" aria-label="Dinle">▶</button><button class="badbtn${st.bad[w.key]?' on':''}">${T.bad}</button>`;
     r.querySelector('.play').onclick=()=>playWord(w,r);
     r.querySelector('.badbtn').onclick=()=>{ if(st.bad[w.key]) delete st.bad[w.key]; else st.bad[w.key]=true; save(true); drawWords(); progress(); };
     list.appendChild(r); });
@@ -170,15 +182,16 @@ $('saveSel').onclick=()=>save(false);
 // ---------- the file ----------
 function outBlob(){ return new Blob([JSON.stringify(reviewOutput(REVIEW,st))],{type:'application/json'}); }
 function summary(){ const o=reviewOutput(REVIEW,st); const s=Object.keys(o.sounds).filter(k=>k.startsWith('snd_')).length, w=Object.keys(o.sounds).filter(k=>k.startsWith('word_')).length;
-  return `${s} harf sesi (eşleriyle) ve ${w} kelime dosyaya yazıldı.`; }
+  return T.sum(s,w); }
 $('finish').onclick=()=>{ save(true); const a=document.createElement('a'); a.href=URL.createObjectURL(outBlob()); a.download='reading-sounds.json';
-  document.body.appendChild(a); a.click(); a.remove(); toast('reading-sounds.json kaydedildi. '+summary()); };
+  document.body.appendChild(a); a.click(); a.remove(); toast(T.done+' '+summary()); };
 try{ if(navigator.canShare&&window.File){ const f=new File(['{}'],'x.json',{type:'application/json'}); if(navigator.canShare({files:[f]})){ $('share').classList.remove('hidden');
   $('share').onclick=()=>{ save(true); navigator.share({files:[new File([outBlob()],'reading-sounds.json',{type:'application/json'})],title:'Little Learners sesleri'}).catch(()=>{}); }; } } }catch(e){}
 
 if(!REVIEW.sounds.length&&!REVIEW.words.length) $('empty').classList.remove('hidden');
 if(REVIEW.fake){ const n=document.createElement('div'); n.className='note'; n.textContent='DENEME: bu sayfadaki sesler sahte (bip ve hışırtı). Sadece sayfayı denemek için.'; document.querySelector('main').prepend(n); }
-drawSounds(); drawWords(); progress();
+$('lang').onclick=()=>{ setLang(lang==='tr'?'en':'tr'); try{ localStorage.setItem('ll_review_lang',lang); }catch(e){} drawSounds(); drawWords(); };
+setLang(lang); drawSounds(); drawWords(); progress();
 </script>
 </body>
 </html>
