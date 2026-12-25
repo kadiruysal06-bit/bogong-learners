@@ -17,12 +17,18 @@
      Numbers  -> Count 1-100    +  Number Hunt (count & choose)
      Coloring -> free coloring (controls at the BOTTOM, reachable)
      Feelings -> daily feelings check-in
+     Reading  -> phonics: Sound Hunt, Sound Train, Read It, Word Builder,
+                 Clap It, Tricky Words, Little Books (13 steps, teacher
+                 screen: hold the apple button for 3 seconds)
 
   ADD YOUR SOUNDS: make a folder  audio/  next to this file.
      audio/letter_a.mp3 ... letter_z.mp3
      audio/number_1.mp3 ... number_100.mp3
      audio/feeling_happy.mp3 ... etc.
      audio/click.mp3  audio/correct.mp3  audio/wrong.mp3  audio/applause.mp3
+     Reading: audio/snd_s.mp3 ... (single sounds, see RECORDING-LIST.md) and
+     audio/word_cat.mp3 ... (whole words). Or record them with record.html.
+     Single sounds NEVER fall back to the practice voice.
   Missing files never break the game; a temporary practice voice
   fills in until your MP3s are added (turn off with the top-right button).
 
@@ -73,6 +79,7 @@
     min-height:clamp(120px,26vh,230px); transition:transform .1s; }
   .tile:active{ transform:scale(.97); }
   .tile .big{ font-size:clamp(40px,10vmin,92px); line-height:1; }
+  .tile .big svg{ height:.9em; width:auto; display:block; }
   .tile .lab{ font-size:clamp(17px,3.4vmin,32px); font-weight:800; }
   .tile.letters{ background:var(--letters); } .tile.numbers{ background:var(--numbers); }
   .tile.coloring{ background:var(--coloring); } .tile.feelings{ background:var(--feelings); }
@@ -218,6 +225,179 @@
   .waving{ animation:bounce 2s ease-in-out infinite; }
 
   @media (max-width:520px){ .feelgrid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:600px){ .menu.three{ grid-template-columns:repeat(2,1fr); } }
+  /* ---------- Reading ---------- */
+  :root{ --reading:#2f9e6e; --rd-vowel:#e5484d; --rd-cons:#2f6fd6; --rd-tap:clamp(64px,10vmin,140px); }
+  .tile.reading{ background:var(--reading); }
+  .menu.three{ grid-template-columns:repeat(3,1fr); }
+  .rd-hub{ width:min(96vw,1200px); display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,2vmin,22px); }
+  .rd-hub .tile{ min-height:clamp(110px,22vh,220px); padding:clamp(8px,1.6vmin,18px); }
+  .rd-hub .tile .big{ font-size:clamp(34px,8vmin,80px); }
+  .rd-hub .tile .big svg{ height:1.1em; width:auto; }
+  .rd-hub .tile .lab{ font-size:clamp(15px,2.8vmin,28px); }
+  .tile.rd-a{ background:#ef6350; } .tile.rd-b{ background:#16a394; } .tile.rd-c{ background:#f6a723; } .tile.rd-d{ background:#4bb3fd; }
+  .tile.rd-e{ background:#8b5cf6; } .tile.rd-f{ background:#ec6ea3; } .tile.rd-g{ background:#2f9e6e; }
+  .rd-hubtop{ display:flex; align-items:center; gap:.8rem; justify-content:center; width:100%; }
+  .rd-stepbadge{ background:#fff; box-shadow:var(--shadow); border-radius:999px; padding:.35rem 1.1rem; font-weight:800;
+    font-size:clamp(15px,2.8vmin,26px); display:flex; align-items:center; gap:.5rem; }
+  .rd-stepbadge svg{ height:1.5em; width:auto; }
+  .rd-teacherbtn{ position:absolute; right:clamp(8px,1.6vmin,18px); bottom:clamp(8px,1.6vmin,18px); width:clamp(48px,7vmin,64px); height:clamp(48px,7vmin,64px);
+    border-radius:50%; background:#fff; box-shadow:var(--shadow); display:grid; place-items:center; font-size:clamp(20px,3.4vmin,28px); opacity:.75; touch-action:none; }
+  .rd-teacherbtn svg.ring{ position:absolute; inset:-4px; width:calc(100% + 8px); height:calc(100% + 8px); transform:rotate(-90deg); }
+  .rd-teacherbtn svg.ring circle{ fill:none; stroke:var(--reading); stroke-width:6; stroke-dasharray:189; stroke-dashoffset:189; }
+  .rd-teacherbtn.holding svg.ring circle{ transition:stroke-dashoffset 3s linear; stroke-dashoffset:0; }
+
+  /* game layout: picture and prompt up top, answers low (reachable on a wall board) */
+  .rd-game{ flex:1; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+    padding:clamp(6px,1.4vmin,16px) clamp(8px,2vmin,24px) clamp(14px,3vmin,36px); gap:clamp(6px,1.4vmin,16px); position:relative; }
+  .rd-top{ flex:1; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(6px,1.6vmin,18px); }
+  .rd-low{ width:100%; display:flex; flex-direction:column; align-items:center; gap:clamp(8px,1.8vmin,18px); }
+  .rd-dots{ display:flex; gap:clamp(6px,1.2vmin,12px); position:absolute; top:clamp(6px,1.4vmin,14px); left:50%; transform:translateX(-50%); z-index:4; }
+  .rd-dots span{ width:clamp(14px,2.4vmin,24px); height:clamp(14px,2.4vmin,24px); border-radius:50%; background:#fff; box-shadow:0 2px 0 rgba(0,0,0,.12); }
+  .rd-dots span.done{ background:var(--sun); }
+  .rd-dots span.now{ outline:3px solid var(--reading); outline-offset:2px; }
+  .rd-card{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(10px,2.4vmin,30px) clamp(16px,3.4vmin,44px);
+    display:flex; align-items:center; justify-content:center; gap:clamp(6px,1.4vmin,16px); position:relative; }
+  .rd-word svg.rd-glyphs{ height:clamp(70px,17vmin,210px); width:auto; display:block; }
+  .rd-wordwrap{ display:flex; align-items:flex-start; gap:clamp(4px,1vmin,12px); }
+  .rd-gr{ display:flex; flex-direction:column; align-items:center; gap:clamp(2px,.6vmin,6px); border-radius:14px; padding:0 2px; transition:background .15s, transform .15s; }
+  .rd-gr.lit{ background:#fff3a0; transform:translateY(-4px); }
+  .rd-gr svg.rd-glyphs{ height:clamp(70px,17vmin,210px); width:auto; display:block; }
+  .rd-btn-mark{ height:clamp(8px,1.4vmin,14px); display:flex; justify-content:center; }
+  .rd-btn-mark i{ display:block; background:var(--ink); border-radius:999px; height:100%; }
+  .rd-btn-mark i.dot{ width:clamp(8px,1.4vmin,14px); }
+  .rd-btn-mark i.dash{ width:clamp(34px,6vmin,66px); }
+  .rd-speaker{ width:var(--rd-tap); height:var(--rd-tap); border-radius:50%; background:var(--reading); color:#fff; box-shadow:var(--shadow);
+    font-size:clamp(28px,5vmin,56px); display:grid; place-items:center; position:relative; }
+  .rd-speaker:active{ transform:translateY(3px); }
+  .rd-speaker .miss{ position:absolute; right:6%; top:6%; width:12px; height:12px; border-radius:50%; background:#c9ced6; display:none; }
+  .rd-speaker.missing .miss{ display:block; }
+  .rd-speaker.pulse{ animation:hintpulse 1s ease-in-out 2; }
+  .rd-choices{ display:flex; gap:clamp(10px,2.6vmin,34px); justify-content:center; flex-wrap:nowrap; }
+  .rd-choice{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); min-width:var(--rd-tap); min-height:var(--rd-tap);
+    display:grid; place-items:center; padding:clamp(6px,1.2vmin,14px); transition:transform .08s; position:relative; }
+  .rd-choice:active{ transform:scale(.96); }
+  .rd-choice.good{ background:#c8f0c2; animation:pop .4s; }
+  .rd-choice.bad{ animation:shake .4s; }
+  .rd-choice.hint{ animation:hintpulse 1s ease-in-out infinite; box-shadow:0 0 0 5px #7cc576, var(--shadow); }
+  .rd-choices.locked .rd-choice:not(.good){ opacity:.5; }
+  .rd-choice.pic{ width:clamp(110px,24vmin,280px); height:clamp(110px,24vmin,280px); }
+  .rd-choice .rd-pic{ width:88%; height:88%; display:block; }
+  .rd-choice img.rd-pic{ object-fit:contain; border-radius:16px; -webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 96%); mask-image:radial-gradient(ellipse at center,#000 62%,transparent 96%); }
+  .rd-choice.letter{ width:clamp(96px,19vmin,220px); height:clamp(96px,19vmin,220px); }
+  .rd-choice.letter svg.rd-glyphs{ height:72%; width:auto; max-width:90%; }
+  .rd-choice.word{ min-width:clamp(120px,24vmin,300px); height:clamp(90px,17vmin,190px); }
+  .rd-choice.word svg.rd-glyphs{ height:70%; width:auto; max-width:92%; }
+  .rd-bigpic{ width:clamp(130px,30vmin,360px); height:clamp(130px,30vmin,360px); background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); display:grid; place-items:center; }
+  .rd-bigpic .rd-pic{ width:86%; height:86%; display:block; }
+  .rd-bigpic img.rd-pic{ object-fit:contain; border-radius:18px; }
+  .rd-hint-text{ font-weight:800; font-size:clamp(16px,3vmin,30px); text-align:center; min-height:1.3em; }
+
+  /* round finished */
+  .rd-done{ position:absolute; inset:0; background:rgba(255,255,255,.94); z-index:12; display:none; flex-direction:column; align-items:center; justify-content:center; gap:clamp(12px,3vmin,30px); }
+  .rd-done.show{ display:flex; }
+  .rd-done .stars{ font-size:clamp(40px,10vmin,100px); letter-spacing:.1em; }
+  .rd-done .row{ display:flex; gap:clamp(12px,3vmin,30px); }
+  .rd-bigbtn{ background:var(--reading); color:#fff; font-weight:800; font-size:clamp(18px,3.4vmin,34px); border-radius:999px; box-shadow:var(--shadow);
+    min-height:var(--rd-tap); padding:0 clamp(20px,4vmin,48px); display:flex; align-items:center; gap:.5rem; }
+  .rd-bigbtn.alt{ background:#fff; color:var(--ink); }
+  .rd-bigbtn:active{ transform:translateY(3px); }
+
+  /* Sound Train */
+  .rd-train{ display:flex; align-items:flex-end; gap:clamp(4px,1vmin,12px); padding-bottom:6px; }
+  .rd-engine{ width:clamp(90px,17vmin,200px); flex:none; }
+  .rd-car{ position:relative; width:clamp(92px,17vmin,200px); height:clamp(92px,17vmin,200px); background:#fff; border-radius:18px; box-shadow:var(--shadow);
+    border:5px solid #ffd23f; display:grid; place-items:center; transition:transform .12s, background .12s; }
+  .rd-car svg.rd-glyphs{ height:70%; width:auto; max-width:88%; }
+  .rd-car::before,.rd-car::after{ content:''; position:absolute; bottom:-16px; width:24%; aspect-ratio:1; border-radius:50%; background:var(--ink); border:4px solid #c9ced6; }
+  .rd-car::before{ left:12%; } .rd-car::after{ right:12%; }
+  .rd-car.lit{ background:#fff3a0; transform:translateY(-8px); }
+  .rd-car.bump{ animation:pop .35s; }
+  .rd-track{ position:relative; width:100%; max-width:min(96vw,1400px); height:clamp(64px,11vmin,120px); border-radius:999px; background:#fff; box-shadow:var(--shadow); touch-action:none; }
+  .rd-track .rail{ position:absolute; left:4%; right:4%; top:50%; height:6px; transform:translateY(-50%); background:repeating-linear-gradient(90deg,#c9ced6 0 18px,transparent 18px 30px); }
+  .rd-track .fill{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:999px; background:rgba(47,158,110,.22); }
+  .rd-track .knob{ position:absolute; top:50%; left:0; width:var(--rd-tap); height:var(--rd-tap); transform:translate(-10%,-50%); border-radius:50%;
+    background:var(--reading); box-shadow:var(--shadow); display:grid; place-items:center; color:#fff; font-size:clamp(26px,4.6vmin,48px); }
+  .rd-track.hint .knob{ animation:slidehint 1.6s ease-in-out infinite; }
+  @keyframes slidehint{ 0%,100%{ margin-left:0 } 50%{ margin-left:40px } }
+
+  .rd-enginebtn{ background:none; padding:0; }
+  .rd-twordin{ display:flex; align-items:flex-end; gap:2px; }
+  .rd-twordin .ch svg.rd-glyphs{ height:clamp(50px,10vmin,120px); width:auto; }
+  /* Word Builder */
+  .rd-boxes{ display:flex; gap:clamp(8px,1.8vmin,20px); }
+  .rd-box{ width:clamp(88px,15vmin,180px); height:clamp(88px,15vmin,180px); border-radius:18px; border:5px dashed #9aa3b2; background:rgba(255,255,255,.7); display:grid; place-items:center; transition:background .15s; }
+  .rd-box.filled{ border-style:solid; border-color:#7cc576; background:#fff; }
+  .rd-box.over{ background:#fff3a0; }
+  .rd-box.hint{ animation:hintpulse 1s ease-in-out infinite; }
+  .rd-box svg.rd-glyphs{ height:70%; width:auto; max-width:88%; }
+  .rd-tiles{ display:flex; gap:clamp(10px,2vmin,24px); flex-wrap:wrap; justify-content:center; }
+  .rd-tile{ width:clamp(84px,14vmin,170px); height:clamp(84px,14vmin,170px); border-radius:18px; background:#fff; box-shadow:var(--shadow);
+    display:grid; place-items:center; touch-action:none; transition:transform .35s ease; position:relative; z-index:2; }
+  .rd-tile.drag{ transition:none; z-index:20; box-shadow:0 1rem 2rem rgba(0,0,0,.25); }
+  .rd-tile.used{ visibility:hidden; }
+  .rd-tile.hint{ animation:hintpulse 1s ease-in-out infinite; }
+  .rd-tile svg.rd-glyphs{ height:70%; width:auto; max-width:88%; pointer-events:none; }
+
+  /* Clap It */
+  .rd-drum{ width:clamp(150px,28vmin,320px); height:clamp(150px,28vmin,320px); border-radius:50%; display:grid; place-items:center; background:none; touch-action:manipulation; }
+  .rd-drum svg{ width:100%; height:100%; }
+  .rd-drum.hit svg{ animation:drumhit .18s ease; }
+  @keyframes drumhit{ 0%{transform:scale(1)} 40%{transform:scale(.92)} 100%{transform:scale(1)} }
+  .rd-beats{ display:flex; gap:clamp(10px,2vmin,22px); min-height:clamp(30px,5vmin,56px); align-items:center; }
+  .rd-beats span{ width:clamp(28px,5vmin,56px); height:clamp(28px,5vmin,56px); border-radius:50%; background:#ffd23f; box-shadow:0 3px 0 rgba(0,0,0,.15); animation:pop .3s; }
+  .rd-beats span.ghost{ background:#fff; opacity:.8; }
+  .rd-beats span.lit{ background:#ef6350; }
+
+  /* Tricky Words */
+  .rd-tricky{ display:flex; gap:clamp(12px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
+  .rd-tword{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(10px,2vmin,24px) clamp(16px,3vmin,36px); display:flex; gap:clamp(2px,.6vmin,8px); align-items:flex-end; }
+  .rd-tword .ch{ display:flex; flex-direction:column; align-items:center; }
+  .rd-tword .heart{ height:clamp(22px,4vmin,44px); font-size:clamp(20px,3.8vmin,40px); line-height:1; color:#e5484d; }
+  .rd-tword svg.rd-glyphs{ height:clamp(70px,14vmin,170px); width:auto; }
+  .rd-choice.word .heart{ display:none; }
+
+  /* Little Books */
+  .rd-shelf{ display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
+  .rd-cover{ width:clamp(150px,26vmin,300px); background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(8px,1.6vmin,16px); display:flex; flex-direction:column; align-items:center; gap:.4rem; position:relative; }
+  .rd-cover .rd-scene{ width:100%; border-radius:14px; }
+  .rd-cover svg.rd-glyphs{ height:clamp(26px,4.6vmin,52px); width:auto; max-width:100%; }
+  .rd-cover.locked{ opacity:.45; }
+  .rd-cover.locked::after{ content:'🔒'; position:absolute; top:8px; right:10px; font-size:clamp(20px,3.6vmin,36px); }
+  .rd-page{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); width:min(94vw,1100px); flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(8px,2vmin,24px); gap:clamp(8px,2vmin,24px); }
+  .rd-page .rd-scene{ width:auto; max-width:100%; flex:1; min-height:0; border-radius:16px; }
+  .rd-sentence{ display:flex; flex-wrap:wrap; gap:clamp(10px,2.4vmin,30px); justify-content:center; align-items:flex-end; }
+  .rd-sword{ border-radius:14px; padding:2px 6px; }
+  .rd-sword.lit{ background:#fff3a0; }
+  .rd-sword svg.rd-glyphs{ height:clamp(56px,11vmin,130px); width:auto; display:block; }
+  .rd-booknav{ display:flex; align-items:center; gap:clamp(14px,3vmin,40px); }
+  .rd-booknav .arrow{ width:var(--rd-tap); height:var(--rd-tap); }
+  .rd-booknav .arrow[disabled]{ opacity:.3; }
+
+  /* Teacher screen */
+  .rd-teacher{ position:fixed; inset:0; z-index:60; background:rgba(43,37,64,.45); display:none; align-items:center; justify-content:center; }
+  .rd-teacher.show{ display:flex; }
+  .rd-tpanel{ background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); width:min(96vw,1100px); max-height:94vh; overflow:auto; padding:clamp(12px,2.4vmin,28px); display:flex; flex-direction:column; gap:clamp(10px,2vmin,20px); user-select:text; -webkit-user-select:text; }
+  .rd-tpanel h2{ margin:0; font-size:clamp(18px,3.2vmin,30px); }
+  .rd-tpanel h3{ margin:0; font-size:clamp(15px,2.6vmin,22px); }
+  .rd-tpanel p{ margin:0; font-size:clamp(13px,2.2vmin,18px); }
+  .rd-steps{ display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(120px,18vmin,190px),1fr)); gap:clamp(6px,1.2vmin,12px); }
+  .rd-stepbtn{ border-radius:16px; background:#f1f5f9; padding:.5rem .7rem; text-align:left; font-weight:700; font-size:clamp(13px,2.1vmin,18px); min-height:56px; border:3px solid transparent; }
+  .rd-stepbtn b{ display:block; font-size:1.15em; }
+  .rd-stepbtn.on{ border-color:var(--reading); background:#e3f6ec; }
+  .rd-sounds{ display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(64px,10vmin,96px),1fr)); gap:clamp(6px,1.2vmin,12px); }
+  .rd-sbtn{ position:relative; aspect-ratio:1; border-radius:16px; background:#f1f5f9; display:grid; place-items:center; }
+  .rd-sbtn svg.rd-glyphs{ height:58%; width:auto; max-width:86%; }
+  .rd-sbtn .tag{ position:absolute; right:4px; top:4px; font-size:11px; font-weight:800; border-radius:999px; padding:1px 6px; background:#e5484d; color:#fff; display:none; }
+  .rd-sbtn.missing .tag{ display:block; }
+  .rd-sbtn.missing{ background:#fdeceb; }
+  .rd-sbtn small{ position:absolute; bottom:3px; left:0; right:0; text-align:center; font-size:11px; color:#6b6880; }
+  .rd-trow{ display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; }
+  .rd-tbtn{ background:#f1f5f9; border-radius:999px; font-weight:800; padding:.6rem 1.1rem; font-size:clamp(13px,2.2vmin,18px); min-height:48px; }
+  .rd-tbtn.main{ background:var(--reading); color:#fff; }
+  .rd-note{ color:#6b6880; }
+  @media (max-width:820px){ .rd-hub{ grid-template-columns:repeat(2,1fr); } .rd-hub .tile{ min-height:clamp(84px,14vh,140px); } }
+  @media (max-height:520px){ .rd-hub{ grid-template-columns:repeat(4,1fr); } .rd-hub .tile{ min-height:70px; } .rd-hub .tile .big{ font-size:28px; } }
   @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
 </style>
 </head>
@@ -234,12 +414,13 @@
   <section class="screen active" id="home">
     <div class="stage">
       <div class="hello">Hello! What shall we play?</div>
-      <div class="menu two">
+      <div class="menu three">
         <button class="tile letters"  onclick="go('letters')"><div class="big">Aa</div><div class="lab">Letters</div></button>
         <button class="tile numbers"  onclick="go('numbers')"><div class="big">123</div><div class="lab">Numbers</div></button>
+        <button class="tile reading"  onclick="go('reading')"><div class="big" id="rdHomeGlyph">abc</div><div class="lab">Reading</div></button>
         <button class="tile coloring" onclick="go('coloring')"><div class="big">🎨</div><div class="lab">Coloring</div></button>
         <button class="tile feelings" onclick="go('feelings')"><div class="big">🙂</div><div class="lab">Feelings</div></button>
-        <button class="tile pop wide" onclick="go('pop')"><div class="big">🎈</div><div class="lab">Balloon Pop</div></button>
+        <button class="tile pop" onclick="go('pop')"><div class="big">🎈</div><div class="lab">Balloon Pop</div></button>
       </div>
       <div class="mascot-home waving" id="homeMascot"></div>
     </div>
@@ -388,9 +569,33 @@
       <div class="camnote" id="birdNote">Starting camera…</div>
     </div>
   </section>
+  <section class="screen" id="reading">
+    <div class="stage">
+      <div class="rd-hubtop"><div class="rd-stepbadge" id="rdStepBadge">Step 1</div></div>
+      <div class="rd-hub">
+        <button class="tile rd-a" onclick="go('rd-hunt')"><div class="big">👂</div><div class="lab">Sound Hunt</div></button>
+        <button class="tile rd-b" onclick="go('rd-train')"><div class="big">🚂</div><div class="lab">Sound Train</div></button>
+        <button class="tile rd-d" onclick="go('rd-read')"><div class="big">👀</div><div class="lab">Read It</div></button>
+        <button class="tile rd-c" onclick="go('rd-build')"><div class="big">🧩</div><div class="lab">Word Builder</div></button>
+        <button class="tile rd-e" onclick="go('rd-clap')"><div class="big">🥁</div><div class="lab">Clap It</div></button>
+        <button class="tile rd-f" onclick="go('rd-tricky')"><div class="big">❤️</div><div class="lab">Tricky Words</div></button>
+        <button class="tile rd-g" onclick="go('rd-books')"><div class="big">📚</div><div class="lab">Little Books</div></button>
+      </div>
+    </div>
+    <button class="rd-teacherbtn" id="rdTeacherBtn" aria-label="Teacher (hold 3 seconds)">🍎<svg class="ring" viewBox="0 0 68 68"><circle cx="34" cy="34" r="30"/></svg></button>
+  </section>
+  <section class="screen" id="rd-hunt"><div class="rd-game" id="rdHunt"></div></section>
+  <section class="screen" id="rd-train"><div class="rd-game" id="rdTrain"></div></section>
+  <section class="screen" id="rd-build"><div class="rd-game" id="rdBuild"></div></section>
+  <section class="screen" id="rd-read"><div class="rd-game" id="rdRead"></div></section>
+  <section class="screen" id="rd-clap"><div class="rd-game" id="rdClap"></div></section>
+  <section class="screen" id="rd-tricky"><div class="rd-game" id="rdTrickyGame"></div></section>
+  <section class="screen" id="rd-books"><div class="stage"><div class="prompt">Choose a book</div><div class="rd-shelf" id="rdShelf"></div></div></section>
+  <section class="screen" id="rd-book"><div class="rd-game" id="rdBookView"></div></section>
 </div>
 
 <div id="reaction"></div>
+<div class="rd-teacher" id="rdTeacher"><div class="rd-tpanel" id="rdTeacherPanel"></div></div>
 
 <script>
 const AUDIO_BASE='audio/';
@@ -451,18 +656,27 @@ function fallbackText(key){
   if(key.startsWith('letter_')){ const L=key.slice(7).toUpperCase(); const w=LETTERS.find(x=>x.L===L); return w?L+'. '+w.word:L; }
   if(key.startsWith('number_')) return key.slice(7);
   if(key.startsWith('feeling_')) return key.slice(8);
+  if(key.startsWith('word_')) return key.slice(5);
+  if(key.startsWith('snd_')) return '';
   if(key==='correct'||key==='applause') return 'Well done!';
   if(key==='wrong') return 'Try again';
   return '';
 }
 const _cache={};
 function playSound(key,spoken){
-  if(!soundOn) return;
+  if(!soundOn) return Promise.resolve(false);
+  const phoneme=key.startsWith('snd_');   // a single letter sound: never use the computer voice
   let a=_cache[key];
   if(!a){ const src = EMBED[key] || (AUDIO_BASE+(AUDIO[key]||(key+'.mp3'))); a=new Audio(src); _cache[key]=a; }
   try{ a.currentTime=0; }catch(e){}
-  const p=a.play();
-  if(p&&p.catch) p.catch(()=>{ if(useVoice) speak(spoken!=null?spoken:fallbackText(key)); });
+  return new Promise(res=>{
+    let done=false; const fin=ok=>{ if(!done){ done=true; res(ok); } };
+    a.onended=()=>fin(true);
+    let p; try{ p=a.play(); }catch(e){ p=Promise.reject(e); }
+    if(p&&p.then) p.then(()=>{ const d=(a.duration&&isFinite(a.duration))?a.duration*1000:800; setTimeout(()=>fin(true),Math.min(d,4000)+60); })
+      .catch(()=>{ if(phoneme){ if(typeof rdMissing==='function') rdMissing(key); } else if(useVoice) speak(spoken!=null?spoken:fallbackText(key)); fin(false); });
+    else fin(true);
+  });
 }
 function speak(t){
   if(!useVoice||!soundOn||!t||!('speechSynthesis' in window)) return;
@@ -503,6 +717,7 @@ const TITLES={ home:'🌟 Little Learners', letters:'🔤 Letters', 'letters-lea
 let current='home';
 function go(id){
   playSound('click');
+  if(typeof rdClearTimers==='function') rdClearTimers();
   if((current==='pop-balloon'||current==='pop-bird') && id!==current) stopCamGame();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -518,6 +733,7 @@ function go(id){
   if(id==='coloring-draw') setTimeout(fitCanvas,60);
   if(id==='pop-balloon') startBalloon();
   if(id==='pop-bird') startBird();
+  if(id==='reading'||id.startsWith('rd-')) rdEnter(id);
 }
 function up(){ const p=PARENT[current]; if(p) go(p); }
 
@@ -877,6 +1093,797 @@ function birdLoop(){
   if(cameraOn) scanHits(document.getElementById('birdVideo'), birdObjs, catchBird, w, h);
   camRAF=requestAnimationFrame(birdLoop);
 }
+/*RD-DATA-START*/
+/* ---------- Reading: data (13 steps of synthetic phonics) ---------- */
+/* Each grapheme: id (used in sound keys snd_<id>), the letters shown, step,
+   an example word and a recording tip. th = unvoiced (thin), th2 = voiced (this). */
+const RD_GRAPHEMES=[
+ {id:'s',t:'s',step:1,ex:'sun',tip:'sss (stretch it)'},
+ {id:'a',t:'a',step:1,ex:'ant',tip:'a as in ant, short'},
+ {id:'t',t:'t',step:1,ex:'tap',tip:'t, whisper it, no "uh"'},
+ {id:'p',t:'p',step:1,ex:'pan',tip:'p, whisper it, no "uh"'},
+ {id:'i',t:'i',step:1,ex:'pin',tip:'i as in pin, short'},
+ {id:'n',t:'n',step:1,ex:'net',tip:'nnn (stretch it)'},
+ {id:'m',t:'m',step:2,ex:'mop',tip:'mmm (stretch it)'},
+ {id:'d',t:'d',step:2,ex:'dog',tip:'d, short, no "uh"'},
+ {id:'g',t:'g',step:2,ex:'gap',tip:'g as in gap, short, no "uh"'},
+ {id:'o',t:'o',step:2,ex:'on',tip:'o as in on, short'},
+ {id:'c',t:'c',step:2,ex:'cat',tip:'k sound, whisper it'},
+ {id:'f',t:'f',step:2,ex:'fan',tip:'fff (stretch it)'},
+ {id:'k',t:'k',step:3,ex:'kit',tip:'k sound, whisper it (same as c)'},
+ {id:'e',t:'e',step:3,ex:'net',tip:'e as in net, short'},
+ {id:'r',t:'r',step:3,ex:'rat',tip:'rrr (stretch it, no "uh")'},
+ {id:'u',t:'u',step:3,ex:'up',tip:'u as in up, short'},
+ {id:'b',t:'b',step:4,ex:'bat',tip:'b, short, no "uh"'},
+ {id:'h',t:'h',step:4,ex:'hat',tip:'h, a breath, no "uh"'},
+ {id:'l',t:'l',step:4,ex:'leg',tip:'lll (stretch it)'},
+ {id:'j',t:'j',step:5,ex:'jam',tip:'j, short, no "uh"'},
+ {id:'w',t:'w',step:5,ex:'web',tip:'w, short, no "uh"'},
+ {id:'v',t:'v',step:5,ex:'van',tip:'vvv (stretch it)'},
+ {id:'y',t:'y',step:6,ex:'yes',tip:'y as in yes, short'},
+ {id:'z',t:'z',step:6,ex:'zip',tip:'zzz (stretch it)'},
+ {id:'x',t:'x',step:7,ex:'box',tip:'ks, as at the end of box'},
+ {id:'qu',t:'qu',step:7,ex:'quiz',tip:'kw, whispered'},
+ {id:'ck',t:'ck',step:8,ex:'duck',tip:'k sound, whisper it (same as c)'},
+ {id:'th',t:'th',step:8,ex:'thin',tip:'th as in thin, no voice'},
+ {id:'th2',t:'th',step:8,ex:'this',tip:'th as in this, with voice'},
+ {id:'wh',t:'wh',step:8,ex:'when',tip:'w sound (same as w)'},
+ {id:'ll',t:'ll',step:9,ex:'bell',tip:'lll (same as l)'},
+ {id:'ss',t:'ss',step:9,ex:'kiss',tip:'sss (same as s)'},
+ {id:'ff',t:'ff',step:9,ex:'puff',tip:'fff (same as f)'},
+ {id:'zz',t:'zz',step:9,ex:'buzz',tip:'zzz (same as z)'},
+ {id:'ch',t:'ch',step:10,ex:'chip',tip:'ch, short, no "uh"'},
+ {id:'sh',t:'sh',step:10,ex:'ship',tip:'shhh (stretch it)'},
+ {id:'ng',t:'ng',step:10,ex:'ring',tip:'ng as at the end of ring'}
+];
+const RD_G=Object.fromEntries(RD_GRAPHEMES.map(g=>[g.id,g]));
+const RD_VOWELS=new Set(['a','e','i','o','u']);
+/* graphemes that make the same sound (never offered side by side as different answers) */
+const RD_SAME=[['c','k','ck'],['s','ss'],['l','ll'],['f','ff'],['z','zz'],['w','wh']];
+/* sounds that are easy to mix up: good, useful wrong answers */
+const RD_NEAR={a:['e','u','o','i'],e:['i','a','u'],i:['e','a','o'],o:['u','a'],u:['o','a','e'],
+  b:['d','p'],d:['b','t','g'],p:['b','t'],t:['d','p','k'],m:['n'],n:['m','ng'],g:['k','d'],c:['g','t'],k:['g','t'],
+  f:['th','v'],v:['f','w'],s:['sh','z','f'],z:['s'],sh:['ch','s'],ch:['sh','j'],j:['ch','g'],th:['f','th2'],th2:['th','v'],
+  r:['w','l'],l:['r','w'],w:['r','v'],h:['f'],y:['j'],x:['ck','s'],qu:['w','k'],ck:['g','t'],wh:['v'],
+  ll:['l'],ss:['sh'],ff:['th'],zz:['ss'],ng:['n','m']};
+
+const RD_STEPS=[
+ {n:1,label:'s a t p i n'},{n:2,label:'m d g o c f'},{n:3,label:'k e r u'},{n:4,label:'b h l'},
+ {n:5,label:'j w v'},{n:6,label:'y z'},{n:7,label:'x qu'},{n:8,label:'ck th wh'},{n:9,label:'ll ss ff zz'},
+ {n:10,label:'ch sh ng'},{n:11,label:'frog, flag (CCVC)'},{n:12,label:'nest, hand (CVCC)'},{n:13,label:'stand (CCVCC)'}
+];
+
+/* Words, written as their sounds. "-" separates sounds; th2 = voiced th.
+   A picture is used only for words in RD_PIC_WORDS (unmistakable drawings);
+   the others (nap, zap ...) appear in the Sound Train only. */
+const RD_WORD_SRC=[
+ // step 1
+ 'a-n-t','p-a-n','p-i-n','t-a-p','t-i-n','s-a-t','s-i-t','n-a-p','p-a-t','t-i-p','n-i-p','p-i-t','a-t','i-t','i-n','a-n','t-a-n','s-a-p','s-i-p','n-i-t',
+ // step 2
+ 'd-o-g','c-a-t','m-a-p','f-a-n','c-o-t','p-i-g','m-o-p','p-o-t','c-a-p','t-o-p','m-a-t','d-i-g','g-o-t','f-o-g','d-i-d','m-a-d','f-i-t','n-o-d','s-a-d','d-o-t','d-i-p','o-n','n-o-t','g-a-p','f-a-t','t-a-g','c-o-d','m-a-n','d-a-d','f-i-n',
+ // step 3
+ 's-u-n','t-e-n','c-u-p','r-u-g','n-e-t','m-u-g','n-u-t','b-u-n','p-e-n','r-a-t','r-e-d','k-i-t','r-u-n','c-u-t','u-p','r-i-p','r-o-d','g-u-m','r-a-g','k-i-d','p-e-t','m-e-n','m-u-d','t-u-b','m-u-m','s-u-m',
+ // step 4
+ 'h-a-t','b-e-d','b-u-s','l-e-g','l-o-g','h-e-n','b-a-t','b-a-g','b-u-g','b-i-n','h-u-t','h-o-p','h-u-g','h-i-t','b-i-g','h-o-t','l-o-t','l-e-t','b-i-t','h-i-m','h-i-p','l-a-p','h-u-m','c-a-b','b-u-d','r-u-b','l-i-t','h-a-m','b-a-d','b-e-t','l-i-d','l-i-p',
+ // step 5
+ 'j-a-m','j-u-g','v-a-n','w-e-b','j-e-t','w-e-t','w-i-n','w-a-g','v-e-t','j-o-g','j-o-b','w-i-g','w-i-t','j-a-b',
+ // step 6
+ 'z-i-p','y-e-s','y-u-m','y-e-t','y-a-p','z-a-p',
+ // step 7
+ 'b-o-x','f-o-x','s-i-x','m-i-x','qu-i-z','w-a-x','f-i-x','qu-i-t','t-a-x','qu-i-p',
+ // step 8
+ 'd-u-ck','s-o-ck','r-o-ck','l-o-ck','b-a-th','t-i-ck','m-o-th','th-i-n','th2-i-s','th2-a-t','th2-e-n','th2-e-m','wh-e-n','k-i-ck','b-a-ck','p-i-ck','th-i-ck','s-i-ck','p-a-ck','d-e-ck','p-e-ck','l-i-ck','p-a-th','wh-i-p','wh-i-z','n-e-ck',
+ // step 9
+ 'b-e-ll','h-i-ll','k-i-ss','p-u-ff','b-u-zz','f-i-zz','o-ff','m-e-ss','h-i-ss','f-e-ll','t-e-ll','y-e-ll','w-i-ll','m-i-ss','f-i-ll','m-o-ss','b-o-ss','f-u-ss','l-e-ss','c-u-ff','d-o-ll','j-a-zz','f-u-zz',
+ // step 10
+ 'sh-i-p','f-i-sh','r-i-ng','k-i-ng','ch-i-ck','sh-e-ll','ch-i-p','ch-i-n','sh-o-p','ch-o-p','m-u-ch','w-i-sh','sh-u-t','s-i-ng','l-o-ng','b-a-ng','r-i-ch','s-u-ch','h-a-ng','s-o-ng','r-u-sh','c-a-sh','m-a-sh','sh-e-d','d-i-sh','w-i-ng',
+ // step 11 (CCVC)
+ 'f-r-o-g','f-l-a-g','c-r-a-b','d-r-u-m','p-l-u-g','p-l-u-m','b-r-i-ck','c-l-o-ck','t-r-u-ck','d-r-e-ss','s-t-o-p','s-w-i-m','c-l-a-p','s-t-e-p','s-p-o-t','t-r-i-p','g-r-i-n','s-p-i-n','g-l-a-d','s-n-a-p','s-k-i-p','f-l-i-p','d-r-i-p','s-l-i-p','g-r-a-b','t-r-o-t','s-t-e-m','s-n-i-ff','s-m-e-ll','b-l-a-ck','b-l-o-ck','s-l-e-d','t-w-i-g','s-l-u-g',
+ // step 12 (CVCC)
+ 'n-e-s-t','h-a-n-d','t-e-n-t','m-i-l-k','l-a-m-p','b-e-l-t','m-a-s-k','ch-e-s-t','b-e-n-ch','b-u-l-b','j-u-m-p','m-e-l-t','h-e-l-p','l-i-f-t','b-e-s-t','h-u-n-t','s-o-f-t','f-a-s-t','l-o-s-t','b-u-m-p','w-e-n-t','s-a-n-d','p-o-n-d','m-i-n-t','t-u-s-k','g-i-f-t','d-e-s-k','l-u-n-ch',
+ // step 13 (CCVCC)
+ 'p-l-a-n-t','s-t-u-m-p','s-t-a-n-d','c-r-u-s-t','f-r-o-s-t','b-l-e-n-d','t-w-i-s-t','p-r-i-n-t','s-p-e-n-d','g-r-a-n-d','s-t-a-m-p','t-r-u-s-t','b-l-i-m-p','c-r-i-s-p'
+];
+/* Only these words get a picture (each one has an original drawing in RD_PICS). */
+const RD_PIC_WORDS=['ant','pan','pin','tap','tin',
+ 'dog','cat','map','fan','cot','pig','mop','pot','cap','top',
+ 'sun','ten','cup','rug','net','mug','nut','bun','pen','rat',
+ 'hat','bed','bus','leg','log','hen','bat','bag','bug','bin','hut',
+ 'jam','jug','van','web','zip','box','fox','six',
+ 'duck','sock','rock','lock','bath','tick','bell','hill',
+ 'ship','fish','ring','king','chick','shell',
+ 'frog','flag','crab','drum','plug','plum','brick','clock','truck','dress',
+ 'nest','hand','tent','milk','lamp','belt','mask','chest','bench','bulb',
+ 'plant','stump'];
+
+function rdText(g){ return g==='th2'?'th':g; }
+function rdIsVowel(g){ return RD_VOWELS.has(g); }
+function rdPattern(gs){ return gs.map(g=>rdIsVowel(g)?'V':'C').join(''); }
+function rdWordStep(gs){
+  let s=1; for(const g of gs){ if(!RD_G[g]) throw new Error('unknown grapheme '+g); s=Math.max(s,RD_G[g].step); }
+  const p=rdPattern(gs);
+  const startCC=/^CC/.test(p), endCC=/CC$/.test(p);
+  if(startCC&&endCC) s=Math.max(s,13); else if(startCC) s=Math.max(s,11); else if(endCC) s=Math.max(s,12);
+  return s;
+}
+const RD_WORDS=RD_WORD_SRC.map(src=>{ const g=src.split('-'); const w=g.map(rdText).join('');
+  return {w, g, step:rdWordStep(g), pic:RD_PIC_WORDS.includes(w)}; });
+const RD_WORD=Object.fromEntries(RD_WORDS.map(x=>[x.w,x]));
+
+/* Tricky words: two per step for steps 1-7; the tricky part is marked with a heart. */
+const RD_TRICKY=[
+ {w:'I',step:1,heart:[0]},{w:'the',step:1,heart:[2]},
+ {w:'to',step:2,heart:[1]},{w:'is',step:2,heart:[1]},
+ {w:'was',step:3,heart:[1,2]},{w:'said',step:3,heart:[1,2]},
+ {w:'he',step:4,heart:[1]},{w:'she',step:4,heart:[2]},
+ {w:'we',step:5,heart:[1]},{w:'my',step:5,heart:[1]},
+ {w:'you',step:6,heart:[1,2]},{w:'are',step:6,heart:[0,1,2]},
+ {w:'go',step:7,heart:[1]},{w:'no',step:7,heart:[1]}
+];
+
+/* Little Books: original stories. Every word must be decodable at the book's step,
+   or a tricky word already taught (checked by the automatic tests). */
+const RD_BOOKS=[
+ {id:'pip',title:'Pip the Cat',pages:[
+   {text:'Pip is a cat.',scene:'pip1'},
+   {text:'Pip sat on a mat.',scene:'pip2'},
+   {text:'A dog sat on Pip!',scene:'pip3'},
+   {text:'Pip is mad.',scene:'pip4'}]},
+ {id:'bus',title:'The Red Bus',pages:[
+   {text:'The bus is red.',scene:'bus1'},
+   {text:'Mum got on the bus.',scene:'bus2'},
+   {text:'It is hot on the bus.',scene:'bus3'},
+   {text:'Mum had a nap.',scene:'bus4'}]},
+ {id:'fish',title:'The Big Fish',pages:[
+   {text:'Josh got a big net.',scene:'fish1'},
+   {text:'A fish is in the net.',scene:'fish2'},
+   {text:'Josh will let the fish go.',scene:'fish3'},
+   {text:'Off the fish shot!',scene:'fish4'}]}
+];
+/* Spelling of book words as sounds (names and words not in RD_WORDS). */
+const RD_BOOK_WORDS={pip:'p-i-p',a:'a',josh:'j-o-sh',had:'h-a-d',shot:'sh-o-t'};
+
+/* Clap It: the 26 alphabet pictures plus two 4-beat words. Syllables are spoken one by one. */
+const RD_CLAP={aeroplane:['air','oh','plane'],bear:['bear'],cow:['cow'],dinosaur:['dye','no','sore'],
+  elephant:['el','uh','fant'],fox:['fox'],grapes:['grapes'],hippo:['hip','oh'],iguana:['ig','wah','nuh'],
+  jellyfish:['jel','lee','fish'],koala:['koh','ah','lah'],lion:['lie','on'],moon:['moon'],nest:['nest'],owl:['owl'],
+  penguin:['pen','gwin'],queen:['queen'],rocket:['rock','it'],snail:['snail'],turtle:['ter','tull'],
+  unicorn:['you','nee','corn'],vulture:['vull','cher'],wombat:['wom','bat'],xylophone:['zy','loh','fone'],
+  'yo-yo':['yo','yo'],zebra:['zeb','ruh'],caterpillar:['cat','er','pill','ar'],watermelon:['war','ter','mel','on']};
+
+/* ---------- Reading: pure helpers (also used by the automatic tests) ---------- */
+function rdTaught(step){ return RD_GRAPHEMES.filter(g=>g.step<=step).map(g=>g.id); }
+function rdSameSound(a,b){ if(a===b) return true; return RD_SAME.some(set=>set.includes(a)&&set.includes(b)); }
+function rdRand(n,rng){ return Math.floor((rng||Math.random)()*n); }
+function rdShuffle(a,rng){ for(let i=a.length-1;i>0;i--){ const j=rdRand(i+1,rng); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* A bag of answer positions: every position comes up equally often, in a random order. */
+function rdPosBag(n,rng){ let bag=[]; return ()=>{ if(!bag.length) bag=rdShuffle([...Array(n).keys(),...Array(n).keys()],rng); return bag.pop(); }; }
+/* Pick a word for a game: only taught sounds, the newest step weighted up, not one of the last 4. */
+function rdPickWord(step,history,filter,rng){
+  let pool=RD_WORDS.filter(x=>x.step<=step&&(!filter||filter(x)));
+  if(!pool.length) return null;
+  let fresh=pool.filter(x=>!history.slice(-4).includes(x.w));
+  if(!fresh.length) fresh=pool;
+  const weighted=[]; fresh.forEach(x=>{ const k=x.step===step?4:(x.step===step-1?2:1); for(let i=0;i<k;i++) weighted.push(x); });
+  return weighted[rdRand(weighted.length,rng)];
+}
+/* How alike two words are: words that differ in just one sound make the most useful wrong answers. */
+function rdLikeness(a,b){
+  if(a.w===b.w) return -1;
+  if(a.g.length===b.g.length){ let diff=0; a.g.forEach((g,i)=>{ if(!rdSameSound(g,b.g[i])) diff++; });
+    if(diff===0) return -1; if(diff===1) return 10; return 10-diff*3; }
+  let share=0; b.g.forEach(g=>{ if(a.g.includes(g)) share++; }); return share-Math.abs(a.g.length-b.g.length);
+}
+/* Two picture words to go with the right one: most alike first (cat -> cot, cap). */
+function rdPicDistractors(target,step,rng){
+  const cand=RD_WORDS.filter(x=>x.pic&&x.w!==target.w);
+  const scored=rdShuffle(cand.slice(),rng).map(x=>({x,s:rdLikeness(target,x)+(x.step<=step?2:0)})).filter(o=>o.s>=0);
+  scored.sort((p,q)=>q.s-p.s);
+  const out=[]; for(const o of scored){ if(out.length===2) break; if(!out.some(y=>y.w===o.x.w)) out.push(o.x); }
+  for(const x of rdShuffle(cand.slice(),rng)){ if(out.length===2) break; if(!out.includes(x)) out.push(x); }
+  return out;
+}
+/* Letters for Sound Hunt: useful near sounds first, never two letters that make the same sound. */
+function rdSoundDistractors(target,step,n,rng){
+  const taught=rdTaught(step).filter(g=>g!=='th2'||target==='th2');
+  const ok=g=>!rdSameSound(g,target)&&rdText(g)!==rdText(target);
+  let out=[];
+  const near=(RD_NEAR[target]||[]).filter(g=>taught.includes(g)&&ok(g));
+  rdShuffle(near,rng);
+  for(const g of near){ if(out.length>=n) break; if(!out.some(o=>rdSameSound(o,g)||rdText(o)===rdText(g))) out.push(g); }
+  for(const g of rdShuffle(taught.slice(),rng)){ if(out.length>=n) break; if(ok(g)&&!out.some(o=>rdSameSound(o,g)||rdText(o)===rdText(g))) out.push(g); }
+  return out;
+}
+/* Extra tiles for Word Builder: one changed sound (a vowel swap and a near consonant). */
+function rdTileDistractors(word,step,rng){
+  const taught=rdTaught(step).filter(g=>g!=='th2');
+  const out=[]; const vowelIdx=word.g.findIndex(rdIsVowel);
+  const v=word.g[vowelIdx]; const vs=(RD_NEAR[v]||[]).filter(g=>taught.includes(g)&&!word.g.includes(g));
+  if(vs.length) out.push(vs[rdRand(vs.length,rng)]);
+  const cons=word.g.filter(g=>!rdIsVowel(g));
+  for(const c of rdShuffle(cons.slice(),rng)){ const near=(RD_NEAR[c]||[]).filter(g=>taught.includes(g)&&!word.g.some(w=>rdSameSound(w,g))&&!out.includes(g));
+    if(near.length){ out.push(near[rdRand(near.length,rng)]); break; } }
+  while(out.length<2){ const g=taught[rdRand(taught.length,rng)]; if(!word.g.some(w=>rdSameSound(w,g))&&!out.includes(g)) out.push(g); }
+  return out;
+}
+function rdTrickyTaught(step){ return RD_TRICKY.filter(t=>t.step<=Math.min(step,7)); }
+/* Book words: lower case, no punctuation. */
+function rdBookTokens(text){ return text.split(/\s+/).map(t=>t.replace(/[^A-Za-z']/g,'')).filter(Boolean); }
+/* The lowest step at which every word of a book is decodable or a taught tricky word. */
+function rdBookStep(book){
+  let s=1;
+  for(const p of book.pages) for(const tok of rdBookTokens(p.text)){
+    const low=tok.toLowerCase();
+    const tr=RD_TRICKY.find(t=>t.w.toLowerCase()===low);
+    if(tr){ s=Math.max(s,tr.step); continue; }
+    const wd=RD_WORD[low];
+    if(wd){ s=Math.max(s,wd.step); continue; }
+    const src=RD_BOOK_WORDS[low];
+    if(src){ s=Math.max(s,rdWordStep(src.split('-'))); continue; }
+    return 99; // a word that is not taught yet
+  }
+  return s;
+}
+/*RD-DATA-END*/
+/* ---------- Reading: simple letter shapes (own stroke font: single-storey a and g on every device) ----------
+   Each glyph: width w and an SVG path on a 0..110 box (baseline 80, x-height 45, ascender 12). */
+const RD_FONT={
+ a:{w:50,d:'M39.5 45 V80',c:[[22,62.5,17.5]]},
+ b:{w:50,d:'M8 12 V80',c:[[25.5,62.5,17.5]]},
+ c:{w:44,d:'M38 50.5 A17.5 17.5 0 1 0 38 74.5'},
+ d:{w:50,d:'M39.5 12 V80',c:[[22,62.5,17.5]]},
+ e:{w:46,d:'M6 62.5 H39 A17.5 17.5 0 1 0 35 75'},
+ f:{w:34,d:'M31 16 Q18 8 16 24 V80 M6 46 H28'},
+ g:{w:50,d:'M39.5 45 V92 Q39.5 103 24 103 Q13 103 8 97',c:[[22,62.5,17.5]]},
+ h:{w:48,d:'M8 12 V80 M8 60 Q8 45 23 45 Q38 45 38 60 V80'},
+ i:{w:22,d:'M11 45 V80',dot:[11,28]},
+ j:{w:28,d:'M18 45 V92 Q18 103 6 101',dot:[18,28]},
+ k:{w:42,d:'M8 12 V80 M35 45 L8 67 M17 59 L37 80'},
+ l:{w:22,d:'M11 12 V80'},
+ m:{w:66,d:'M8 45 V80 M8 58 Q8 45 21 45 Q33 45 33 58 V80 M33 58 Q33 45 45 45 Q57 45 57 58 V80'},
+ n:{w:48,d:'M8 45 V80 M8 60 Q8 45 23 45 Q38 45 38 60 V80'},
+ o:{w:48,d:'',c:[[23,62.5,17.5]]},
+ p:{w:50,d:'M8 45 V105',c:[[25.5,62.5,17.5]]},
+ q:{w:50,d:'M39.5 45 V105',c:[[22,62.5,17.5]]},
+ r:{w:36,d:'M8 45 V80 M8 61 Q11 45 31 47'},
+ s:{w:42,d:'M35 51 Q29 44 21 45 Q8 46 9 54 Q10 61 21 62.5 Q34 64 34 72 Q33 81 20 80 Q11 80 6 74'},
+ t:{w:34,d:'M16 18 V72 Q16 81 29 79 M5 45 H30'},
+ u:{w:48,d:'M8 45 V66 Q8 80 23 80 Q38 80 38 66 M38 45 V80'},
+ v:{w:44,d:'M5 45 L22 80 L39 45'},
+ w:{w:60,d:'M5 45 L17 80 L30 52 L43 80 L55 45'},
+ x:{w:44,d:'M7 45 L37 80 M37 45 L7 80'},
+ y:{w:44,d:'M5 45 L22 79 M39 45 L18 97 Q14 104 5 102'},
+ z:{w:44,d:'M8 45 H36 L8 80 H38'},
+ A:{w:54,d:'M5 80 L27 12 L49 80 M13 56 H41'},
+ B:{w:52,d:'M8 80 V12 H26 Q42 12 42 28 Q42 44 26 44 H8 M26 44 Q46 44 46 62 Q46 80 26 80 H8'},
+ C:{w:52,d:'M48 22 Q40 12 28 12 Q6 12 6 46 Q6 80 28 80 Q40 80 48 70'},
+ D:{w:54,d:'M8 12 V80 H22 Q48 80 48 46 Q48 12 22 12 Z'},
+ F:{w:46,d:'M8 80 V12 H42 M8 44 H36'},
+ I:{w:24,d:'M12 12 V80 M3 12 H21 M3 80 H21'},
+ J:{w:42,d:'M34 12 V64 Q34 82 18 80 Q8 79 5 70'},
+ M:{w:62,d:'M8 80 V12 L31 56 L54 12 V80'},
+ O:{w:58,d:'',e:[[29,46,22,34]]},
+ P:{w:48,d:'M8 80 V12 H26 Q42 12 42 29 Q42 46 26 46 H8'},
+ R:{w:50,d:'M8 80 V12 H26 Q42 12 42 29 Q42 46 26 46 H8 M24 46 L44 80'},
+ T:{w:48,d:'M4 12 H44 M24 12 V80'},
+ '.':{w:16,d:'',dotf:[7,77]},
+ '!':{w:18,d:'M9 12 V60',dotf:[9,77]},
+ ',':{w:16,d:'M9 74 Q10 84 4 91'},
+ "'":{w:14,d:'M7 12 V26'},
+ ' ':{w:24,d:''}
+};
+/* Draw a string as an inline SVG. colors: optional array of colours, one per character. */
+function rdGlyphs(str,opts){
+  opts=opts||{}; const sw=opts.stroke||9; let x=0; const parts=[];
+  [...str].forEach((ch,i)=>{ const g=RD_FONT[ch]||RD_FONT[ch.toLowerCase()]||RD_FONT[' '];
+    const col=(opts.colors&&opts.colors[i])||opts.color||'currentColor';
+    let p='';
+    if(g.d) p+=`<path d="${g.d}"/>`;
+    (g.c||[]).forEach(c=>{ p+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`; });
+    (g.e||[]).forEach(e=>{ p+=`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2]}" ry="${e[3]}"/>`; });
+    if(g.dot) p+=`<circle cx="${g.dot[0]}" cy="${g.dot[1]}" r="${sw*.62}" fill="${col}" stroke="none"/>`;
+    if(g.dotf) p+=`<circle cx="${g.dotf[0]}" cy="${g.dotf[1]}" r="${sw*.62}" fill="${col}" stroke="none"/>`;
+    parts.push(`<g transform="translate(${x} 0)" stroke="${col}">${p}</g>`);
+    x+=g.w+(opts.gap||4);
+  });
+  const w=Math.max(1,x-(opts.gap||4)+4);
+  const top=4, h=104;
+  return {w, h, svg:`<svg class="${opts.cls||'rd-glyphs'}" viewBox="-2 ${top} ${w} ${h}" ${opts.height?`style="height:${opts.height}"`:''} xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-label="${str.replace(/"/g,'')}">${parts.join('')}</svg>`};
+}
+/*RD-PICS-START*/
+/* ---------- Reading: original picture drawings (inline SVG, 100x100) ---------- */
+const RD_INK='#3b3355';
+const RD_S='stroke="'+RD_INK+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+function rdEye(x,y,r){ r=r||3.4; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${RD_INK}"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`; }
+function rdWheel(x,y,r){ return `<circle cx="${x}" cy="${y}" r="${r}" fill="#3b3355"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#c9ced6"/>`; }
+const RD_PICS={
+ant:`<g ${RD_S}><path d="M30 62 L18 80 M46 64 L44 86 M62 62 L74 82 M32 58 L16 46 M48 60 L50 40 M62 58 L80 46" stroke-width="3"/><path d="M76 44 Q80 26 90 20 M80 46 Q92 36 96 40" fill="none" stroke-width="2.4"/><ellipse cx="22" cy="60" rx="16" ry="12" fill="#5a3a22"/><ellipse cx="48" cy="60" rx="11" ry="8" fill="#5a3a22"/><circle cx="72" cy="52" r="10" fill="#5a3a22"/></g>${rdEye(75,49,2.4)}`,
+pan:`<g ${RD_S}><path d="M70 50 L96 41 L99 49 L73 59Z" fill="#3b3355"/><ellipse cx="42" cy="55" rx="31" ry="24" fill="#5b6270"/><ellipse cx="42" cy="53" rx="24" ry="17" fill="#8a93a3"/></g>`,
+pin:`<g ${RD_S}><path d="M22 84 L66 34" stroke-width="5" stroke="#8a93a3"/><path d="M22 84 L66 34" stroke-width="2" stroke="#d6dae1"/><circle cx="71" cy="28" r="12" fill="#e84a5f"/><circle cx="67" cy="24" r="3.5" fill="#fff" stroke="none"/></g>`,
+tap:`<g ${RD_S}><rect x="6" y="30" width="54" height="13" rx="4" fill="#aeb6c2"/><rect x="47" y="30" width="13" height="30" rx="4" fill="#aeb6c2"/><rect x="34" y="22" width="5" height="9" fill="#8a93a3"/><rect x="24" y="15" width="25" height="9" rx="4" fill="#4bb3fd"/><path d="M53.5 66 q-5 7 0 9 q5-2 0-9z" fill="#4bb3fd"/><path d="M53.5 80 q-5 7 0 9 q5-2 0-9z" fill="#4bb3fd"/></g>`,
+tin:`<g ${RD_S}><rect x="27" y="24" width="46" height="60" fill="#c9ced6"/><ellipse cx="50" cy="84" rx="23" ry="7" fill="#c9ced6"/><rect x="27" y="38" width="46" height="32" fill="#e8554e" stroke="none"/><path d="M27 38 H73 M27 70 H73" /><circle cx="50" cy="54" r="9" fill="#fff"/><path d="M50 46 v-4" stroke="#35c759"/><ellipse cx="50" cy="24" rx="23" ry="7" fill="#e3e6ea"/><ellipse cx="50" cy="24" rx="16" ry="4" fill="none"/><path d="M27 24 V84 M73 24 V84"/></g>`,
+dog:`<g ${RD_S}><ellipse cx="22" cy="50" rx="11" ry="22" fill="#8b5a2b" transform="rotate(18 22 50)"/><ellipse cx="78" cy="50" rx="11" ry="22" fill="#8b5a2b" transform="rotate(-18 78 50)"/><circle cx="50" cy="52" r="28" fill="#e0a86a"/><ellipse cx="50" cy="66" rx="15" ry="11" fill="#f6dcb8"/><path d="M50 63 v6 M43 71 q7 6 14 0"/><path d="M47 73 q3 9 6 0" fill="#ff7a8a"/><ellipse cx="50" cy="60" rx="6.5" ry="4.5" fill="${RD_INK}"/></g>${rdEye(40,46)}${rdEye(60,46)}`,
+cat:`<g ${RD_S}><path d="M25 44 L28 14 L48 32Z" fill="#f6a33c"/><path d="M75 44 L72 14 L52 32Z" fill="#f6a33c"/><path d="M30 34 L31 22 L40 30Z" fill="#ffb3c1" stroke="none"/><path d="M70 34 L69 22 L60 30Z" fill="#ffb3c1" stroke="none"/><circle cx="50" cy="56" r="28" fill="#f6a33c"/><path d="M38 34 q2 6 0 9 M50 30 v10 M62 34 q-2 6 0 9" stroke="#d9791a"/><path d="M46 60 h8 l-4 5z" fill="#ff7a8a"/><path d="M50 65 q-4 6 -9 3 M50 65 q4 6 9 3"/><path d="M14 58 L36 62 M14 68 L36 66 M86 58 L64 62 M86 68 L64 66" stroke-width="1.8"/><ellipse cx="40" cy="52" rx="4" ry="5.5" fill="#35a853"/><ellipse cx="60" cy="52" rx="4" ry="5.5" fill="#35a853"/><ellipse cx="40" cy="52" rx="1.6" ry="4.5" fill="${RD_INK}" stroke="none"/><ellipse cx="60" cy="52" rx="1.6" ry="4.5" fill="${RD_INK}" stroke="none"/></g>`,
+map:`<g ${RD_S}><path d="M10 22 L36 15 L63 23 L90 16 V80 L63 87 L36 79 L10 86Z" fill="#f4e7c5"/><path d="M36 15 V79 M63 23 V87" stroke-width="1.6"/><path d="M14 30 q10-6 18 2 q4 10 -6 16 q-10 2 -12-6z" fill="#7cc576" stroke-width="1.6"/><path d="M66 62 q12-4 20 4 v12 l-20 5z" fill="#9fd8ff" stroke-width="1.6"/><path d="M22 70 q14-10 24-24 q10-14 24-10" fill="none" stroke="#e8554e" stroke-dasharray="4 4"/><path d="M66 30 l10 10 M76 30 l-10 10" stroke="#e8554e" stroke-width="4"/></g>`,
+fan:`<g ${RD_S}><rect x="46" y="70" width="8" height="16" fill="#8a93a3"/><ellipse cx="50" cy="88" rx="20" ry="6" fill="#8a93a3"/><circle cx="50" cy="42" r="31" fill="#e9f4ff"/><g fill="#4bb3fd"><ellipse cx="50" cy="26" rx="8" ry="15"/><ellipse cx="50" cy="26" rx="8" ry="15" transform="rotate(120 50 42)"/><ellipse cx="50" cy="26" rx="8" ry="15" transform="rotate(240 50 42)"/></g><circle cx="50" cy="42" r="6" fill="#3b3355"/><path d="M19 42 H81 M50 11 V73" stroke-width="1" opacity=".35"/></g>`,
+cot:`<g ${RD_S}><rect x="12" y="30" width="76" height="46" fill="none" stroke="#c88a4a" stroke-width="5"/><path d="M22 30 V76 M31 30 V76 M40 30 V76 M49 30 V76 M58 30 V76 M67 30 V76 M76 30 V76" stroke="#c88a4a" stroke-width="3"/><rect x="14" y="62" width="72" height="10" fill="#9fd8ff" stroke="none"/><path d="M12 76 V90 M88 76 V90" stroke="#c88a4a" stroke-width="5"/><path d="M8 28 H92" stroke="#c88a4a" stroke-width="6"/></g>`,
+pig:`<g ${RD_S}><path d="M26 40 L22 18 L42 30Z" fill="#f28aa8"/><path d="M74 40 L78 18 L58 30Z" fill="#f28aa8"/><circle cx="50" cy="55" r="29" fill="#f7a8c0"/><ellipse cx="50" cy="64" rx="14" ry="10" fill="#f28aa8"/><ellipse cx="45" cy="64" rx="2.5" ry="4" fill="${RD_INK}" stroke="none"/><ellipse cx="55" cy="64" rx="2.5" ry="4" fill="${RD_INK}" stroke="none"/><path d="M42 78 q8 5 16 0" fill="none"/></g>${rdEye(39,47)}${rdEye(61,47)}`,
+mop:`<g ${RD_S}><path d="M66 6 L50 50" stroke="#c88a4a" stroke-width="6"/><rect x="38" y="48" width="26" height="10" rx="3" fill="#4bb3fd" transform="rotate(20 51 53)"/><g stroke="#d6dae1" stroke-width="7" fill="none" stroke-linecap="round"><path d="M38 58 q-6 14 -4 32"/><path d="M44 60 q-2 14 2 32"/><path d="M50 62 q2 14 8 30"/><path d="M56 63 q6 12 14 26"/><path d="M61 62 q10 10 18 20"/></g><g stroke="#9aa3b2" stroke-width="1.4" fill="none"><path d="M38 58 q-6 14 -4 32 M50 62 q2 14 8 30 M61 62 q10 10 18 20"/></g></g>`,
+pot:`<g ${RD_S}><path d="M40 24 q-4-6 0-12 M52 24 q-4-6 0-12 M64 24 q-4-6 0-12" fill="none" stroke="#aeb6c2"/><rect x="6" y="46" width="12" height="7" rx="3" fill="#3b3355"/><rect x="82" y="46" width="12" height="7" rx="3" fill="#3b3355"/><path d="M18 42 H82 V76 Q82 86 72 86 H28 Q18 86 18 76Z" fill="#4f5d75"/><rect x="14" y="36" width="72" height="9" rx="4" fill="#6c7a93"/><rect x="45" y="29" width="10" height="7" rx="3" fill="#3b3355"/></g>`,
+cap:`<g ${RD_S}><path d="M22 62 Q22 28 52 28 Q80 28 80 62Z" fill="#2e9bff"/><path d="M52 28 V62" stroke-width="1.6"/><path d="M22 62 Q52 54 94 66 Q64 78 22 68Z" fill="#1f6fbf"/><circle cx="52" cy="27" r="4" fill="#1f6fbf"/></g>`,
+top:`<g ${RD_S}><rect x="45" y="8" width="10" height="20" rx="4" fill="#c88a4a"/><path d="M16 46 Q50 18 84 46 Q70 66 52 90 Q50 92 48 90 Q30 66 16 46Z" fill="#ef6350"/><path d="M20 50 Q50 34 80 50" fill="none" stroke="#ffd23f" stroke-width="6"/><path d="M28 62 Q50 52 72 62" fill="none" stroke="#4bb3fd" stroke-width="5"/></g>`,
+sun:`<g ${RD_S}><g stroke="#f6a723" stroke-width="5"><path d="M50 6 V18 M50 82 V94 M6 50 H18 M82 50 H94 M19 19 L27 27 M73 73 L81 81 M81 19 L73 27 M27 73 L19 81"/></g><circle cx="50" cy="50" r="24" fill="#ffd23f"/><path d="M40 56 q10 9 20 0" fill="none"/></g>${rdEye(41,45,3)}${rdEye(59,45,3)}`,
+ten:`<text x="50" y="58" text-anchor="middle" font-size="54" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="#16a394" stroke="${RD_INK}" stroke-width="2">10</text><g fill="#ef6350" stroke="${RD_INK}" stroke-width="1.5">${[0,1,2,3,4].map(i=>`<circle cx="${22+i*14}" cy="72" r="5"/><circle cx="${22+i*14}" cy="86" r="5"/>`).join('')}</g>`,
+cup:`<g ${RD_S}><path d="M42 26 q-4-6 0-12 M54 26 q-4-6 0-12" fill="none" stroke="#aeb6c2"/><ellipse cx="48" cy="78" rx="34" ry="7" fill="#fff"/><path d="M68 44 q16 0 14 12 q-2 10 -16 8" fill="none" stroke-width="5"/><path d="M26 36 H70 V54 Q70 74 48 74 Q26 74 26 54Z" fill="#fff"/><path d="M28 46 H68" stroke="#4bb3fd" stroke-width="4"/><ellipse cx="48" cy="36" rx="22" ry="4" fill="#c58a5a"/></g>`,
+rug:`<g ${RD_S}><path d="M16 30 h-8 M16 38 h-8 M16 46 h-8 M16 54 h-8 M16 62 h-8 M16 70 h-8 M84 30 h8 M84 38 h8 M84 46 h8 M84 54 h8 M84 62 h8 M84 70 h8"/><rect x="16" y="26" width="68" height="48" rx="2" fill="#e8554e"/><rect x="22" y="32" width="56" height="36" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M50 38 L64 50 L50 62 L36 50Z" fill="#ffd23f"/><circle cx="50" cy="50" r="4" fill="#4bb3fd"/></g>`,
+net:`<g ${RD_S}><path d="M56 48 L92 90" stroke="#c88a4a" stroke-width="6"/><path d="M18 36 Q20 74 30 86 Q48 72 58 38" fill="#e9f4ff" opacity=".9"/><path d="M24 44 L52 70 M20 58 L44 80 M30 40 L56 58 M40 38 L28 82 M50 38 L36 84" stroke-width="1.2" opacity=".6"/><ellipse cx="38" cy="36" rx="21" ry="10" fill="none" stroke="#ef6350" stroke-width="4"/></g>`,
+mug:`<g ${RD_S}><path d="M70 42 q20 0 18 16 q-2 14 -18 12" fill="none" stroke-width="6"/><rect x="24" y="28" width="48" height="58" rx="8" fill="#ec6ea3"/><ellipse cx="48" cy="31" rx="21" ry="4" fill="#8b5a2b"/><path d="M48 66 q-10-8 -6-14 q4-5 6 0 q2-5 6 0 q4 6 -6 14z" fill="#fff"/></g>`,
+nut:`<g ${RD_S}><path d="M34 14 q22 -6 24 18 q0 8 -4 14 q-4 6 0 14 q6 12 -2 22 q-12 14 -28 2 q-10 -10 -2 -22 q4 -6 0 -14 q-6 -10 -2 -20 q4 -10 14 -14z" fill="#e0b07a" transform="rotate(-25 40 50)"/><g fill="#b8844c" stroke="none" transform="rotate(-25 40 50)"><circle cx="36" cy="26" r="2"/><circle cx="44" cy="34" r="2"/><circle cx="32" cy="66" r="2"/><circle cx="42" cy="72" r="2"/><circle cx="38" cy="46" r="2"/></g></g>`,
+bun:`<g ${RD_S}><path d="M12 66 Q12 26 50 26 Q88 26 88 66 Q88 78 50 78 Q12 78 12 66Z" fill="#d9914a"/><path d="M50 30 Q52 52 50 76 M16 56 Q50 48 84 56" fill="none" stroke="#fff6e0" stroke-width="7"/></g>`,
+pen:`<g ${RD_S}><path d="M28 80 L76 22 L84 29 L36 87Z" fill="#2e9bff"/><path d="M28 80 L22 94 L36 87Z" fill="#f4e7c5"/><path d="M22 94 L25 87 L29 90Z" fill="${RD_INK}"/><path d="M70 24 L58 38" stroke="#fff" stroke-width="3"/><path d="M76 22 L84 29" stroke-width="5"/></g>`,
+rat:`<g ${RD_S}><path d="M74 66 q22 6 18 -14 q-2 -8 6 -12" fill="none" stroke="#e7a3b0" stroke-width="3.5"/><path d="M14 62 Q24 40 52 42 Q78 44 78 64 Q76 76 50 76 H24 Q12 74 14 62Z" fill="#9aa3b2"/><circle cx="36" cy="42" r="9" fill="#e7a3b0"/><path d="M14 62 L6 64 Q4 68 10 68 L18 68" fill="#e7a3b0"/><path d="M8 62 L-2 58 M8 66 L-2 68" stroke-width="1.4"/><path d="M36 76 v6 M60 76 v6" stroke-width="3"/></g>${rdEye(24,58,3)}`,
+hat:`<g ${RD_S}><ellipse cx="50" cy="66" rx="44" ry="12" fill="#f6c453"/><path d="M26 64 Q28 28 50 28 Q72 28 74 64Z" fill="#f6c453"/><path d="M27 54 Q50 60 73 54 L74 62 Q50 68 26 62Z" fill="#e8554e"/></g>`,
+bed:`<g ${RD_S}><rect x="8" y="28" width="12" height="60" rx="3" fill="#c88a4a"/><rect x="86" y="50" width="8" height="38" rx="3" fill="#c88a4a"/><rect x="18" y="58" width="70" height="16" fill="#c88a4a"/><ellipse cx="32" cy="50" rx="12" ry="7" fill="#fff"/><path d="M42 46 H90 V64 H42Z" fill="#4bb3fd"/><path d="M42 52 H90" stroke="#fff" stroke-width="2"/></g>`,
+bus:`<g ${RD_S}><rect x="6" y="28" width="88" height="44" rx="8" fill="#ffd23f"/><rect x="12" y="34" width="16" height="16" rx="2" fill="#bfe9ff"/><rect x="32" y="34" width="16" height="16" rx="2" fill="#bfe9ff"/><rect x="52" y="34" width="16" height="16" rx="2" fill="#bfe9ff"/><rect x="74" y="34" width="14" height="30" rx="2" fill="#bfe9ff"/><path d="M6 58 H72" stroke="#e8554e" stroke-width="5"/><circle cx="91" cy="62" r="3" fill="#fff"/></g>${rdWheel(26,74,10)}${rdWheel(72,74,10)}`,
+leg:`<g ${RD_S}><path d="M40 10 H62 L60 44 Q58 52 60 60 L62 68 H44 L43 58 Q40 50 42 42Z" fill="#f2c9a0"/><path d="M38 8 H64 V24 H38Z" fill="#2e9bff"/><path d="M43 66 H63 V72 Q74 72 84 76 Q92 80 88 88 H40 Q38 78 43 66Z" fill="#ef6350"/><path d="M40 82 H88" stroke="#fff" stroke-width="3"/></g>`,
+log:`<g ${RD_S}><rect x="10" y="36" width="70" height="36" rx="6" fill="#a0662f"/><path d="M20 44 h20 M28 52 h30 M18 62 h24 M50 64 h18" stroke="#7a4a1e"/><ellipse cx="80" cy="54" rx="11" ry="18" fill="#e0b07a"/><ellipse cx="80" cy="54" rx="6" ry="11" fill="none" stroke="#b8844c"/><ellipse cx="80" cy="54" rx="2" ry="4" fill="#b8844c" stroke="none"/></g>`,
+hen:`<g ${RD_S}><path d="M70 50 Q92 34 88 58 Q86 66 76 66Z" fill="#fff"/><ellipse cx="54" cy="60" rx="26" ry="22" fill="#fff"/><path d="M44 82 v10 M60 82 v10 M40 92 h8 M56 92 h8" stroke="#f6a723" stroke-width="3"/><circle cx="32" cy="38" r="13" fill="#fff"/><path d="M24 28 q2-8 7-3 q3-8 7-1 q5-4 5 4" fill="#e84a5f"/><path d="M20 38 L10 42 L20 45Z" fill="#f6a723"/><path d="M22 47 q0 8 5 6 q2-4 -1 -7" fill="#e84a5f"/><path d="M48 58 q10 10 22 2" fill="none"/></g>${rdEye(30,36,2.8)}`,
+bat:`<g ${RD_S}><g transform="rotate(-28 50 50)"><rect x="44" y="6" width="10" height="28" rx="3" fill="${RD_INK}"/><path d="M40 32 H58 V84 Q58 90 49 90 Q40 90 40 84Z" fill="#f1d39a"/><path d="M49 38 V84" stroke="#d6b06a"/></g><circle cx="78" cy="78" r="9" fill="#e8554e"/><path d="M71 74 q7 4 14 0" fill="none" stroke="#fff" stroke-width="1.6"/></g>`,
+bag:`<g ${RD_S}><path d="M34 44 Q34 18 50 18 Q66 18 66 44" fill="none" stroke-width="6"/><path d="M18 44 H82 L76 86 H24Z" fill="#8b5cf6"/><rect x="44" y="50" width="12" height="8" rx="2" fill="#ffd23f"/></g>`,
+bug:`<g ${RD_S}><path d="M30 44 L14 36 M28 58 L10 58 M30 72 L14 82 M70 44 L86 36 M72 58 L90 58 M70 72 L86 82"/><path d="M44 18 Q40 8 34 8 M56 18 Q60 8 66 8"/><circle cx="50" cy="26" r="11" fill="${RD_INK}"/><ellipse cx="50" cy="58" rx="24" ry="28" fill="#35c759"/><path d="M50 32 V86"/><circle cx="40" cy="52" r="4" fill="#1f7a3a" stroke="none"/><circle cx="60" cy="66" r="4" fill="#1f7a3a" stroke="none"/><circle cx="62" cy="48" r="3" fill="#1f7a3a" stroke="none"/></g>`,
+bin:`<g ${RD_S}><path d="M28 30 H74 L70 86 H32Z" fill="#2e8b57"/><rect x="22" y="22" width="58" height="10" rx="3" fill="#ffd23f"/><path d="M80 24 h6 v8" fill="none" stroke-width="3"/><path d="M40 40 V78 M51 40 V78 M62 40 V78" stroke="#22704a"/></g>${rdWheel(68,86,6)}`,
+hut:`<g ${RD_S}><rect x="26" y="52" width="48" height="34" fill="#d9a066"/><rect x="43" y="64" width="14" height="22" fill="#7a4a1e"/><path d="M16 56 L50 20 L84 56Z" fill="#e3b94f"/><path d="M30 46 l6-6 M44 40 l6-6 M58 44 l6-6 M38 52 l6-6 M60 54 l6-6" stroke="#b8902e"/></g>`,
+jam:`<g ${RD_S}><rect x="26" y="34" width="48" height="52" rx="8" fill="#d62d4f"/><rect x="34" y="50" width="32" height="22" rx="3" fill="#fff"/><path d="M50 56 q-7 0 -6 6 q2 6 6 7 q4 -1 6 -7 q1 -6 -6 -6z" fill="#e84a5f" stroke-width="1.6"/><path d="M46 56 l4 -3 l4 3" stroke="#35c759" stroke-width="2" fill="none"/><path d="M20 30 Q50 18 80 30 L76 38 Q50 30 24 38Z" fill="#fff"/><path d="M28 30 l4 6 M38 26 l3 8 M50 25 v9 M62 26 l-3 8 M72 30 l-4 6" stroke="#ef6350" stroke-width="3"/><path d="M32 40 v34" stroke="#fff" stroke-width="3" opacity=".5"/></g>`,
+jug:`<g ${RD_S}><path d="M66 36 q22 2 18 22 q-4 16 -18 14" fill="none" stroke-width="6"/><path d="M24 22 H66 V74 Q66 88 46 88 Q28 88 28 74 V40 L18 26Z" fill="#e9f4ff"/><path d="M28 50 H66 V74 Q66 86 46 86 Q30 86 30 74Z" fill="#4bb3fd" stroke="none"/><path d="M24 22 H66 V74 Q66 88 46 88 Q28 88 28 74 V40 L18 26Z" fill="none"/></g>`,
+van:`<g ${RD_S}><path d="M6 32 H64 Q70 32 74 38 L84 50 Q94 52 94 60 V72 H6Z" fill="#4bb3fd"/><path d="M66 38 L78 52 H66Z" fill="#e9f4ff"/><rect x="12" y="40" width="22" height="14" rx="2" fill="#e9f4ff"/><rect x="38" y="40" width="22" height="14" rx="2" fill="#e9f4ff"/><path d="M6 62 H94" stroke="#fff" stroke-width="3"/></g>${rdWheel(24,74,10)}${rdWheel(74,74,10)}`,
+web:`<g stroke="#8a93a3" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M50 8 V92 M8 50 H92 M20 20 L80 80 M80 20 L20 80"/><path d="M50 22 L70 30 L78 50 L70 70 L50 78 L30 70 L22 50 L30 30Z"/><path d="M50 36 L60 40 L64 50 L60 60 L50 64 L40 60 L36 50 L40 40Z"/><path d="M50 10 L78 22 L90 50 L78 78 L50 90 L22 78 L10 50 L22 22Z"/></g><g ${RD_S}><path d="M66 60 l-8 -6 M66 64 l-10 0 M74 60 l8 -6 M74 64 l10 0 M66 68 l-8 6 M74 68 l8 6" stroke-width="2"/><circle cx="70" cy="64" r="7" fill="${RD_INK}"/><path d="M70 57 V50" stroke-width="1.5"/></g>`,
+zip:`<g ${RD_S}><path d="M30 8 V92 M70 8 V92" stroke="#2e9bff" stroke-width="16"/><g fill="#c9ced6" stroke-width="1.5">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i%2?44:38}" y="${50+i*5}" width="18" height="4" rx="1"/>`).join('')}</g><path d="M38 12 L50 48 L62 12" fill="none" stroke="#c9ced6" stroke-width="3"/><rect x="42" y="38" width="16" height="12" rx="3" fill="#aeb6c2"/><rect x="45" y="48" width="10" height="20" rx="4" fill="#aeb6c2"/></g>`,
+six:`<text x="50" y="60" text-anchor="middle" font-size="60" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="#8b5cf6" stroke="${RD_INK}" stroke-width="2">6</text><g fill="#f6a723" stroke="${RD_INK}" stroke-width="1.5">${[0,1,2].map(i=>`<circle cx="${34+i*16}" cy="74" r="5.5"/><circle cx="${34+i*16}" cy="88" r="5.5"/>`).join('')}</g>`,
+box:`<g ${RD_S}><path d="M20 42 L8 28 L46 28 L50 42Z" fill="#e8b878"/><path d="M80 42 L92 28 L54 28 L50 42Z" fill="#e8b878"/><rect x="20" y="42" width="60" height="44" fill="#d9a066"/><path d="M42 42 V58 M58 42 V58" stroke="#b8844c" stroke-width="2"/><rect x="42" y="42" width="16" height="10" fill="#f4e7c5" stroke="none" opacity=".7"/></g>`,
+duck:`<g ${RD_S}><path d="M4 86 q8-6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#4bb3fd" stroke-width="3"/><path d="M22 60 Q24 80 54 80 Q86 80 88 56 Q78 62 68 54 Q60 48 46 54 Q36 58 22 60Z" fill="#ffd23f"/><circle cx="34" cy="40" r="14" fill="#ffd23f"/><path d="M20 42 L6 44 Q8 50 22 48Z" fill="#f6a723"/><path d="M50 64 q10 8 22 0" fill="none"/></g>${rdEye(32,36,3)}`,
+sock:`<g ${RD_S}><path d="M34 10 H62 V56 L80 68 Q92 76 84 88 Q76 94 64 86 L34 68Z" fill="#fff"/><path d="M34 26 H62 M34 38 H62 M34 50 H62" stroke="#ef6350" stroke-width="5"/><path d="M34 10 H62 V20 H34Z" fill="#4bb3fd"/><path d="M68 76 q10 2 14 10" fill="none" stroke="#ef6350" stroke-width="5"/></g>`,
+rock:`<g ${RD_S}><path d="M12 78 Q8 56 24 44 Q34 26 56 28 Q80 30 88 54 Q94 74 80 82 H20Z" fill="#9aa3b2"/><path d="M30 46 q10-8 22-6 M64 44 q8 4 10 12" fill="none" stroke="#c9ced6" stroke-width="3"/><path d="M40 66 q8 4 14 0" fill="none" stroke="#7a8392"/></g>`,
+lock:`<g ${RD_S}><path d="M32 46 V32 Q32 14 50 14 Q68 14 68 32 V46" fill="none" stroke="#9aa3b2" stroke-width="9"/><rect x="22" y="44" width="56" height="44" rx="8" fill="#f6c453"/><circle cx="50" cy="62" r="6" fill="${RD_INK}"/><path d="M50 66 V76" stroke-width="5"/></g>`,
+bath:`<g ${RD_S}><circle cx="30" cy="34" r="7" fill="#fff"/><circle cx="44" cy="28" r="9" fill="#fff"/><circle cx="60" cy="32" r="8" fill="#fff"/><circle cx="72" cy="38" r="6" fill="#fff"/><path d="M16 46 V30 Q16 22 24 22 H28" fill="none" stroke="#aeb6c2" stroke-width="4"/><path d="M8 46 H92 V58 Q92 80 70 80 H30 Q8 80 8 58Z" fill="#fff"/><path d="M8 46 H92" stroke-width="5"/><path d="M24 80 l-4 10 M76 80 l4 10" stroke-width="4"/><path d="M14 52 H86" stroke="#9fd8ff" stroke-width="4"/></g>`,
+tick:`<path d="M16 54 L40 78 L86 22" fill="none" stroke="#35c759" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
+bell:`<g ${RD_S}><path d="M44 14 q6-8 12 0" fill="none" stroke-width="4"/><path d="M50 16 Q28 16 28 46 Q28 62 18 72 H82 Q72 62 72 46 Q72 16 50 16Z" fill="#ffd23f"/><circle cx="50" cy="80" r="7" fill="#f6a723"/><path d="M38 28 q-4 10 -4 22" fill="none" stroke="#fff6c0" stroke-width="4"/><path d="M18 72 H82" stroke-width="4"/></g>`,
+hill:`<g ${RD_S}><circle cx="80" cy="20" r="9" fill="#ffd23f"/><path d="M2 92 Q46 22 98 92Z" fill="#7cc576"/><path d="M50 40 v-14" stroke="#8b5a2b" stroke-width="4"/><circle cx="50" cy="22" r="10" fill="#35a853"/><path d="M34 62 l4-6 l4 6 M60 70 l4-6 l4 6 M22 80 l4-6 l4 6" fill="none" stroke="#35a853"/></g>`,
+ship:`<g ${RD_S}><path d="M4 88 q8-6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#4bb3fd" stroke-width="3"/><rect x="30" y="20" width="10" height="20" fill="#ef6350"/><rect x="50" y="20" width="10" height="20" fill="#ef6350"/><path d="M30 20 h10 v5 h-10z M50 20 h10 v5 h-10z" fill="${RD_INK}"/><rect x="22" y="38" width="50" height="16" fill="#fff"/><path d="M6 54 H94 L82 80 H18Z" fill="#2e6fd6"/><circle cx="32" cy="66" r="3.5" fill="#fff"/><circle cx="50" cy="66" r="3.5" fill="#fff"/><circle cx="68" cy="66" r="3.5" fill="#fff"/></g>`,
+fish:`<g ${RD_S}><path d="M70 50 L94 32 V68Z" fill="#f6a723"/><ellipse cx="44" cy="50" rx="30" ry="19" fill="#f6a723"/><path d="M40 32 Q50 22 60 34" fill="#ef6350"/><path d="M58 40 q6 10 0 20" fill="none"/><path d="M28 58 q6 4 10 0" fill="none"/><circle cx="12" cy="30" r="3" fill="none" stroke="#4bb3fd"/><circle cx="8" cy="20" r="2" fill="none" stroke="#4bb3fd"/></g>${rdEye(28,46,3.5)}`,
+ring:`<g ${RD_S}><ellipse cx="50" cy="62" rx="26" ry="22" fill="none" stroke="#f2b705" stroke-width="8"/><ellipse cx="50" cy="62" rx="26" ry="22" fill="none" stroke="${RD_INK}" stroke-width="1" opacity=".4"/><path d="M38 30 L44 22 H56 L62 30 L50 44Z" fill="#9fe7ff"/><path d="M38 30 H62 M44 22 L50 44 L56 22" stroke-width="1.5"/></g>`,
+king:`<g ${RD_S}><path d="M14 96 Q14 72 50 72 Q86 72 86 96Z" fill="#e8554e"/><path d="M28 82 Q50 92 72 82" stroke="#fff" stroke-width="5" fill="none"/><circle cx="50" cy="50" r="20" fill="#f2c9a0"/><path d="M32 56 Q34 78 50 78 Q66 78 68 56 Q60 66 50 66 Q40 66 32 56Z" fill="#8b5a2b"/><path d="M44 60 q6 4 12 0" fill="none"/><path d="M30 34 L32 12 L41 24 L50 8 L59 24 L68 12 L70 34Z" fill="#ffd23f"/><circle cx="50" cy="26" r="3" fill="#e84a5f"/></g>${rdEye(43,48,2.6)}${rdEye(57,48,2.6)}`,
+chick:`<g ${RD_S}><circle cx="50" cy="54" r="24" fill="#ffe14d"/><path d="M47 52 L50 60 L53 52Z" fill="#f6a723"/><path d="M28 58 q-8 0 -6 8 M72 58 q8 0 6 8" fill="none"/><path d="M50 30 q-2-8 3-10" fill="none"/><path d="M22 70 L30 64 L36 72 L44 64 L50 72 L56 64 L64 72 L70 64 L78 70 Q76 92 50 92 Q24 92 22 70Z" fill="#fff"/></g>${rdEye(42,48,3)}${rdEye(58,48,3)}`,
+shell:`<g ${RD_S}><path d="M50 88 L14 44 Q20 12 50 12 Q80 12 86 44Z" fill="#f7b39a"/><path d="M50 88 L26 18 M50 88 L38 13 M50 88 V12 M50 88 L62 13 M50 88 L74 18" stroke="#e07a5f" stroke-width="2"/><path d="M40 82 H60 L56 92 H44Z" fill="#f7b39a"/></g>`,
+frog:`<g ${RD_S}><ellipse cx="50" cy="66" rx="36" ry="24" fill="#5fc25a"/><circle cx="32" cy="36" r="13" fill="#5fc25a"/><circle cx="68" cy="36" r="13" fill="#5fc25a"/><circle cx="32" cy="36" r="7" fill="#fff"/><circle cx="68" cy="36" r="7" fill="#fff"/><circle cx="33" cy="37" r="3.5" fill="${RD_INK}"/><circle cx="67" cy="37" r="3.5" fill="${RD_INK}"/><path d="M28 64 Q50 80 72 64" fill="none" stroke-width="3"/><path d="M14 86 q8-6 16 0 M70 86 q8-6 16 0" fill="#3f9e3b"/></g>`,
+flag:`<g ${RD_S}><path d="M18 10 V94" stroke="#8a93a3" stroke-width="5"/><circle cx="18" cy="9" r="4" fill="#ffd23f"/><path d="M20 16 Q44 8 60 18 Q76 28 90 20 V56 Q76 64 60 54 Q44 44 20 52Z" fill="#8b5cf6"/><path d="M52 24 l3 8 h8 l-6 5 l2 8 l-7 -5 l-7 5 l2 -8 l-6 -5 h8z" fill="#ffd23f" stroke-width="1.5"/></g>`,
+crab:`<g ${RD_S}><path d="M26 62 L10 72 M28 70 L14 84 M74 62 L90 72 M72 70 L86 84" stroke-width="3"/><path d="M30 52 L18 36 M70 52 L82 36" stroke-width="4"/><path d="M8 30 Q14 16 26 26 L20 32 L28 36 Q16 42 8 30Z" fill="#e8554e"/><path d="M92 30 Q86 16 74 26 L80 32 L72 36 Q84 42 92 30Z" fill="#e8554e"/><ellipse cx="50" cy="62" rx="28" ry="18" fill="#e8554e"/><path d="M42 46 V34 M58 46 V34" stroke-width="3"/><circle cx="42" cy="32" r="5" fill="#fff"/><circle cx="58" cy="32" r="5" fill="#fff"/><circle cx="42" cy="32" r="2.4" fill="${RD_INK}"/><circle cx="58" cy="32" r="2.4" fill="${RD_INK}"/><path d="M42 66 q8 6 16 0" fill="none"/></g>`,
+drum:`<g ${RD_S}><path d="M30 6 L48 34 M70 6 L52 34" stroke="#c88a4a" stroke-width="5"/><circle cx="30" cy="6" r="4" fill="#c88a4a"/><circle cx="70" cy="6" r="4" fill="#c88a4a"/><path d="M16 42 V78 Q16 90 50 90 Q84 90 84 78 V42Z" fill="#ef6350"/><path d="M16 46 L30 84 L44 48 L58 88 L72 48 L84 80" fill="none" stroke="#ffd23f" stroke-width="3"/><ellipse cx="50" cy="42" rx="34" ry="10" fill="#fff6e0"/></g>`,
+plug:`<g ${RD_S}><path d="M50 72 Q50 86 62 92 Q74 98 90 96" fill="none" stroke-width="7"/><rect x="34" y="20" width="10" height="20" rx="2" fill="#c9ced6" transform="rotate(-30 39 30)"/><rect x="56" y="20" width="10" height="20" rx="2" fill="#c9ced6" transform="rotate(30 61 30)"/><rect x="24" y="36" width="52" height="38" rx="12" fill="#f4f4f4"/><path d="M34 62 H66" stroke="#d6dae1" stroke-width="3"/></g>`,
+plum:`<g ${RD_S}><path d="M50 26 Q50 14 56 8" fill="none" stroke="#7a4a1e" stroke-width="4"/><path d="M54 18 Q70 6 84 16 Q70 28 54 18Z" fill="#35c759"/><path d="M50 26 Q20 22 18 54 Q18 86 50 88 Q82 86 82 54 Q80 22 50 26Z" fill="#7b3fa0"/><path d="M50 28 Q44 56 50 86" fill="none" stroke="#5c2a7d"/><ellipse cx="34" cy="46" rx="5" ry="9" fill="#a874c9" stroke="none"/></g>`,
+brick:`<g ${RD_S}><path d="M10 46 L28 30 H92 L74 46Z" fill="#e07a5f"/><path d="M74 46 L92 30 V64 L74 80Z" fill="#a8432f"/><rect x="10" y="46" width="64" height="34" fill="#c4553d"/><ellipse cx="34" cy="38" rx="6" ry="3" fill="#7a2a1e"/><ellipse cx="51" cy="38" rx="6" ry="3" fill="#7a2a1e"/><ellipse cx="68" cy="38" rx="6" ry="3" fill="#7a2a1e"/></g>`,
+clock:`<g ${RD_S}><circle cx="50" cy="52" r="38" fill="#fff" stroke="#4bb3fd" stroke-width="6"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{ const a=i*Math.PI/6, r1=i%3?30:27, r2=33; return `<path d="M${(50+Math.sin(a)*r1).toFixed(1)} ${(52-Math.cos(a)*r1).toFixed(1)} L${(50+Math.sin(a)*r2).toFixed(1)} ${(52-Math.cos(a)*r2).toFixed(1)}" stroke-width="${i%3?2:4}"/>`; }).join('')}<path d="M50 52 V30 M50 52 L66 60" stroke-width="4"/><circle cx="50" cy="52" r="3.5" fill="${RD_INK}"/></g>`,
+truck:`<g ${RD_S}><rect x="4" y="34" width="56" height="36" rx="3" fill="#ef6350"/><path d="M60 44 H80 L94 58 V70 H60Z" fill="#ffd23f"/><path d="M66 48 H78 L88 58 H66Z" fill="#bfe9ff"/></g>${rdWheel(22,74,10)}${rdWheel(76,74,10)}`,
+dress:`<g ${RD_S}><path d="M38 10 L36 22 Q32 30 36 40 L18 88 Q50 98 82 88 L64 40 Q68 30 64 22 L62 10 Q56 18 50 18 Q44 18 38 10Z" fill="#ec6ea3"/><path d="M36 40 H64" stroke="#8b5cf6" stroke-width="5"/><circle cx="40" cy="62" r="3" fill="#fff" stroke="none"/><circle cx="56" cy="72" r="3" fill="#fff" stroke="none"/><circle cx="62" cy="58" r="3" fill="#fff" stroke="none"/><circle cx="44" cy="80" r="3" fill="#fff" stroke="none"/></g>`,
+hand:`<g ${RD_S}><path d="M30 90 Q24 74 26 60 L14 44 Q10 38 16 34 Q22 32 28 40 L34 48 V18 Q34 12 40 12 Q46 12 46 18 V42 V12 Q46 6 52 6 Q58 6 58 12 V42 V16 Q58 10 64 10 Q70 10 70 16 V46 V26 Q70 20 76 20 Q82 20 82 26 V62 Q82 80 72 90Z" fill="#f2c9a0"/></g>`,
+tent:`<g ${RD_S}><path d="M4 86 H96" stroke="#35a853" stroke-width="4"/><path d="M12 84 L50 20 L88 84Z" fill="#ef6350"/><path d="M50 20 L36 84 H64Z" fill="#a8432f"/><path d="M50 20 L50 12" stroke-width="3"/><path d="M50 12 L60 15 L50 18" fill="#ffd23f"/></g>`,
+milk:`<g ${RD_S}><path d="M30 34 L40 16 H60 L70 34 V88 H30Z" fill="#fff"/><path d="M30 34 H70" /><path d="M40 16 L50 34 L60 16" fill="none" stroke-width="1.6"/><rect x="30" y="44" width="40" height="34" fill="#4bb3fd" stroke="none"/><path d="M30 44 H70 M30 78 H70"/><path d="M50 50 q-9 12 0 20 q9 -8 0 -20z" fill="#fff"/><rect x="44" y="10" width="12" height="6" rx="2" fill="#2e6fd6"/></g>`,
+lamp:`<g ${RD_S}><path d="M66 52 L76 76 M60 52 L48 76 M54 52 L32 70" stroke="#ffd23f" stroke-width="3" opacity=".8"/><ellipse cx="34" cy="90" rx="22" ry="6" fill="#4f5d75"/><path d="M34 88 L48 54 L32 30" fill="none" stroke="#4f5d75" stroke-width="5"/><path d="M26 22 L52 10 L76 46 L44 44Z" fill="#2e9bff"/><circle cx="48" cy="54" r="4" fill="#4f5d75"/></g>`,
+belt:`<g ${RD_S}><path d="M8 52 Q50 30 92 52 L90 66 Q50 44 10 66Z" fill="#8b5a2b"/><rect x="40" y="38" width="20" height="22" rx="3" fill="none" stroke="#f2b705" stroke-width="5" transform="rotate(-4 50 49)"/><path d="M50 40 V58" stroke="#f2b705" stroke-width="3"/><circle cx="72" cy="52" r="2" fill="${RD_INK}"/><circle cx="80" cy="55" r="2" fill="${RD_INK}"/></g>`,
+mask:`<g ${RD_S}><path d="M6 44 Q10 28 30 30 Q44 32 50 40 Q56 32 70 30 Q90 28 94 44 Q96 66 74 68 Q60 70 50 58 Q40 70 26 68 Q4 66 6 44Z" fill="#8b5cf6"/><ellipse cx="30" cy="48" rx="11" ry="8" fill="#fff"/><ellipse cx="70" cy="48" rx="11" ry="8" fill="#fff"/><path d="M14 36 l3 -6 l3 6 M80 36 l3 -6 l3 6" fill="#ffd23f" stroke-width="1.5"/></g>`,
+chest:`<g ${RD_S}><circle cx="34" cy="38" r="6" fill="#ffd23f"/><circle cx="50" cy="34" r="6" fill="#ffd23f"/><circle cx="64" cy="38" r="6" fill="#ffd23f"/><path d="M12 44 Q12 22 50 22 Q88 22 88 44Z" fill="#a0662f" transform="rotate(-8 12 44)"/><rect x="12" y="46" width="76" height="40" rx="3" fill="#a0662f"/><path d="M12 56 H88 M30 46 V86 M70 46 V86" stroke="#f2b705" stroke-width="4"/><rect x="44" y="52" width="12" height="14" rx="2" fill="#f2b705"/></g>`,
+bench:`<g ${RD_S}><rect x="10" y="26" width="80" height="9" rx="3" fill="#c88a4a"/><rect x="10" y="38" width="80" height="9" rx="3" fill="#c88a4a"/><rect x="6" y="56" width="88" height="10" rx="3" fill="#c88a4a"/><path d="M18 47 V90 M82 47 V90 M18 66 L10 90 M82 66 L90 90" stroke="#4f5d75" stroke-width="5"/></g>`,
+bulb:`<g ${RD_S}><path d="M50 4 V12 M18 20 L24 26 M82 20 L76 26 M8 46 H16 M84 46 H92" stroke="#f6a723" stroke-width="4"/><path d="M50 16 Q24 16 24 44 Q24 58 36 66 V72 H64 V66 Q76 58 76 44 Q76 16 50 16Z" fill="#fff3a0"/><path d="M42 66 V52 L46 48 L50 52 L54 48 L58 52 V66" fill="none" stroke="#f6a723" stroke-width="2"/><rect x="36" y="72" width="28" height="16" rx="3" fill="#aeb6c2"/><path d="M36 78 H64 M36 83 H64"/><path d="M44 88 H56 L52 94 H48Z" fill="${RD_INK}"/></g>`,
+plant:`<g ${RD_S}><path d="M50 62 Q30 52 20 28 Q42 30 50 54 M50 62 Q70 50 80 26 Q58 30 50 54 M50 62 Q46 36 50 12 Q56 36 50 62" fill="#35c759"/><path d="M28 60 H72 L66 92 H34Z" fill="#e07a5f"/><rect x="24" y="56" width="52" height="10" rx="3" fill="#c4553d"/></g>`,
+stump:`<g ${RD_S}><path d="M4 86 H96" stroke="#35a853" stroke-width="4"/><path d="M22 40 V78 Q14 84 8 88 H92 Q86 84 78 78 V40Z" fill="#a0662f"/><path d="M32 48 V80 M48 46 V84 M64 48 V80" stroke="#7a4a1e"/><ellipse cx="50" cy="40" rx="28" ry="10" fill="#e0b07a"/><ellipse cx="50" cy="40" rx="18" ry="6" fill="none" stroke="#b8844c"/><ellipse cx="50" cy="40" rx="8" ry="2.6" fill="none" stroke="#b8844c"/><path d="M78 52 q8-10 12-4 q-4 6 -12 4" fill="#35c759"/></g>`,
+caterpillar:`<g ${RD_S}><circle cx="18" cy="62" r="11" fill="#7cc576"/><circle cx="32" cy="58" r="12" fill="#5fc25a"/><circle cx="46" cy="62" r="12" fill="#7cc576"/><circle cx="60" cy="58" r="12" fill="#5fc25a"/><circle cx="78" cy="50" r="15" fill="#7cc576"/><path d="M72 36 L66 22 M84 36 L90 22" /><circle cx="66" cy="21" r="3" fill="#ef6350"/><circle cx="90" cy="21" r="3" fill="#ef6350"/><path d="M74 58 q6 5 12 0" fill="none"/><path d="M18 73 v6 M32 70 v8 M46 74 v6 M60 70 v8"/></g>${rdEye(73,47,2.6)}${rdEye(84,47,2.6)}`,
+watermelon:`<g ${RD_S}><path d="M6 36 Q50 110 94 36Z" fill="#35a853"/><path d="M12 36 Q50 100 88 36Z" fill="#e8f5c8" stroke="none"/><path d="M16 36 Q50 94 84 36Z" fill="#ef4f5f"/><path d="M6 36 H94"/><g fill="${RD_INK}" stroke="none"><ellipse cx="34" cy="46" rx="2" ry="3"/><ellipse cx="50" cy="52" rx="2" ry="3"/><ellipse cx="66" cy="46" rx="2" ry="3"/><ellipse cx="42" cy="62" rx="2" ry="3"/><ellipse cx="58" cy="62" rx="2" ry="3"/></g></g>`
+};
+/* Words whose picture is one of the existing alphabet photos. */
+const RD_PIC_FROM_LETTER={fox:'F',nest:'N'};
+function rdPicSVG(key,cls){
+  if(RD_PIC_FROM_LETTER[key]&&typeof LETTERS!=='undefined'){ const d=LETTERS.find(x=>x.L===RD_PIC_FROM_LETTER[key]); if(d) return `<img class="${cls||'rd-pic'}" src="${d.img}" alt="">`; }
+  const inner=RD_PICS[key]; if(!inner) return '';
+  return `<svg class="${cls||'rd-pic'}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+}
+
+/* ---------- Little Books: scenes (160x100) built from small parts ---------- */
+function rdPerson(x,y,s,shirt,hair,long,sleep){
+  const S=v=>(v*s).toFixed(1);
+  return `<g transform="translate(${x} ${y})" ${RD_S}>
+   <path d="M${S(-14)} ${S(56)} V${S(30)} Q${S(-14)} ${S(16)} 0 ${S(16)} Q${S(14)} ${S(16)} ${S(14)} ${S(30)} V${S(56)}Z" fill="${shirt}"/>
+   ${long?`<path d="M${S(-15)} ${S(2)} Q${S(-16)} ${S(-20)} 0 ${S(-20)} Q${S(16)} ${S(-20)} ${S(15)} ${S(2)} L${S(16)} ${S(16)} H${S(-16)}Z" fill="${hair}"/>`:''}
+   <circle cx="0" cy="0" r="${S(13)}" fill="#f2c9a0"/>
+   <path d="M${S(-13)} ${S(-2)} Q${S(-12)} ${S(-16)} 0 ${S(-15)} Q${S(12)} ${S(-16)} ${S(13)} ${S(-2)} Q${S(4)} ${S(-8)} ${S(-13)} ${S(-2)}Z" fill="${hair}"/>
+   ${sleep?`<path d="M${S(-7)} ${S(1)} q${S(3)} ${S(2)} ${S(6)} 0 M${S(1)} ${S(1)} q${S(3)} ${S(2)} ${S(6)} 0" fill="none" stroke-width="1.6"/>`:`<circle cx="${S(-4.5)}" cy="${S(0)}" r="${S(1.8)}" fill="${RD_INK}" stroke="none"/><circle cx="${S(4.5)}" cy="${S(0)}" r="${S(1.8)}" fill="${RD_INK}" stroke="none"/>`}
+   <path d="M${S(-4)} ${S(6)} q${S(4)} ${S(sleep?1:4)} ${S(8)} 0" fill="none" stroke-width="1.6"/>
+  </g>`;
+}
+function rdCatBody(x,y,s,mad,flip){
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})" ${RD_S}>
+   <path d="M30 40 q22 -4 18 -26" fill="none" stroke="#f6a33c" stroke-width="7"/>
+   <ellipse cx="14" cy="40" rx="22" ry="16" fill="#f6a33c"/>
+   <path d="M-12 8 L-10 -14 L2 -2Z M16 8 L14 -14 L2 -2Z" fill="#f6a33c"/>
+   <circle cx="2" cy="10" r="16" fill="#f6a33c"/>
+   ${mad?`<path d="M-8 2 l6 3 M12 2 l-6 3" stroke-width="2.4"/><path d="M-4 20 q6 -5 12 0" fill="none"/>`:`<path d="M-2 18 q4 4 8 0" fill="none"/>`}
+   <circle cx="-4" cy="8" r="2.2" fill="${RD_INK}" stroke="none"/><circle cx="8" cy="8" r="2.2" fill="${RD_INK}" stroke="none"/>
+   <path d="M0 13 h4 l-2 2z" fill="#ff7a8a"/>
+   <path d="M-18 14 L-6 15 M10 15 L22 14" stroke-width="1.2"/>
+  </g>`;
+}
+function rdDogBody(x,y,s){
+  return `<g transform="translate(${x} ${y}) scale(${s})" ${RD_S}>
+   <path d="M44 30 q14 -8 12 -20" fill="none" stroke="#c98a4b" stroke-width="6"/>
+   <ellipse cx="22" cy="38" rx="28" ry="16" fill="#e0a86a"/>
+   <path d="M2 50 v14 M14 52 v12 M32 52 v12 M44 50 v14" stroke-width="5" stroke="#c98a4b"/>
+   <ellipse cx="-14" cy="6" rx="6" ry="14" fill="#8b5a2b" transform="rotate(20 -14 6)"/>
+   <circle cx="-4" cy="14" r="16" fill="#e0a86a"/>
+   <ellipse cx="-16" cy="20" rx="9" ry="7" fill="#f6dcb8"/>
+   <ellipse cx="-22" cy="17" rx="3.5" ry="2.8" fill="${RD_INK}"/>
+   <circle cx="-6" cy="9" r="2.4" fill="${RD_INK}" stroke="none"/>
+   <path d="M-20 25 q4 3 8 0" fill="none"/>
+  </g>`;
+}
+function rdWaves(y,c){ let d=`M0 ${y}`; for(let i=0;i<10;i++) d+=` q8 -6 16 0`; return `<path d="${d} V100 H0Z" fill="${c||'#9fd8ff'}" stroke="#4bb3fd" stroke-width="2"/>`; }
+function rdBookFish(x,y,s,flip){ return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})" ${RD_S}><path d="M14 0 L28 -10 V10Z" fill="#f6a723"/><ellipse cx="0" cy="0" rx="16" ry="10" fill="#f6a723"/><circle cx="-8" cy="-2" r="2.2" fill="${RD_INK}" stroke="none"/></g>`; }
+const RD_SCENES={
+ pip1:()=>`<rect width="160" height="100" fill="#fff6e0"/><path d="M0 80 H160 V100 H0Z" fill="#e8d3a8"/>${rdCatBody(68,26,1.25)}`,
+ pip2:()=>`<rect width="160" height="100" fill="#fff6e0"/><path d="M0 80 H160 V100 H0Z" fill="#e8d3a8"/><g ${RD_S}><path d="M34 84 L126 84 L138 96 L22 96Z" fill="#4bb3fd"/><path d="M40 88 H120" stroke="#fff" stroke-width="2"/></g>${rdCatBody(68,24,1.2)}`,
+ pip3:()=>`<rect width="160" height="100" fill="#fff6e0"/><path d="M0 80 H160 V100 H0Z" fill="#e8d3a8"/><g ${RD_S}><path d="M34 84 L126 84 L138 96 L22 96Z" fill="#4bb3fd"/></g>${rdCatBody(118,50,.85,true,true)}${rdDogBody(34,6,1.3)}`,
+ pip4:()=>`<rect width="160" height="100" fill="#fff6e0"/><path d="M0 80 H160 V100 H0Z" fill="#e8d3a8"/>${rdCatBody(68,26,1.25,true)}<g fill="none" stroke="#e8554e" stroke-width="3" stroke-linecap="round"><path d="M118 20 l8 -8 M124 28 l10 -2 M112 14 l0 -10"/></g>`,
+ bus1:()=>`<rect width="160" height="100" fill="#dff3ff"/><path d="M0 84 H160 V100 H0Z" fill="#9aa3b2"/><path d="M0 92 H160" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/><g transform="translate(20 -8) scale(1.2)">${RD_PICS.bus.replace(/#ffd23f/g,'#e8554e')}</g>`,
+ bus2:()=>`<rect width="160" height="100" fill="#dff3ff"/><path d="M0 84 H160 V100 H0Z" fill="#9aa3b2"/><g transform="translate(-4 -18) scale(1.3)">${RD_PICS.bus.replace(/#ffd23f/g,'#e8554e')}</g>${rdPerson(140,40,1,'#8b5cf6','#6b4a2b',true)}`,
+ bus3:()=>`<rect width="160" height="100" fill="#ffe7a8"/>${RD_PICS.sun.replace('<g','<g transform="translate(118 2) scale(.4)"')}<g ${RD_S}><rect x="10" y="20" width="140" height="70" rx="8" fill="#fbe3e0"/><rect x="20" y="28" width="40" height="30" rx="3" fill="#bfe9ff"/><rect x="100" y="28" width="40" height="30" rx="3" fill="#bfe9ff"/></g>${rdPerson(80,48,1,'#8b5cf6','#6b4a2b',true)}<g ${RD_S}><path d="M98 56 l12 -12 l4 8z" fill="#ffd23f"/></g><g fill="#4bb3fd"><path d="M64 44 q-3 5 0 6 q3-1 0-6z"/><path d="M96 38 q-3 5 0 6 q3-1 0-6z"/></g>`,
+ bus4:()=>`<rect width="160" height="100" fill="#dff3ff"/><g ${RD_S}><rect x="10" y="20" width="140" height="70" rx="8" fill="#fbe3e0"/><rect x="20" y="28" width="40" height="30" rx="3" fill="#bfe9ff"/><rect x="100" y="28" width="40" height="30" rx="3" fill="#bfe9ff"/></g>${rdPerson(80,48,1,'#8b5cf6','#6b4a2b',true,true)}<g fill="#2e6fd6" font-family="Arial,sans-serif" font-weight="800"><text x="102" y="74" font-size="12">z</text><text x="112" y="64" font-size="15">z</text><text x="124" y="52" font-size="18">z</text></g>`,
+ fish1:()=>`<rect width="160" height="100" fill="#dff3ff"/>${rdWaves(74)}<path d="M0 70 H70 V100 H0Z" fill="#e8d3a8" stroke="#c8a96a" stroke-width="2"/>${rdPerson(40,30,1,'#35a853','#3b2a1a')}<g transform="translate(28 -2) scale(.9)">${RD_PICS.net}</g>`,
+ fish2:()=>`<rect width="160" height="100" fill="#dff3ff"/>${rdWaves(60)}<g transform="translate(30 -2) scale(1.1)">${RD_PICS.net}</g>${rdBookFish(70,44,1)}`,
+ fish3:()=>`<rect width="160" height="100" fill="#dff3ff"/>${rdWaves(74)}<path d="M0 70 H70 V100 H0Z" fill="#e8d3a8" stroke="#c8a96a" stroke-width="2"/>${rdPerson(40,30,1,'#35a853','#3b2a1a')}${rdBookFish(86,70,1)}<g fill="none" stroke="#4bb3fd" stroke-width="2"><circle cx="100" cy="58" r="3"/><circle cx="106" cy="50" r="2"/></g>`,
+ fish4:()=>`<rect width="160" height="100" fill="#dff3ff"/>${rdWaves(40,'#7cc8f5')}${rdBookFish(110,66,1.3)}<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M134 60 h14 M136 68 h18 M134 76 h12"/></g>`
+};
+function rdSceneSVG(key){ const f=RD_SCENES[key]; return f?`<svg class="rd-scene" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${f()}</svg>`:''; }
+/*RD-PICS-END*/
+/* ---------- Reading: sounds ---------- */
+/* Recorded sounds can be embedded here permanently (tools/embed-sounds.mjs fills this line). */
+/*RS-START*/const READING_SOUNDS={};/*RS-END*/
+Object.assign(EMBED, READING_SOUNDS);
+const RD_STEP_KEY='ll_reading_step';
+const RD={step:1, hist:{}, missing:new Set(), timers:[], round:null, added:{}};
+try{ const s=parseInt(localStorage.getItem(RD_STEP_KEY),10); if(s>=1&&s<=13) RD.step=s; }catch(e){}
+RD.posBag=rdPosBag(3);
+function rd$(id){ return document.getElementById(id); }
+function rdLater(fn,ms){ const t=setTimeout(fn,ms); RD.timers.push(t); return t; }
+function rdWait(ms){ return new Promise(r=>rdLater(r,ms)); }
+function rdClearTimers(){ RD.timers.forEach(clearTimeout); RD.timers=[]; }
+function rdMissing(key){ if(key.startsWith('snd_')) RD.missing.add(key.slice(4)); }
+/* A single sound (phoneme). Never spoken by the computer voice: if no recording exists
+   it stays silent and is listed as missing in the teacher screen. */
+function rdPh(id){ return playSound('snd_'+id).then(ok=>{ if(!ok){ RD.missing.add(id); return rdWait(380).then(()=>false); } return true; }); }
+/* A whole word: the recording if there is one, otherwise the en-AU practice voice. */
+function rdSayWord(w){ return playSound('word_'+w.toLowerCase(), w).then(ok=>ok?true:rdWait(900).then(()=>false)); }
+function rdSpeakSeq(parts,onEach,gap){
+  gap=gap||420; let i=0;
+  return new Promise(res=>{
+    const step=()=>{ if(i>=parts.length){ res(); return; } const k=i++; if(onEach) onEach(k);
+      let done=false; const nx=()=>{ if(done) return; done=true; rdLater(step,gap); };
+      if(useVoice&&soundOn&&'speechSynthesis' in window){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(parts[k]); u.lang='en-AU'; u.rate=.8; u.pitch=1.1; u.onend=nx; u.onerror=nx; speechSynthesis.speak(u); }catch(e){} }
+      rdLater(nx,1100); };
+    step(); });
+}
+let rdAC=null;
+function rdDrum(){ if(!soundOn) return; try{ rdAC=rdAC||new (window.AudioContext||window.webkitAudioContext)(); const t=rdAC.currentTime;
+  const o=rdAC.createOscillator(), g=rdAC.createGain(); o.type='sine'; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(48,t+.22);
+  g.gain.setValueAtTime(.9,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(rdAC.destination); o.start(t); o.stop(t+.32); }catch(e){} }
+
+/* ---------- Reading: drawing helpers ---------- */
+function rdColor(id){ return rdIsVowel(id)?'var(--rd-vowel)':'var(--rd-cons)'; }
+function rdGr(id,cls){ const t=rdText(id); return rdGlyphs(t,{color:rdColor(id),cls:cls||'rd-glyphs'}).svg; }
+function rdWordHTML(word,marks){
+  return '<div class="rd-wordwrap">'+word.g.map((g,i)=>`<div class="rd-gr" data-i="${i}">${rdGr(g)}${marks?`<div class="rd-btn-mark"><i class="${rdText(g).length>1?'dash':'dot'}"></i></div>`:''}</div>`).join('')+'</div>';
+}
+function rdInk(str,cls){ return rdGlyphs(str,{color:'var(--ink)',cls:cls||'rd-glyphs'}).svg; }
+function rdDotsHTML(){ const r=RD.round; let h='<div class="rd-dots">'; for(let i=0;i<r.total;i++) h+=`<span class="${i<r.q?'done':(i===r.q?'now':'')}"></span>`; return h+'</div>'; }
+function rdDoneHTML(){ return `<div class="rd-done" id="rdDone"><div class="go-title">Great job!</div><div class="stars">⭐⭐⭐⭐⭐</div>
+  <div class="row"><button class="rd-bigbtn" onclick="rdAgain()">🔄 Again</button><button class="rd-bigbtn alt" onclick="go('reading')">✔ Done</button></div></div>`; }
+function rdPicOf(key){ return rdPicSVG(key)||(RD_CLAP[key]?rdLetterImg(key):''); }
+function rdLetterImg(word){ const d=LETTERS.find(x=>x.word===word); return d?`<img class="rd-pic" src="${d.img}" alt="">`:''; }
+function rdPush(game,w){ const h=RD.hist[game]=RD.hist[game]||[]; h.push(w); if(h.length>8) h.shift(); }
+function rdHist(game){ return RD.hist[game]||[]; }
+function rdArrange(right,wrong){ const pos=RD.posBag(); const out=wrong.slice(0,2); out.splice(Math.min(pos,out.length),0,right); return out; }
+function rdLock(box){ box.classList.add('locked'); }
+function rdWrong(btn,miss){ btn.classList.add('bad'); playSound(miss>=2?'awwman':'aww'); rdLater(()=>btn.classList.remove('bad'),420); }
+
+/* ---------- Reading: rounds (5 questions, no timer, no lives) ---------- */
+const RD_GAME_EL={hunt:'rdHunt',train:'rdTrain',build:'rdBuild',read:'rdRead',clap:'rdClap',tricky:'rdTrickyGame'};
+function rdStart(game){ RD.round={game,q:0,total:5}; RD_Q[game](); }
+function rdAgain(){ rdStart(RD.round.game); }
+function rdNext(){ const r=RD.round; r.q++; if(r.q>=r.total){ const el=rd$(RD_GAME_EL[r.game]); el.querySelectorAll('.rd-dots span').forEach(s=>s.className='done'); rd$('rdDone').classList.add('show'); celebrate(); } else RD_Q[r.game](); }
+function rdGood(btn,box,after){ rdLock(box); btn.classList.remove('hint'); btn.classList.add('good'); return after; }
+
+/* A: Sound Hunt — hear a sound, tap the letter that makes it */
+function rdPickGrapheme(step,hist){
+  let pool=RD_GRAPHEMES.filter(g=>g.step<=step&&!hist.slice(-4).includes(g.id));
+  if(!pool.length) pool=RD_GRAPHEMES.filter(g=>g.step<=step);
+  const w=[]; pool.forEach(g=>{ const k=g.step===step?4:(g.step===step-1?2:1); for(let i=0;i<k;i++) w.push(g); });
+  return w[Math.floor(Math.random()*w.length)];
+}
+function rdHuntQ(){
+  const el=rd$('rdHunt'), step=RD.step; const target=rdPickGrapheme(step,rdHist('hunt')); rdPush('hunt',target.id);
+  const ids=rdArrange(target.id,rdSoundDistractors(target.id,step,2));
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="prompt">Which letter makes this sound?</div>
+    <button class="rd-speaker${RD.missing.has(target.id)?' missing':''}" id="rdHuntSpk" aria-label="Hear the sound">🔊<span class="miss"></span></button></div>
+    <div class="rd-low"><div class="rd-choices" id="rdHuntCh"></div></div>`+rdDoneHTML();
+  const spk=rd$('rdHuntSpk'); const say=()=>{ spk.classList.remove('pulse'); void spk.offsetWidth; spk.classList.add('pulse');
+    rdPh(target.id).then(ok=>{ spk.classList.toggle('missing',!ok); }); };
+  spk.onclick=say;
+  const box=rd$('rdHuntCh'); let miss=0, locked=false;
+  ids.forEach(id=>{ const b=document.createElement('button'); b.className='rd-choice letter'; b.innerHTML=rdGr(id); b.dataset.ok=(id===target.id);
+    b.onclick=()=>{ if(locked) return;
+      if(id===target.id){ locked=true; rdGood(b,box); rdPh(id); rdLater(celebrate,350); rdLater(rdNext,1500); }
+      else{ miss++; rdWrong(b,miss); rdLater(say,700); if(miss>=2) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
+    box.appendChild(b); });
+  rdLater(say,450);
+}
+
+/* B: Sound Train — one carriage per sound; slide along the track to join the sounds */
+const RD_ENGINE=`<svg class="rd-engine" viewBox="0 0 122 110" xmlns="http://www.w3.org/2000/svg"><g ${RD_S}>
+ <circle cx="92" cy="12" r="7" fill="#fff"/><circle cx="104" cy="5" r="5" fill="#fff"/>
+ <rect x="84" y="20" width="14" height="26" fill="#3b3355"/><rect x="40" y="44" width="66" height="40" rx="6" fill="#ef6350"/>
+ <rect x="8" y="20" width="40" height="64" rx="5" fill="#ef6350"/><rect x="16" y="28" width="24" height="18" rx="3" fill="#bfe9ff"/>
+ <path d="M106 66 L120 90 H106Z" fill="#ffd23f"/><path d="M48 58 H106" stroke="#ffd23f" stroke-width="4"/></g>${rdWheel(32,90,13)}${rdWheel(84,90,13)}</svg>`;
+function rdTrainQ(){
+  const el=rd$('rdTrain'); const word=rdPickWord(RD.step,rdHist('train')); rdPush('train',word.w);
+  const n=word.g.length;
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-train" id="rdCars">${word.g.map((g,i)=>`<button class="rd-car" data-i="${i}">${rdGr(g)}</button>`).join('')}<button class="rd-enginebtn" id="rdEngine" aria-label="Show me">${RD_ENGINE}</button></div></div>
+    <div class="rd-low" id="rdTrainLow"><div class="rd-track" id="rdTrack"><div class="fill"></div><div class="rail"></div><div class="knob">👆</div></div></div>`+rdDoneHTML();
+  const cars=[...el.querySelectorAll('.rd-car')]; const tapped=new Set();
+  const light=(i,on)=>cars[i].classList.toggle('lit',on);
+  cars.forEach((c,i)=>{ c.onclick=()=>{ c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); light(i,true); rdPh(word.g[i]).then(()=>light(i,false));
+    tapped.add(i); if(tapped.size===n) rd$('rdTrack').classList.add('hint'); }; });
+  const track=rd$('rdTrack'), knob=track.querySelector('.knob'), fill=track.querySelector('.fill');
+  let dragging=false, passed=-1, finished=false;
+  const thr=i=>0.08+(i+0.5)/n*0.78;
+  const setP=p=>{ p=Math.max(0,Math.min(1,p)); const w=track.clientWidth-knob.offsetWidth*0.8; knob.style.left=(p*w)+'px'; fill.style.width=(p*100)+'%';
+    while(passed+1<n && p>=thr(passed+1)){ passed++; const k=passed; light(k,true); rdPh(word.g[k]); rdLater(()=>light(k,false),600); }
+    while(passed>=0 && p<thr(passed)-0.04){ passed--; }
+    if(p>=0.97 && !finished){ finished=true; dragging=false; blended(); } };
+  const pFrom=e=>{ const r=track.getBoundingClientRect(); return (e.clientX-r.left-knob.offsetWidth*0.4)/(r.width-knob.offsetWidth*0.8); };
+  track.addEventListener('pointerdown',e=>{ if(finished) return; dragging=true; track.classList.remove('hint'); try{ track.setPointerCapture(e.pointerId); }catch(_){} setP(pFrom(e)); });
+  track.addEventListener('pointermove',e=>{ if(dragging) setP(pFrom(e)); });
+  const up=()=>{ dragging=false; }; track.addEventListener('pointerup',up); track.addEventListener('pointercancel',up);
+  rdLater(()=>{ if(!finished) track.classList.add('hint'); },5000);
+  /* tapping the engine slides along by itself (a model for the class) */
+  const auto=()=>{ if(finished) return; let p=0; const tick=()=>{ if(finished) return; p+=0.02; setP(p); if(p<1) rdLater(tick,40); }; tick(); };
+  rd$('rdEngine').onclick=auto;
+  async function blended(){
+    await rdWait(250); cars.forEach((c,i)=>light(i,true)); await rdSayWord(word.w); cars.forEach((c,i)=>light(i,false));
+    rd$('rdEngine').animate&&rd$('rdEngine').animate([{transform:'translateX(0)'},{transform:'translateX(18px)'},{transform:'translateX(0)'}],{duration:500});
+    if(!word.pic){ celebrate(); rdLater(rdNext,1500); return; }
+    const opts=rdArrange(word,rdPicDistractors(word,RD.step));
+    const low=rd$('rdTrainLow'); low.innerHTML='<div class="rd-choices" id="rdTrainCh"></div>';
+    const box=rd$('rdTrainCh'); let miss=0, locked=false;
+    opts.forEach(o=>{ const b=document.createElement('button'); b.className='rd-choice pic'; b.innerHTML=rdPicOf(o.w); b.dataset.ok=(o.w===word.w);
+      b.onclick=async ()=>{ if(locked) return;
+        if(o.w===word.w){ locked=true; rdGood(b,box); celebrate(); rdLater(rdNext,1500); }
+        else{ miss++; rdWrong(b,miss);
+          if(miss>=2){ await rdWait(500); for(let i=0;i<n;i++){ light(i,true); await rdPh(word.g[i]); light(i,false); } await rdSayWord(word.w); box.querySelector('[data-ok="true"]').classList.add('hint'); } } };
+      box.appendChild(b); });
+  }
+}
+
+/* D: Read It — the word is shown with no sound; the child reads it and picks the picture */
+async function rdBreakInto(el,word){ const grs=[...el.querySelectorAll('.rd-gr')]; for(let i=0;i<word.g.length;i++){ grs[i].classList.add('lit'); await rdPh(word.g[i]); grs[i].classList.remove('lit'); await rdWait(120); } }
+function rdReadQ(){
+  const el=rd$('rdRead'); const word=rdPickWord(RD.step,rdHist('read'),x=>x.pic); rdPush('read',word.w);
+  const opts=rdArrange(word,rdPicDistractors(word,RD.step));
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-card rd-word" id="rdReadWord">${rdWordHTML(word,true)}</div><div class="rd-hint-text" id="rdReadHint"></div></div>
+    <div class="rd-low"><div class="rd-choices" id="rdReadCh"></div></div>`+rdDoneHTML();
+  const box=rd$('rdReadCh'); let miss=0, locked=false;
+  opts.forEach(o=>{ const b=document.createElement('button'); b.className='rd-choice pic'; b.innerHTML=rdPicOf(o.w); b.dataset.ok=(o.w===word.w);
+    b.onclick=async ()=>{ if(locked) return;
+      if(o.w===word.w){ locked=true; rdGood(b,box); await rdSayWord(word.w); celebrate(); rdLater(rdNext,1400); }
+      else{ miss++; rdWrong(b,miss);
+        if(miss===2){ locked=true; await rdWait(500); await rdBreakInto(rd$('rdReadWord'),word); locked=false; }
+        if(miss>=3) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
+    box.appendChild(b); });
+}
+
+/* C: Word Builder — see the picture, hear the word, drag the sounds into the boxes */
+function rdBuildQ(){
+  const el=rd$('rdBuild'); const word=rdPickWord(RD.step,rdHist('build'),x=>x.pic); rdPush('build',word.w);
+  const tiles=rdShuffle(word.g.concat(rdTileDistractors(word,RD.step)));
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-trow" style="gap:clamp(10px,2vmin,24px)"><button class="rd-bigpic" id="rdBuildPic">${rdPicOf(word.w)}</button>
+    <button class="rd-speaker" id="rdBuildSpk" aria-label="Hear the word">🔊</button></div>
+    <div class="rd-boxes" id="rdBoxes">${word.g.map((g,i)=>`<div class="rd-box" data-i="${i}"></div>`).join('')}</div></div>
+    <div class="rd-low"><div class="rd-tiles" id="rdTiles">${tiles.map((g,i)=>`<button class="rd-tile" data-g="${g}">${rdGr(g)}</button>`).join('')}</div></div>`+rdDoneHTML();
+  const say=()=>rdSayWord(word.w); rd$('rdBuildPic').onclick=say; rd$('rdBuildSpk').onclick=say;
+  const boxes=[...el.querySelectorAll('.rd-box')]; let filled=0, miss=0, busy=false;
+  const clearHints=()=>el.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
+  const hint=()=>{ clearHints(); const i=boxes.findIndex(b=>!b.classList.contains('filled')); if(i<0) return; boxes[i].classList.add('hint');
+    const t=[...el.querySelectorAll('.rd-tile:not(.used)')].find(t=>t.dataset.g===word.g[i]); if(t) t.classList.add('hint'); };
+  const place=(t,i)=>{ const b=boxes[i]; b.classList.add('filled'); b.innerHTML=rdGr(word.g[i]); t.classList.add('used'); t.style.transform=''; filled++; clearHints(); rdPh(word.g[i]);
+    if(filled===word.g.length){ busy=true; rdLater(async ()=>{ boxes.forEach(x=>x.classList.add('over')); await rdSayWord(word.w); boxes.forEach(x=>x.classList.remove('over')); celebrate(); rdLater(rdNext,1400); },500); } };
+  const wrong=t=>{ miss++; t.style.transform=''; playSound(miss>=2?'awwman':'aww');
+    if(miss===2){ busy=true; rdLater(async ()=>{ for(let i=0;i<boxes.length;i++){ boxes[i].classList.add('over'); await rdPh(word.g[i]); boxes[i].classList.remove('over'); } busy=false; hint(); },500); }
+    else if(miss>2) hint(); };
+  el.querySelectorAll('.rd-tile').forEach(t=>{
+    let sx=0, sy=0, moved=false, on=false;
+    t.addEventListener('pointerdown',e=>{ if(busy||t.classList.contains('used')) return; on=true; moved=false; sx=e.clientX; sy=e.clientY; t.classList.add('drag'); try{ t.setPointerCapture(e.pointerId); }catch(_){} });
+    t.addEventListener('pointermove',e=>{ if(!on) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dx)+Math.abs(dy)>8) moved=true;
+      t.style.transform=`translate(${dx}px,${dy}px)`; boxes.forEach(b=>{ const r=b.getBoundingClientRect(); b.classList.toggle('over',!b.classList.contains('filled')&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom); }); });
+    const end=e=>{ if(!on) return; on=false; t.classList.remove('drag'); boxes.forEach(b=>b.classList.remove('over'));
+      const g=t.dataset.g;
+      if(!moved){ const i=boxes.findIndex(b=>!b.classList.contains('filled')); if(i>=0&&word.g[i]===g) place(t,i); else { t.animate&&t.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300}); wrong(t); } return; }
+      const i=boxes.findIndex(b=>{ const r=b.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; });
+      if(i>=0&&!boxes[i].classList.contains('filled')&&word.g[i]===g) place(t,i);
+      else{ t.style.transform=''; if(i>=0) wrong(t); } };
+    t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
+  });
+  rdLater(say,450);
+}
+
+/* E: Clap It — tap the drum once for each beat of the word (no reading) */
+function rdDrumSVG(){ return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g ${RD_S}><path d="M14 40 V72 Q14 88 50 88 Q86 88 86 72 V40Z" fill="#8b5cf6"/>
+  <path d="M14 46 L30 84 L46 48 L62 86 L78 48 L86 70" fill="none" stroke="#ffd23f" stroke-width="3"/><ellipse cx="50" cy="40" rx="36" ry="13" fill="#fff6e0"/></g></svg>`; }
+function rdClapQ(){
+  const el=rd$('rdClap'); const h=rdHist('clap');
+  const all=Object.keys(RD_CLAP).filter(w=>!h.slice(-4).includes(w));
+  const counts=[...new Set(all.map(w=>RD_CLAP[w].length))]; const n=counts[Math.floor(Math.random()*counts.length)];
+  const pool=all.filter(w=>RD_CLAP[w].length===n); const word=pool[Math.floor(Math.random()*pool.length)]; rdPush('clap',word);
+  const syl=RD_CLAP[word];
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="rd-trow" style="gap:clamp(10px,2vmin,24px)"><button class="rd-bigpic" id="rdClapPic">${rdPicOf(word)}</button>
+    <button class="rd-speaker" id="rdClapSpk" aria-label="Hear the word">🔊</button></div><div class="rd-beats" id="rdBeats"></div></div>
+    <div class="rd-low"><button class="rd-drum" id="rdDrum" aria-label="Drum">${rdDrumSVG()}</button></div>`+rdDoneHTML();
+  const beats=rd$('rdBeats'), drum=rd$('rdDrum'); let count=0, timer=null, busy=false, miss=0;
+  const say=()=>speak(word.replace('-',' ')); rd$('rdClapPic').onclick=say; rd$('rdClapSpk').onclick=say;
+  const show=async ()=>{ beats.innerHTML=syl.map(()=>'<span class="ghost"></span>').join(''); const dots=[...beats.children];
+    await rdSpeakSeq(syl,k=>{ dots[k].className='lit'; rdDrum(); drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit'); },500); };
+  const check=async ()=>{ busy=true;
+    if(count===syl.length){ await show(); celebrate(); rdLater(rdNext,1500); }
+    else{ miss++; playSound(miss>=2?'awwman':'aww'); await rdWait(700); await show(); await rdWait(600); beats.innerHTML=''; count=0; busy=false; } };
+  drum.addEventListener('pointerdown',()=>{ if(busy) return; rdDrum(); drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit');
+    count++; const s=document.createElement('span'); beats.appendChild(s); clearTimeout(timer); timer=rdLater(check,1700); });
+  rdLater(say,450);
+}
+
+/* F: Tricky Words — words to know by heart; the tricky part has a heart */
+function rdTrickyHTML(t,cls){ return `<div class="${cls||'rd-tword'}">`+[...t.w].map((ch,i)=>`<div class="ch"><div class="heart">${t.heart.includes(i)?'♥':''}</div>${rdInk(ch)}</div>`).join('')+'</div>'; }
+function rdTrickyLearn(){
+  const el=rd$('rdTrickyGame'); const step=Math.min(RD.step,7);
+  const fresh=RD_TRICKY.filter(t=>t.step===step); const old=rdShuffle(RD_TRICKY.filter(t=>t.step<step)).slice(0,RD.step>7?2:1);
+  const words=RD.step>7?rdShuffle(RD_TRICKY.slice()).slice(0,3):fresh.concat(old).slice(0,3);
+  el.innerHTML=`<div class="rd-top"><div class="prompt">Tricky words: tap to hear</div><div class="rd-tricky" id="rdTrickyCards"></div></div>
+    <div class="rd-low"><button class="rd-bigbtn" id="rdTrickyPlay">▶ Play</button></div>`;
+  const wrap=rd$('rdTrickyCards');
+  words.forEach(t=>{ const b=document.createElement('button'); b.innerHTML=rdTrickyHTML(t); b.onclick=()=>rdSayWord(t.w); wrap.appendChild(b); });
+  rd$('rdTrickyPlay').onclick=()=>rdStart('tricky');
+}
+function rdTrickyQ(){
+  const el=rd$('rdTrickyGame'); const taught=rdTrickyTaught(RD.step); const h=rdHist('tricky');
+  let pool=taught.filter(t=>!h.slice(-4).includes(t.w)); if(!pool.length) pool=taught;
+  const step=Math.min(RD.step,7); const wPool=[]; pool.forEach(t=>{ for(let i=0;i<(t.step===step?3:1);i++) wPool.push(t); });
+  const target=wPool[Math.floor(Math.random()*wPool.length)]; rdPush('tricky',target.w);
+  let others=rdShuffle(taught.filter(t=>t.w!==target.w)).slice(0,2);
+  if(others.length<2){ const fill=rdShuffle(RD_WORDS.filter(x=>x.step<=RD.step&&x.w.length<=3)).slice(0,2-others.length).map(x=>({w:x.w,heart:[]})); others=others.concat(fill); }
+  const opts=rdArrange(target,others);
+  el.innerHTML=rdDotsHTML()+`<div class="rd-top"><div class="prompt">Find the word</div><button class="rd-speaker" id="rdTrSpk" aria-label="Hear the word">🔊</button></div>
+    <div class="rd-low"><div class="rd-choices" id="rdTrCh"></div></div>`+rdDoneHTML();
+  const say=()=>rdSayWord(target.w); rd$('rdTrSpk').onclick=say;
+  const box=rd$('rdTrCh'); let miss=0, locked=false;
+  opts.forEach(o=>{ const b=document.createElement('button'); b.className='rd-choice word'; b.innerHTML=rdTrickyHTML(o,'rd-twordin'); b.dataset.ok=(o.w===target.w);
+    b.onclick=()=>{ if(locked) return;
+      if(o.w===target.w){ locked=true; rdGood(b,box); b.innerHTML=rdTrickyHTML(o,'rd-twordin show'); celebrate(); rdLater(rdNext,1400); }
+      else{ miss++; rdWrong(b,miss); rdLater(say,700); if(miss>=2) box.querySelector('[data-ok="true"]').classList.add('hint'); } };
+    box.appendChild(b); });
+  rdLater(say,450);
+}
+
+/* G: Little Books — short stories with only taught words; tap a word to hear it */
+let rdBookIdx=0, rdPageIdx=0;
+function rdBooksShelf(){
+  const el=rd$('rdShelf'); el.innerHTML='';
+  RD_BOOKS.forEach((b,i)=>{ const need=rdBookStep(b); const open=need<=RD.step;
+    const c=document.createElement('button'); c.className='rd-cover'+(open?'':' locked');
+    c.innerHTML=rdSceneSVG(b.pages[0].scene)+rdInk(b.title);
+    c.onclick=()=>{ if(!open){ c.animate&&c.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300}); return; }
+      rdBookIdx=i; rdPageIdx=0; go('rd-book'); };
+    el.appendChild(c); });
+}
+function rdBookPage(){
+  const b=RD_BOOKS[rdBookIdx], p=b.pages[rdPageIdx];
+  TITLES['rd-book']='📚 '+b.title; rd$('barTitle').textContent=TITLES['rd-book'];
+  const el=rd$('rdBookView');
+  el.innerHTML=`<div class="rd-page">${rdSceneSVG(p.scene)}<div class="rd-sentence" id="rdSentence"></div></div>
+    <div class="rd-booknav"><button class="arrow" id="rdPrev" ${rdPageIdx===0?'disabled':''}>‹</button><div class="pill">${rdPageIdx+1} / ${b.pages.length}</div><button class="arrow" id="rdNextP">›</button></div>
+    <div class="rd-done" id="rdBookEnd"><div class="go-title">The End</div><div class="stars">⭐⭐⭐</div><div class="row"><button class="rd-bigbtn" onclick="rdPageIdx=0;rdBookPage()">🔄 Again</button><button class="rd-bigbtn alt" onclick="go('rd-books')">📚 Books</button></div></div>`;
+  const s=rd$('rdSentence');
+  p.text.split(/\s+/).forEach(tok=>{ const b2=document.createElement('button'); b2.className='rd-sword'; b2.innerHTML=rdInk(tok);
+    const bare=tok.replace(/[^A-Za-z']/g,''); b2.onclick=async ()=>{ b2.classList.add('lit'); await rdSayWord(bare); b2.classList.remove('lit'); }; s.appendChild(b2); });
+  rd$('rdPrev').onclick=()=>{ if(rdPageIdx>0){ rdPageIdx--; rdBookPage(); } };
+  rd$('rdNextP').onclick=()=>{ if(rdPageIdx<b.pages.length-1){ rdPageIdx++; rdBookPage(); } else { rd$('rdBookEnd').classList.add('show'); celebrate(); } };
+}
+
+const RD_Q={hunt:rdHuntQ,train:rdTrainQ,build:rdBuildQ,read:rdReadQ,clap:rdClapQ,tricky:rdTrickyQ};
+
+/* ---------- Reading: hub, screen changes ---------- */
+Object.assign(PARENT,{reading:'home','rd-hunt':'reading','rd-train':'reading','rd-build':'reading','rd-read':'reading','rd-clap':'reading','rd-tricky':'reading','rd-books':'reading','rd-book':'rd-books'});
+Object.assign(TITLES,{reading:'📖 Reading','rd-hunt':'👂 Sound Hunt','rd-train':'🚂 Sound Train','rd-build':'🧩 Word Builder','rd-read':'👀 Read It','rd-clap':'🥁 Clap It','rd-tricky':'❤️ Tricky Words','rd-books':'📚 Little Books','rd-book':'📚 Little Books'});
+function rdBadge(){ const s=RD_STEPS[RD.step-1]; rd$('rdStepBadge').innerHTML='Step '+RD.step+(RD.step<=10?' · '+rdInk(s.label.replace(/ /g,'  ')):' · '+s.label); }
+function rdEnter(id){
+  rdClearTimers();
+  if(id==='reading'){ rdBadge(); return; }
+  if(id==='rd-hunt') rdStart('hunt');
+  if(id==='rd-train') rdStart('train');
+  if(id==='rd-build') rdStart('build');
+  if(id==='rd-read') rdStart('read');
+  if(id==='rd-clap') rdStart('clap');
+  if(id==='rd-tricky') rdTrickyLearn();
+  if(id==='rd-books') rdBooksShelf();
+  if(id==='rd-book') rdBookPage();
+}
+rd$('rdHomeGlyph').innerHTML=rdGlyphs('abc',{color:'#fff'}).svg;
+
+/* ---------- Reading: teacher screen (hold the apple for 3 seconds) ---------- */
+(function(){
+  const btn=rd$('rdTeacherBtn'); let t=null;
+  const cancel=()=>{ clearTimeout(t); btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown',e=>{ e.preventDefault(); btn.classList.add('holding'); t=setTimeout(()=>{ cancel(); rdTeacherOpen(); },3000); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+function rdTeacherOpen(){
+  const p=rd$('rdTeacherPanel');
+  p.innerHTML=`<div class="rd-trow" style="justify-content:space-between"><h2>Teacher</h2><button class="rd-tbtn" onclick="rdTeacherClose()">✕ Close</button></div>
+   <h3>Step</h3><div class="rd-steps" id="rdStepGrid"></div>
+   <div class="rd-trow" style="justify-content:space-between"><h3>Sounds</h3><span class="rd-note" id="rdSoundCount">Checking sounds…</span></div>
+   <div class="rd-sounds" id="rdSoundGrid"></div>
+   <div class="rd-trow"><button class="rd-tbtn main" onclick="rdPlayStepSounds()">▶ Hear this step's sounds</button>
+     <label class="rd-tbtn" style="cursor:pointer">➕ Add sounds file<input type="file" accept=".json,application/json" style="display:none" onchange="rdImportSounds(this)"></label>
+     <button class="rd-tbtn" onclick="rdRemoveSounds()">Remove added sounds</button></div>
+   <p class="rd-note">Record the sounds with record.html (open it on a phone) and add the file it makes here. Sounds marked "missing" stay silent in the games: single sounds never use the computer voice.</p>
+   <p class="rd-note">This screen only remembers the chosen step on this device. No names or child records are kept.</p>`;
+  const sg=rd$('rdStepGrid');
+  RD_STEPS.forEach(s=>{ const b=document.createElement('button'); b.className='rd-stepbtn'+(s.n===RD.step?' on':''); b.innerHTML=`<b>Step ${s.n}</b>${s.label}`;
+    b.onclick=()=>{ RD.step=s.n; try{ localStorage.setItem(RD_STEP_KEY,String(s.n)); }catch(e){} RD.hist={}; sg.querySelectorAll('.rd-stepbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); rdBadge(); };
+    sg.appendChild(b); });
+  const grid=rd$('rdSoundGrid');
+  RD_GRAPHEMES.forEach(g=>{ const b=document.createElement('button'); b.className='rd-sbtn'; b.dataset.id=g.id; b.title=g.ex;
+    b.innerHTML=rdGr(g.id)+'<span class="tag">missing</span><small>'+(g.id==='th2'?'this':g.id==='th'?'thin':g.ex)+'</small>';
+    b.onclick=()=>rdPh(g.id).then(ok=>b.classList.toggle('missing',!ok)); grid.appendChild(b); });
+  rd$('rdTeacher').classList.add('show');
+  rdCheckSounds();
+}
+function rdTeacherClose(){ rd$('rdTeacher').classList.remove('show'); }
+function rdProbe(key){ return new Promise(res=>{ if(EMBED[key]){ res(true); return; }
+  const a=new Audio(); let done=false; const fin=v=>{ if(!done){ done=true; res(v); } };
+  a.preload='auto'; a.oncanplaythrough=()=>fin(true); a.onloadedmetadata=()=>fin(true); a.onerror=()=>fin(false); setTimeout(()=>fin(false),3000);
+  a.src=AUDIO_BASE+(AUDIO[key]||(key+'.mp3')); try{ a.load(); }catch(e){ fin(false); } }); }
+async function rdCheckSounds(){
+  const res=await Promise.all(RD_GRAPHEMES.map(g=>rdProbe('snd_'+g.id)));
+  let have=0; res.forEach((ok,i)=>{ const id=RD_GRAPHEMES[i].id; if(ok){ have++; RD.missing.delete(id); } else RD.missing.add(id);
+    const b=document.querySelector('.rd-sbtn[data-id="'+id+'"]'); if(b) b.classList.toggle('missing',!ok); });
+  const c=rd$('rdSoundCount'); if(c) c.textContent=have+' of '+RD_GRAPHEMES.length+' sounds recorded'+(have<RD_GRAPHEMES.length?' · '+(RD_GRAPHEMES.length-have)+' missing':'');
+}
+async function rdPlayStepSounds(){ for(const g of RD_GRAPHEMES.filter(g=>g.step===RD.step)){ const b=document.querySelector('.rd-sbtn[data-id="'+g.id+'"]'); if(b) b.classList.add('lit');
+  const ok=await rdPh(g.id); if(b){ b.classList.remove('lit'); b.classList.toggle('missing',!ok); } await rdWait(250); } }
+
+/* Added sounds are kept on this device only (IndexedDB), so a teacher can add the file once. */
+function rdDB(){ return new Promise((res,rej)=>{ if(!('indexedDB' in window)){ rej(); return; } const r=indexedDB.open('ll-reading',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('sounds'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+function rdApplySounds(map){ Object.keys(map).forEach(k=>{ EMBED[k]=map[k]; delete _cache[k]; }); RD.added=map; }
+function rdValidSounds(obj){ const src=obj&&obj.sounds?obj.sounds:obj; const out={};
+  if(!src||typeof src!=='object') return out;
+  Object.keys(src).forEach(k=>{ const v=src[k]; if(/^(snd|word)_[a-z0-9]+$/.test(k)&&typeof v==='string'&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/.test(v)) out[k]=v; });
+  return out; }
+function rdImportSounds(input){ const f=input.files&&input.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=async ()=>{ let map={}; try{ map=rdValidSounds(JSON.parse(r.result)); }catch(e){}
+    const n=Object.keys(map).length; const c=rd$('rdSoundCount');
+    if(!n){ if(c) c.textContent='That file has no sounds in it.'; return; }
+    rdApplySounds(Object.assign({},RD.added,map));
+    try{ const db=await rdDB(); const tx=db.transaction('sounds','readwrite'); tx.objectStore('sounds').put(RD.added,'all'); }catch(e){}
+    rdCheckSounds(); };
+  r.readAsText(f); input.value=''; }
+async function rdRemoveSounds(){ Object.keys(RD.added).forEach(k=>{ if(!READING_SOUNDS[k]) delete EMBED[k]; delete _cache[k]; }); RD.added={};
+  try{ const db=await rdDB(); db.transaction('sounds','readwrite').objectStore('sounds').delete('all'); }catch(e){} rdCheckSounds(); }
+rdDB().then(db=>{ const q=db.transaction('sounds').objectStore('sounds').get('all'); q.onsuccess=()=>{ if(q.result) rdApplySounds(rdValidSounds(q.result)); }; }).catch(()=>{});
 /* ---------- mobile audio unlock (phones block sound until a tap) ---------- */
 let audioReady=false;
 function unlockAudio(){
