@@ -32,8 +32,11 @@ test('every embedded key exists in the game', () => {
   for (const k of Object.keys(embedded)) assert.ok(keys.has(k), k);
 });
 
-test('no letter sound (snd_) is embedded: they wait for a person to approve them', () => {
-  assert.deepEqual(Object.keys(embedded).filter(k => k.startsWith('snd_')), []);
+test('only letter sounds that a person approved are embedded, and twins share one clip', () => {
+  // chosen by ear on 25 Dec 2026; th, th2 and ng had no good candidate and stay out until someone picks one
+  const waiting = [...keys].filter(k => k.startsWith('snd_') && !embedded[k]);
+  for (const k of waiting) assert.ok(['snd_th', 'snd_th2', 'snd_ng'].includes(k), k + ' is missing');
+  for (const [a, b] of [['c', 'k'], ['c', 'ck'], ['s', 'ss'], ['l', 'll'], ['f', 'ff'], ['z', 'zz'], ['w', 'wh']]) assert.equal(embedded['snd_' + a], embedded['snd_' + b]);
 });
 
 test('every embedded clip is valid MP3 between 0.1 and 2.5 seconds', () => {
