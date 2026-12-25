@@ -33,9 +33,8 @@ test('every embedded key exists in the game', () => {
 });
 
 test('only letter sounds that a person approved are embedded, and twins share one clip', () => {
-  // chosen by ear on 25 Dec 2026; th, th2 and ng had no good candidate and stay out until someone picks one
-  const waiting = [...keys].filter(k => k.startsWith('snd_') && !embedded[k]);
-  for (const k of waiting) assert.ok(['snd_th', 'snd_th2', 'snd_ng'].includes(k), k + ' is missing');
+  // all chosen by ear on 25 Dec 2026
+  for (const k of [...keys].filter(k => k.startsWith('snd_'))) assert.ok(embedded[k], k + ' is missing');
   for (const [a, b] of [['c', 'k'], ['c', 'ck'], ['s', 'ss'], ['l', 'll'], ['f', 'ff'], ['z', 'zz'], ['w', 'wh']]) assert.equal(embedded['snd_' + a], embedded['snd_' + b]);
 });
 
