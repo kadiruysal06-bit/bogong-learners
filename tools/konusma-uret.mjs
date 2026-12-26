@@ -19,8 +19,8 @@ function findKey() {
 let KEY = findKey(), usd = 0, mi = 0;
 async function api(url, body) {
   for (let n = 1; ; n++) {
-    let r, t; try { r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }); t = await r.text(); }
-    catch (e) { if (n < 5) { await sleep(2000 * n); continue; } throw new Error('İnternete ulaşılamadı'); }
+    let r, t; try { r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(90000) }); t = await r.text(); }
+    catch (e) { if (n < 5) { say('  (cevap gelmedi, yeniden deneniyor)'); await sleep(2000 * n); continue; } throw new Error('İnternete ulaşılamadı'); }
     if (r.ok) return JSON.parse(t);
     if ((r.status === 429 || r.status >= 500) && n < 7) { const d = t.match(/"retryDelay":\s*"([\d.]+)s"/), ms = d ? +d[1] * 1000 + 500 : 2000 * 2 ** (n - 1); if (ms > 300000) throw Object.assign(new Error('Günlük sınır doldu'), { daily: 1, ms }); say(`  (Google meşgul, ${Math.round(ms / 1000)} sn bekleniyor)`); await sleep(ms); continue; }
     throw Object.assign(new Error(`Google ${r.status}: ` + t.split(KEY).join('[anahtar]').slice(0, 300)), { status: r.status });
