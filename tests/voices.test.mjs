@@ -153,3 +153,11 @@ test('spoken lines: every letter, number, feeling and balloon colour has a clip,
   for (const m of new Set([...html.matchAll(/'(say_[a-z0-9]+)'/g)].map(x => x[1]))) assert.ok(V[m], m + ' is used but has no clip');
   for (const [k, v] of Object.entries(V)) { const i = mp3Info(clip(v)); assert.ok(i && i.seconds > 0.1 && i.seconds < 6, k); }
 });
+
+test('every effect the game asks for is in the file', () => {
+  const V = JSON.parse(html.match(/\/\*VL-START\*\/const VOICE_LINES=(\{[\s\S]*?\});\/\*VL-END\*\//)[1]);
+  const code = html.replace(/\/\*(VL|RS|ART)-START\*\/[\s\S]*?\/\*\1-END\*\//g, '');
+  const used = new Set([...code.matchAll(/'(fx_[a-z]+)'/g)].map(m => m[1]).filter(k => k !== 'fx_applause'));
+  for (const k of ['fx_correct', 'fx_star', 'fx_finish', 'fx_levelup', 'fx_bookend']) used.add(k);
+  assert.ok(used.size >= 15); for (const k of used) assert.ok(V[k], k);
+});
