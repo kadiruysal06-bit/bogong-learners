@@ -425,7 +425,12 @@
   .rd-done .stars{ letter-spacing:0; } .rd-done .stars .ai{ width:1.1em; height:1.1em; }
   .rd-drum img{ width:100%; height:100%; object-fit:contain; } .rd-drum.hit img{ animation:drumhit .18s ease; }
   img.rd-scene{ object-fit:contain; border-radius:18px; } .rd-cover img.rd-scene{ aspect-ratio:3/2; object-fit:cover; }
-  .readgirl{ line-height:0; } .readgirl .ai{ width:auto; height:clamp(110px,24vmin,260px); }
+  /* she sits on the rug of the background picture: the rug is 7.6% of the picture's width above the bottom */
+  #rd-books{ --bgw:max(100vw,126.3vh); --gh:clamp(120px,27vmin,280px); }
+  @media (max-aspect-ratio:1/1){ #rd-books{ --bgw:100vw; } }
+  .readgirl{ line-height:0; position:fixed; left:49.5%; bottom:calc(var(--bgw)*.052); transform:translateX(-50%); pointer-events:none; } .readgirl .ai{ width:auto; height:var(--gh); }
+  #rd-books .stage{ padding-bottom:calc(var(--bgw)*.052 + var(--gh)); }
+  @media (max-height:520px){ .readgirl{ display:none; } #rd-books .stage{ padding-bottom:0; } }
   .rd-page img.rd-scene{ min-height:0; height:0; }
   /* the letter stands in the carriage */
   .rd-train{ align-items:flex-end; gap:clamp(8px,1.8vmin,22px); }
