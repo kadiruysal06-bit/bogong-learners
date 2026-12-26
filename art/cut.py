@@ -7,7 +7,7 @@ from PIL import Image,ImageOps
 from scipy import ndimage as nd
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 from sets import S
-HAZE=None
+HAZE=None; TOL=int(os.environ.get('TOL',22))
 LIB=os.path.join(H,'library'); MAN=os.path.join(LIB,'manifest.json')
 def alpha_of(im):
   a=np.asarray(im.convert('RGBA')).astype(np.int16)
@@ -16,7 +16,7 @@ def alpha_of(im):
     e=np.concatenate([A[:8].ravel(),A[-8:].ravel(),A[:,:8].ravel(),A[:,-8:].ravel()]); lo=max(6,HAZE if HAZE is not None else 0)
     return (np.clip((A-lo)/(244.-lo),0,1)*255).astype(np.uint8),False
   rgb=a[...,:3]; h,w=rgb.shape[:2]; edge=np.concatenate([rgb[:6].reshape(-1,3),rgb[-6:].reshape(-1,3),rgb[:,:6].reshape(-1,3),rgb[:,-6:].reshape(-1,3)])
-  bg=np.median(edge,0); d=np.abs(rgb-bg).max(2); lab,n=nd.label(d<22)      # only background joined to the edge is removed, so white parts inside stay
+  bg=np.median(edge,0); d=np.abs(rgb-bg).max(2); lab,n=nd.label(d<TOL)      # only background joined to the edge is removed, so white parts inside stay
   b=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
   m=~np.isin(lab,list(b)); m=nd.binary_opening(m,iterations=1); soft=nd.gaussian_filter(m.astype(float),.8)
   return (np.clip(soft*1.3-.15,0,1)*255).astype(np.uint8),True

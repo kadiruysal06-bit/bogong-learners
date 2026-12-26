@@ -339,6 +339,66 @@
   ],
   "status": "new"
  },
+ "girl_cheer": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_cheer.webp",
+  "what": "jumping with both arms up, very happy",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "girl_clap": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_clap.webp",
+  "what": "clapping her hands",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "girl_read": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_read.webp",
+  "what": "sitting cross-legged and reading an open book with blank pages",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "girl_think": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_think.webp",
+  "what": "thinking, one finger on her chin, looking up",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "girl_tryagain": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_tryagain.webp",
+  "what": "kind, encouraging smile with a small shrug, not sad",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "girl_wave": {
+  "group": "01-karakter",
+  "file": "01-karakter/girl_wave.webp",
+  "what": "standing and waving hello",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
  "ic_balloon": {
   "group": "03-ana-menu",
   "file": "03-ana-menu/ic_balloon.webp",

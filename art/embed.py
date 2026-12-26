@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""python3 art/embed.py   puts the library pictures into index.html (between ART-START and ART-END), small enough for one file."""
+import json,base64,io,os,re
+from PIL import Image
+H=os.path.dirname(os.path.abspath(__file__));P=os.path.join(H,'..','index.html');M=json.load(open(os.path.join(H,'library/manifest.json')))
+SKIP={'ic_balloon','pic_goat','pic_egg','let_umbrella','ui_voice_','n_cupcake_','appicon','girl_think','girl_tryagain'}
+SIZE=dict(pic=300,let=380,feel=300,ic=230,ui=150,n=150,balloon=200,bird=200,train=330,drum=420,girl=420,logo=640,appicon=240)
+TRIM={'logo','train_engine','train_car','train_track','bird','drum_big','ui_hand','girl_wave','girl_cheer','girl_clap','girl_read'}|{f'balloon_{c}' for c in 'red orange yellow green blue purple pink'.split()}
+out={};tot=0
+for k,m in M.items():
+  if k in SKIP: continue
+  im=Image.open(os.path.join(H,'library',m['file']))
+  if m['group'][:2] in('23','24','25','26'): im=im.convert('RGB'); im.thumbnail((900,900) if k[:2]!='bg' else (1100,1100)); q=74
+  else:
+    im=im.convert('RGBA')
+    if k in TRIM: im=im.crop(im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox())
+    n=SIZE[k.split('_')[0]]; im.thumbnail((n,n),Image.LANCZOS); q=80
+  b=io.BytesIO(); im.save(b,'WEBP',quality=q,method=6); out[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(); tot+=len(out[k])
+h=open(P,encoding='utf8').read(); R=r'/\*ART-START\*/.*?/\*ART-END\*/'; assert re.search(R,h,re.S)
+h=re.sub(R,lambda _:'/*ART-START*/const ART='+json.dumps(out)+';/*ART-END*/',h,count=1,flags=re.S); open(P,'w',encoding='utf8').write(h)
+Image.open(os.path.join(H,'library/02-logo/appicon_square.png')).resize((180,180),Image.LANCZOS).save(os.path.join(H,'..','apple-touch-icon.png'))
+print(len(out),'pictures',round(tot/1e6,2),'MB; index.html',round(len(h)/1e6,2),'MB')
