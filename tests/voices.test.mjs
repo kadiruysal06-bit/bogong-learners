@@ -166,6 +166,6 @@ test('every word in the little books has a recording, also the word "a"', () => 
   const books = html.match(/const RD_BOOKS=\[([\s\S]*?)\n\];/)[1], miss = new Set();
   const lines = JSON.parse(html.match(/\/\*VL-START\*\/const VOICE_LINES=([\s\S]*?);\/\*VL-END\*\//)[1]);
   for (const m of books.matchAll(/text:\s*(["'])(.*?)(?<!\\)\1/g)) for (const w of m[2].replace(/\\/g, '').split(/\s+/)) {
-    const k = w.replace(/[^A-Za-z']/g, '').toLowerCase(); if (k && k !== 'a' && !embedded['word_' + k] && !lines['word_' + k]) miss.add(k); }
-  assert.deepEqual([...miss], []); assert.ok(embedded.snd_u && html.includes('EMBED.word_a=EMBED.snd_u'));
+    const k = w.replace(/[^A-Za-z']/g, '').toLowerCase(); if (k && !embedded['word_' + k] && !lines['word_' + k]) miss.add(k); }
+  assert.deepEqual([...miss], []); assert.ok(lines.word_a);
 });
