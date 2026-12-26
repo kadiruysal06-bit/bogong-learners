@@ -1,0 +1,175 @@
+{
+ "voice": "en-au-tutor-3",
+ "groups": [
+  {
+   "name": "Matematik: kısa sözler",
+   "size": 6,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, calm. These are the beginnings or middles of sentences, another word follows, so the voice stays level and does not fall at the end. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "mth_plus",
+     "plus"
+    ],
+    [
+     "mth_minus",
+     "take away"
+    ],
+    [
+     "mth_equals",
+     "equals"
+    ],
+    [
+     "mth_and",
+     "and"
+    ],
+    [
+     "mth_groups",
+     "groups of"
+    ],
+    [
+     "mth_shared",
+     "shared by"
+    ],
+    [
+     "mth_halfof",
+     "half of"
+    ],
+    [
+     "mth_tap",
+     "Tap this number"
+    ],
+    [
+     "mth_give",
+     "Give Pip this many sticks"
+    ],
+    [
+     "mth_beadsadd",
+     "Slide more beads. Add"
+    ],
+    [
+     "mth_beadssub",
+     "Slide beads back. Take away"
+    ],
+    [
+     "mth_pay",
+     "Pay with the coins. It costs"
+    ]
+   ]
+  },
+  {
+   "name": "Matematik: cümleler",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "mth_howmany",
+     "How many altogether?"
+    ],
+    [
+     "mth_howleft",
+     "How many are left?"
+    ],
+    [
+     "mth_sticks",
+     "Put the sticks in the basket!"
+    ],
+    [
+     "mth_land",
+     "Where will the frog land? Tap the lily pad!"
+    ],
+    [
+     "mth_next",
+     "Which number comes next?"
+    ],
+    [
+     "mth_more",
+     "Which side has more? Or are they the same?"
+    ],
+    [
+     "mth_balance",
+     "Put strawberries on the scale until it is level!"
+    ],
+    [
+     "mth_added",
+     "How many strawberries did you add?"
+    ],
+    [
+     "mth_come",
+     "Look, more are coming!"
+    ],
+    [
+     "mth_go",
+     "Some are going away!"
+    ],
+    [
+     "mth_half",
+     "Share them in two halves. How many in one half?"
+    ],
+    [
+     "mth_double",
+     "Double it! How many altogether?"
+    ],
+    [
+     "mth_plates",
+     "How many cookies are there altogether?"
+    ],
+    [
+     "mth_share",
+     "Share the cookies. The same on every plate!"
+    ],
+    [
+     "mth_each",
+     "How many are on each plate?"
+    ],
+    [
+     "mth_much",
+     "That is too much. Tap a coin to take it back."
+    ],
+    [
+     "mth_tens",
+     "Count the tens, then the ones!"
+    ],
+    [
+     "mth_together",
+     "Let's count together!"
+    ],
+    [
+     "mth_missing",
+     "Which number is missing?"
+    ],
+    [
+     "mth_flower",
+     "A new flower for your garden!"
+    ],
+    [
+     "mth_visitor",
+     "A new friend came to your garden!"
+    ],
+    [
+     "mth_level",
+     "Hooray! A new level!"
+    ],
+    [
+     "mth_welcome",
+     "Welcome to the Number Garden!"
+    ],
+    [
+     "mth_ten",
+     "Ten! We make a bundle."
+    ],
+    [
+     "mth_free",
+     "Slide the beads. I will count!"
+    ],
+    [
+     "mth_same",
+     "They are the same!"
+    ],
+    [
+     "mth_stop",
+     "That plate is full. Try another one!"
+    ]
+   ]
+  }
+ ]
+}

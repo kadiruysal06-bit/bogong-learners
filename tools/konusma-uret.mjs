@@ -45,7 +45,7 @@ async function hear(mp3s) { // what does each clip say? one question for the who
 const LET = { a: 'ay eh', b: 'bee be', c: 'see sea', d: 'dee', e: 'ee', f: 'ef eff', g: 'gee jee', h: 'aitch haitch', i: 'eye aye', j: 'jay', k: 'kay', l: 'el ell', m: 'em', n: 'en', o: 'oh owe', p: 'pee pea', q: 'queue cue', r: 'are ar', s: 'ess', t: 'tee tea', u: 'you', v: 'vee', w: 'doubleu', x: 'ex', y: 'why', z: 'zed' };
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const DIG = Object.fromEntries(DATA.groups.flatMap(g => g.items).filter(([k]) => /^number_/.test(k)).map(([k, t]) => [k.slice(7), norm(t)]));
-function same(key, text, heard) { const h = norm(heard), t = norm(text); if (h === t) return true; if (DIG[h] === t) return true; if (key.startsWith('letter_')) return (LET[key.slice(7)] || '').split(' ').includes(h); return key.startsWith('say_') && h.length > 3 && (t.includes(h) || h.includes(t)) && Math.abs(h.length - t.length) < 4; }
+function same(key, text, heard) { const h = norm(heard), t = norm(text); if (h === t) return true; if (DIG[h] === t) return true; if (key.startsWith('letter_')) return (LET[key.slice(7)] || '').split(' ').includes(h); return /^(say|mth)_/.test(key) && h.length > 3 && (t.includes(h) || h.includes(t)) && Math.abs(h.length - t.length) < 4; }
 const file = k => path.join(WORK, k + '.json'), done = k => { try { return JSON.parse(fs.readFileSync(file(k), 'utf8')); } catch { return null; } };
 async function main() {
   say('\nLittle Learners: konuşmalar\n');

@@ -7,6 +7,9 @@ sys.path.insert(0,H); from sets import S; SCENES={s['id'] for s in S if s['kind'
 SKIP={'ic_balloon','pic_goat','pic_egg','let_umbrella','ui_voice_','n_cupcake_','appicon','girl_think','girl_tryagain'}
 SIZE=dict(pic=300,let=380,feel=300,ic=230,ui=150,n=150,balloon=200,bird=200,train=330,drum=420,girl=420,logo=640,appicon=240)
 TRIM={'logo','train_engine','train_car','train_track','bird','drum_big','ui_hand','girl_wave','girl_cheer','girl_clap','girl_read'}|{f'balloon_{c}' for c in 'red orange yellow green blue purple pink'.split()}
+SIZE.update(mic=230,mt=260,ms=440,mf=300,mg=240,mv=260,mp=360,mc=200)
+BYP={'mt','ms','mf','mg','mv','mp','mc'}   # maths pieces are cropped to the object
+import hashlib;CACHE=os.path.expanduser('~/.cache/ll-art');os.makedirs(CACHE,exist_ok=True)
 out={};tot=0
 for k,m in M.items():
   if k in SKIP: continue
@@ -14,9 +17,11 @@ for k,m in M.items():
   if m['group'] in SCENES: im=im.convert('RGB'); im.thumbnail((900,900) if k[:2]!='bg' else (1100,1100)); q=74
   else:
     im=im.convert('RGBA')
-    if k in TRIM: im=im.crop(im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox())
+    if k in TRIM or k.split('_')[0] in BYP: im=im.crop(im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox())
     n=SIZE.get(k.split('_')[0],260); im.thumbnail((n,n),Image.LANCZOS); q=80
-  b=io.BytesIO(); im.save(b,'WEBP',quality=q,method=6); out[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(); tot+=len(out[k])
+  c=os.path.join(CACHE,hashlib.sha1(im.tobytes()+repr((im.size,im.mode,q)).encode()).hexdigest())
+  if not os.path.exists(c): im.save(c,'WEBP',quality=q,method=4)
+  b=io.BytesIO(open(c,'rb').read()); out[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(); tot+=len(out[k])
 h=open(P,encoding='utf8').read(); R=r'/\*ART-START\*/.*?/\*ART-END\*/'; assert re.search(R,h,re.S)
 h=re.sub(R,lambda _:'/*ART-START*/const ART='+json.dumps(out)+';/*ART-END*/',h,count=1,flags=re.S); open(P,'w',encoding='utf8').write(h)
 Image.open(os.path.join(H,'library/02-logo/appicon_square.png')).resize((180,180),Image.LANCZOS).save(os.path.join(H,'..','apple-touch-icon.png'))
