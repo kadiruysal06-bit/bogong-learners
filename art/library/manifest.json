@@ -1,1 +1,1922 @@
-{}
+{
+ "appicon": {
+  "group": "02-logo",
+  "file": "02-logo/appicon.webp",
+  "what": "a rounded-square app icon: the head of the little girl from picture 1, smiling, on a sky blue background with one yellow star. No text",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_blue": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_blue.webp",
+  "what": "blue balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_green": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_green.webp",
+  "what": "green balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_orange": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_orange.webp",
+  "what": "orange balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_pink": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_pink.webp",
+  "what": "pink balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_purple": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_purple.webp",
+  "what": "purple balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_red": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_red.webp",
+  "what": "red balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "balloon_yellow": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/balloon_yellow.webp",
+  "what": "yellow balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "bg_home": {
+  "group": "26-arka-planlar",
+  "file": "26-arka-planlar/bg_home.webp",
+  "what": "a bright, soft landscape: light blue sky, a few puffy clouds, low green hills at the very bottom. The middle and top stay calm and almost empty, because buttons go there",
+  "size": [
+   1024,
+   704
+  ],
+  "status": "new"
+ },
+ "bg_reading": {
+  "group": "26-arka-planlar",
+  "file": "26-arka-planlar/bg_reading.webp",
+  "what": "a sunny reading corner: soft cream wall, a low bookshelf and cushions at the very bottom only. The middle and top stay calm and almost empty",
+  "size": [
+   1024,
+   811
+  ],
+  "status": "new"
+ },
+ "bird": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/bird.webp",
+  "what": "a friendly round little blue bird flying, side view, facing right",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "bus1": {
+  "group": "24-kitap-bus",
+  "file": "24-kitap-bus/bus1.webp",
+  "what": "a red bus on a road in a sunny Australian seaside suburb",
+  "size": [
+   762,
+   504
+  ],
+  "status": "new"
+ },
+ "bus2": {
+  "group": "24-kitap-bus",
+  "file": "24-kitap-bus/bus2.webp",
+  "what": "a mum with brown hair and a green dress stepping onto the red bus",
+  "size": [
+   758,
+   503
+  ],
+  "status": "new"
+ },
+ "bus3": {
+  "group": "24-kitap-bus",
+  "file": "24-kitap-bus/bus3.webp",
+  "what": "inside the bus: the same mum on a seat fanning herself, hot sun in the window",
+  "size": [
+   762,
+   506
+  ],
+  "status": "new"
+ },
+ "bus4": {
+  "group": "24-kitap-bus",
+  "file": "24-kitap-bus/bus4.webp",
+  "what": "inside the bus: the same mum asleep on her seat, smiling",
+  "size": [
+   758,
+   505
+  ],
+  "status": "new"
+ },
+ "drum_big": {
+  "group": "06-tren-davul",
+  "file": "06-tren-davul/drum_big.webp",
+  "what": "a big purple toy drum with yellow zigzag cords, seen slightly from above, no sticks",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_calm": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_calm.webp",
+  "what": "calm: eyes closed, soft smile, hand on chest",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_confident": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_confident.webp",
+  "what": "confident: arms crossed, sure smile",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_curious": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_curious.webp",
+  "what": "curious: looking through a magnifying glass",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_disgusted": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_disgusted.webp",
+  "what": "disgusted: nose wrinkled, tongue out, pushing away a plate of green food",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_hungry": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_hungry.webp",
+  "what": "hungry: hands on tummy, looking at an empty plate",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_mad": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_mad.webp",
+  "what": "mad: frowning, arms crossed, red cheeks",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_playful": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_playful.webp",
+  "what": "playful: tongue out, eyes smiling",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_proud": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_proud.webp",
+  "what": "proud: chest out, hands on hips, holding a gold medal",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_sad": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_sad.webp",
+  "what": "sad: small tear, mouth turned down",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_scared": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_scared.webp",
+  "what": "scared: wide eyes, holding a blanket up to the chin",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_shy": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_shy.webp",
+  "what": "shy: looking down, half hiding behind a teddy bear",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_silly": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_silly.webp",
+  "what": "silly: funny face, wearing a colourful party hat",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_surprised": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_surprised.webp",
+  "what": "surprised: open mouth, hands on cheeks",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_tired": {
+  "group": "22-duygular-2",
+  "file": "22-duygular-2/feel_tired.webp",
+  "what": "tired: yawning and rubbing one eye",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "fish1": {
+  "group": "25-kitap-fish",
+  "file": "25-kitap-fish/fish1.webp",
+  "what": "a boy called Josh with black hair and a green T-shirt standing on a small jetty, holding a big fishing net",
+  "size": [
+   761,
+   496
+  ],
+  "status": "new"
+ },
+ "fish2": {
+  "group": "25-kitap-fish",
+  "file": "25-kitap-fish/fish2.webp",
+  "what": "a big blue fish inside the net, held just above the water",
+  "size": [
+   758,
+   496
+  ],
+  "status": "new"
+ },
+ "fish3": {
+  "group": "25-kitap-fish",
+  "file": "25-kitap-fish/fish3.webp",
+  "what": "Josh gently lowering the net to let the blue fish go",
+  "size": [
+   762,
+   513
+  ],
+  "status": "new"
+ },
+ "fish4": {
+  "group": "25-kitap-fish",
+  "file": "25-kitap-fish/fish4.webp",
+  "what": "the blue fish jumping away happily through the water with a splash",
+  "size": [
+   758,
+   513
+  ],
+  "status": "new"
+ },
+ "ic_balloon": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_balloon.webp",
+  "what": "a red balloon with a string",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_books": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_books.webp",
+  "what": "a stack of three books, blank covers",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_coloring": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_coloring.webp",
+  "what": "a painter's palette with a brush",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_drum": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_drum.webp",
+  "what": "a toy drum with two drumsticks",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_ear": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_ear.webp",
+  "what": "one friendly human ear with two small sound waves",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_eyes": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_eyes.webp",
+  "what": "a pair of big round cartoon eyes looking right",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_feelings": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_feelings.webp",
+  "what": "a round yellow smiling face",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_heart": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_heart.webp",
+  "what": "a glossy red heart",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_hunt": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_hunt.webp",
+  "what": "a magnifying glass",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_letters": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_letters.webp",
+  "what": "three toy blocks showing the letters A, B and C",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_lock": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_lock.webp",
+  "what": "a closed golden padlock",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_mirror": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_mirror.webp",
+  "what": "a hand mirror with sparkles",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_numbers": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_numbers.webp",
+  "what": "three toy blocks showing the numbers 1, 2 and 3",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_picture": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_picture.webp",
+  "what": "a picture in a frame showing a sun and a hill",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_puzzle": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_puzzle.webp",
+  "what": "two puzzle pieces joining",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_reading": {
+  "group": "03-ana-menu",
+  "file": "03-ana-menu/ic_reading.webp",
+  "what": "an open book with a small star rising from it, blank pages",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_teacher": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_teacher.webp",
+  "what": "a red apple with a green leaf",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ic_train": {
+  "group": "04-okuma-menusu",
+  "file": "04-okuma-menusu/ic_train.webp",
+  "what": "a small steam train engine, side view, facing right",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_aeroplane": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_aeroplane.webp",
+  "what": "a small propeller plane flying",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_bear": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_bear.webp",
+  "what": "a brown bear sitting and holding a flower",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_cow": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_cow.webp",
+  "what": "a brown and white cow with a bell",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_dinosaur": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_dinosaur.webp",
+  "what": "a friendly green dinosaur with plates on its back",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_elephant": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_elephant.webp",
+  "what": "a grey elephant with pink ears",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_fox": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_fox.webp",
+  "what": "an orange fox standing",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_grapes": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_grapes.webp",
+  "what": "a bunch of purple grapes",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_hippo": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_hippo.webp",
+  "what": "a blue-grey hippo smiling",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_iguana": {
+  "group": "18-harfler-1",
+  "file": "18-harfler-1/let_iguana.webp",
+  "what": "a green iguana with a curled tail",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_jellyfish": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_jellyfish.webp",
+  "what": "a light blue jellyfish",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_koala": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_koala.webp",
+  "what": "a koala holding a branch",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_lion": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_lion.webp",
+  "what": "a lion with a big mane",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_moon": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_moon.webp",
+  "what": "a yellow crescent moon with a sleepy face",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_nest": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_nest.webp",
+  "what": "a nest with three blue eggs",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_owl": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_owl.webp",
+  "what": "a brown owl on a branch",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_penguin": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_penguin.webp",
+  "what": "a penguin with a small scarf",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_queen": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_queen.webp",
+  "what": "a friendly queen with a crown and a purple dress",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_rocket": {
+  "group": "19-harfler-2",
+  "file": "19-harfler-2/let_rocket.webp",
+  "what": "a red and white rocket taking off",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_snail": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_snail.webp",
+  "what": "a snail with a swirly shell",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_turtle": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_turtle.webp",
+  "what": "a green turtle",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_umbrella": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_umbrella.webp",
+  "what": "an open rainbow umbrella",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_unicorn": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_unicorn.webp",
+  "what": "a white unicorn with a pastel rainbow mane",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_vulture": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_vulture.webp",
+  "what": "a friendly vulture on a branch",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_wombat": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_wombat.webp",
+  "what": "a brown wombat",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_xylophone": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_xylophone.webp",
+  "what": "a rainbow xylophone with two mallets",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_yo-yo": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_yo-yo.webp",
+  "what": "a red yo-yo with its string",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_zebra": {
+  "group": "20-harfler-3",
+  "file": "20-harfler-3/let_zebra.webp",
+  "what": "a zebra",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "logo": {
+  "group": "02-logo",
+  "file": "02-logo/logo.webp",
+  "what": "the words \"Little Learners\" in big chunky rounded 3D toy letters, two lines, each letter a different bright colour, with one small yellow star on top",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_apple": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_apple.webp",
+  "what": "a red apple",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_balloon": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_balloon.webp",
+  "what": "a blue balloon",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_bee": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_bee.webp",
+  "what": "a bee",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_butterfly": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_butterfly.webp",
+  "what": "a purple butterfly",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_car": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_car.webp",
+  "what": "a small green car",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_cupcake": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_cupcake.webp",
+  "what": "a cupcake",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_duck": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_duck.webp",
+  "what": "a yellow rubber duck",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_fish": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_fish.webp",
+  "what": "an orange fish",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_flower": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_flower.webp",
+  "what": "a pink flower",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_ladybird": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_ladybird.webp",
+  "what": "a red ladybird",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_star": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_star.webp",
+  "what": "a yellow star",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "n_strawberry": {
+  "group": "08-sayma",
+  "file": "08-sayma/n_strawberry.webp",
+  "what": "a strawberry",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_ant": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_ant.webp",
+  "what": "an ant",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bag": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_bag.webp",
+  "what": "a green school backpack",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bat": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_bat.webp",
+  "what": "a flying bat with open wings",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bed": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_bed.webp",
+  "what": "a child's bed with a pillow and blanket",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bell": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_bell.webp",
+  "what": "a golden hand bell",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_belt": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_belt.webp",
+  "what": "a brown belt with a buckle, slightly curled",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bench": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_bench.webp",
+  "what": "a wooden park bench",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bin": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_bin.webp",
+  "what": "a green wheelie bin",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_box": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_box.webp",
+  "what": "an open cardboard box",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_brick": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_brick.webp",
+  "what": "one red brick",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bug": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_bug.webp",
+  "what": "a green beetle, no spots",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bulb": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_bulb.webp",
+  "what": "a light bulb, glowing",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bun": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_bun.webp",
+  "what": "a round bread bun",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_bus": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_bus.webp",
+  "what": "a red bus, side view",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_cap": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_cap.webp",
+  "what": "a blue baseball cap",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_cat": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_cat.webp",
+  "what": "an orange cat sitting",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_chest": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_chest.webp",
+  "what": "a wooden treasure chest, closed",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_chick": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_chick.webp",
+  "what": "a tiny yellow chick",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_clock": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_clock.webp",
+  "what": "a round wall clock with hands and no numbers",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_cot": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_cot.webp",
+  "what": "a baby cot with bars",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_crab": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_crab.webp",
+  "what": "a red crab",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_cup": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_cup.webp",
+  "what": "a small blue tea cup on a saucer",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_dog": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_dog.webp",
+  "what": "a brown puppy sitting",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_dress": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_dress.webp",
+  "what": "a pink dress",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_drum": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_drum.webp",
+  "what": "a small red drum with two sticks",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_duck": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_duck.webp",
+  "what": "a white duck with an orange beak, standing",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_egg": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_egg.webp",
+  "what": "one egg in an egg cup",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_fan": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_fan.webp",
+  "what": "a round electric fan",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_fish": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_fish.webp",
+  "what": "a blue fish",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_flag": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_flag.webp",
+  "what": "a plain red flag on a pole",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_fox": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_fox.webp",
+  "what": "an orange fox with a white tail tip",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_frog": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_frog.webp",
+  "what": "a green frog",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_goat": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_goat.webp",
+  "what": "a white goat with a little beard",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_hand": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_hand.webp",
+  "what": "an open hand showing five fingers",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_hat": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_hat.webp",
+  "what": "a straw sun hat with a wide brim",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_hen": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_hen.webp",
+  "what": "a brown hen, clearly an adult hen",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_hill": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_hill.webp",
+  "what": "a round green hill",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_hut": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_hut.webp",
+  "what": "a small wooden hut with a straw roof",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_jam": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_jam.webp",
+  "what": "a jar of red jam with a cloth lid",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_jug": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_jug.webp",
+  "what": "a clear glass water jug with a spout",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_king": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_king.webp",
+  "what": "a friendly king with a crown and a red cape",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_lamp": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_lamp.webp",
+  "what": "a table lamp, switched on",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_leg": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_leg.webp",
+  "what": "one cartoon leg with a knee, a sock and a shoe, shown from the thigh down, clean and friendly",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_lock": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_lock.webp",
+  "what": "a silver padlock with a key beside it",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_log": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_log.webp",
+  "what": "a cut tree log lying on its side",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_map": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_map.webp",
+  "what": "a folded paper map with a dotted path and a red cross, no text",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_milk": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_milk.webp",
+  "what": "a glass bottle of milk",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_mop": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_mop.webp",
+  "what": "a mop with a long handle",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_moth": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_moth.webp",
+  "what": "a brown moth with open wings, seen from above",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_mug": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_mug.webp",
+  "what": "a tall yellow mug with a big handle, no saucer",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_nest": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_nest.webp",
+  "what": "a bird nest with three eggs",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_net": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_net.webp",
+  "what": "a fishing net on a long pole",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_nut": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_nut.webp",
+  "what": "one walnut in its shell",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_pan": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_pan.webp",
+  "what": "a black frying pan with a long handle",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_pen": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_pen.webp",
+  "what": "a blue ballpoint pen with a clip, clearly not a pencil",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_pig": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_pig.webp",
+  "what": "a pink pig",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_pin": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_pin.webp",
+  "what": "a sewing pin with a round red head",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_plug": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_plug.webp",
+  "what": "an Australian electric plug with three flat pins and a cord",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_plum": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_plum.webp",
+  "what": "one purple plum with a leaf",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_pot": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_pot.webp",
+  "what": "a deep red cooking pot with two handles and a lid",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_rat": {
+  "group": "09-kelime-hayvan-1",
+  "file": "09-kelime-hayvan-1/pic_rat.webp",
+  "what": "a grey rat with a long tail",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_ring": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_ring.webp",
+  "what": "a gold ring with a red gem",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_rock": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_rock.webp",
+  "what": "one grey rock",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_rug": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_rug.webp",
+  "what": "a colourful oval rug on the floor",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_shell": {
+  "group": "10-kelime-hayvan-2",
+  "file": "10-kelime-hayvan-2/pic_shell.webp",
+  "what": "a spiral sea shell",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_ship": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_ship.webp",
+  "what": "a big ship on a little water",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_six": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_six.webp",
+  "what": "the number 6 as a chunky toy number",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_sock": {
+  "group": "13-kelime-giyim",
+  "file": "13-kelime-giyim/pic_sock.webp",
+  "what": "one striped sock",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_stamp": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_stamp.webp",
+  "what": "a postage stamp with a flower picture and wavy edges, no text",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_stump": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_stump.webp",
+  "what": "a tree stump with rings on top",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_sun": {
+  "group": "15-kelime-disari",
+  "file": "15-kelime-disari/pic_sun.webp",
+  "what": "a bright yellow sun, no face",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_tap": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_tap.webp",
+  "what": "a kitchen tap with one water drop",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_ten": {
+  "group": "16-kelime-okul",
+  "file": "16-kelime-okul/pic_ten.webp",
+  "what": "the number 10 as chunky toy numbers",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_tent": {
+  "group": "12-kelime-ev",
+  "file": "12-kelime-ev/pic_tent.webp",
+  "what": "an orange camping tent",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_tick": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_tick.webp",
+  "what": "a big green tick mark",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_tin": {
+  "group": "11-kelime-mutfak",
+  "file": "11-kelime-mutfak/pic_tin.webp",
+  "what": "an opened food tin with a plain label",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_top": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_top.webp",
+  "what": "a colourful spinning top toy",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_truck": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_truck.webp",
+  "what": "a blue dump truck, side view",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_van": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_van.webp",
+  "what": "a white delivery van, side view",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_web": {
+  "group": "14-kelime-tasit-oyuncak",
+  "file": "14-kelime-tasit-oyuncak/pic_web.webp",
+  "what": "a spider web between two twigs, no spider",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pic_zip": {
+  "group": "17-kelime-son",
+  "file": "17-kelime-son/pic_zip.webp",
+  "what": "a jacket zip, half open",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "pip1": {
+  "group": "23-kitap-pip",
+  "file": "23-kitap-pip/pip1.webp",
+  "what": "an orange cat called Pip standing in a cosy living room, smiling",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "pip2": {
+  "group": "23-kitap-pip",
+  "file": "23-kitap-pip/pip2.webp",
+  "what": "Pip sitting on a blue mat",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "pip3": {
+  "group": "23-kitap-pip",
+  "file": "23-kitap-pip/pip3.webp",
+  "what": "a big brown puppy playfully sitting on Pip on the blue mat; Pip looks surprised but is not hurt",
+  "size": [
+   760,
+   504
+  ],
+  "status": "new"
+ },
+ "pip4": {
+  "group": "23-kitap-pip",
+  "file": "23-kitap-pip/pip4.webp",
+  "what": "Pip with a grumpy face, tail up, on the blue mat",
+  "size": [
+   759,
+   504
+  ],
+  "status": "new"
+ },
+ "train_car": {
+  "group": "06-tren-davul",
+  "file": "06-tren-davul/train_car.webp",
+  "what": "one empty open train carriage, exact side view, light blue, with a large flat blank side panel where a letter will be placed later",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "train_engine": {
+  "group": "06-tren-davul",
+  "file": "06-tren-davul/train_engine.webp",
+  "what": "a cheerful red steam train engine with yellow details, exact side view, facing right, no face",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "train_track": {
+  "group": "06-tren-davul",
+  "file": "06-tren-davul/train_track.webp",
+  "what": "a short straight piece of toy train track, exact side view",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_again": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_again.webp",
+  "what": "one circular arrow, green",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_bin": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_bin.webp",
+  "what": "a small rubbish bin, closed",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_brush": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_brush.webp",
+  "what": "a paintbrush with blue paint on the tip",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_eraser": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_eraser.webp",
+  "what": "a pink eraser",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_hand": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_hand.webp",
+  "what": "a white cartoon glove hand pointing up with one finger",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_mute": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_mute.webp",
+  "what": "the same loudspeaker with a small red cross instead of waves",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_page": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_page.webp",
+  "what": "a blank sheet of paper with one folded corner",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_play": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_play.webp",
+  "what": "a green round button with a white triangle pointing right",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_sound": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_sound.webp",
+  "what": "a loudspeaker with sound waves",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_star": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_star.webp",
+  "what": "a glossy golden star",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_tick": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_tick.webp",
+  "what": "a green round button with a white tick",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "ui_voice": {
+  "group": "05-dugmeler",
+  "file": "05-dugmeler/ui_voice.webp",
+  "what": "a speech bubble, empty",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ }
+}
