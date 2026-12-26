@@ -44,16 +44,30 @@ def vo(l,extra=''):
   return ("Use your voice generator (audio plugin) to record these short lines. If you have no voice tool in this chat, stop and tell me; do not make substitutes.\n\n"
   "Voice: one Australian woman in her thirties, a kind and cheerful kindergarten teacher talking to a five-year-old. Natural Australian English accent, very clear, a little slower than normal, smiling. Exactly the same voice, distance and loudness in every file. No music, no effects, no echo.\n"
   "Say only the words written. Do not add anything. "+extra+"\n\nOne separate MP3 file per line, 44.1 kHz, with almost no silence before and after.\n\n"+ZIP+"\n\n"+"\n".join(f'{i+1}. {k}.mp3: "{t}"' for i,(k,t) in enumerate(l)))
-S=[('ses-1','Efektler 1: doğru, yanlış, balon, kuş, yıldız',FX1,fx(FX1,1)),('ses-2','Efektler 2: düğme, davul, tren, kitap',FX2,fx(FX2,0)),
-('ses-3','Konuşmalar: tebrikler ve oyun yönergeleri',SAY,vo(SAY,'Lines ending in "..." go up at the end, because another word follows.')),
-('ses-4','Harfler: A. Aeroplane. gibi',LET,vo(LET,'Say the NAME of the letter, a short pause, then the word. In Australia H is "aitch" and Z is "zed".')),
-('ses-5','Duygular ve eksik kelimeler',REST,vo(REST,'Say each as one single word with a falling tone. All "a" sounds in pan, mad, bad, bag, grand and stand are short.')),
-('ses-6','Sayılar 1–50',NUM[:50],vo(NUM[:50],'Every number with a falling tone, as if it is the only one.')),('ses-7','Sayılar 51–100',NUM[50:],vo(NUM[50:],'Every number with a falling tone, as if it is the only one.'))]
+# Stable Audio 3 Small SFX makes ONE sound per prompt. Lengths are for the demo's Duration box; silence is cut later by tools.
+Q='Isolated single sound effect, dry close-up studio recording, clean, no background noise, no music, no voice.'
+SA=[('fx_correct','Doğru cevap',2,'Two quick bright marimba notes going up, with a small bell on the second note. Happy, playful, correct answer in a children\'s game.'),
+('fx_wrong','Yanlış cevap',2,'Two soft low wood block knocks, the second one lower. Gentle, funny, friendly, never harsh. Try again in a children\'s game.'),
+('fx_pop','Balon patlaması',1,'One small rubber balloon popping, round soft bouncy cartoon pop, short.'),
+('fx_bird','Kuş yakalama',2,'One quick soft whoosh, then one short cute happy chirp of a small songbird.'),
+('fx_star','Yıldız kazanma',3,'Magical sparkling chime glissando going up, tiny glass bells and mark tree, twinkling at the end. Winning a star.'),
+('fx_finish','Bölüm bitirme',4,'Short cheerful fanfare on glockenspiel, ukulele and hand claps, going up to one clear happy final chord. Level complete in a children\'s game.'),
+('fx_levelup','Yeni adım açılması',5,'Rising harp glissando, bright bells, then a big joyful shimmering final chord. Level up, new world unlocked, children\'s game.'),
+('fx_applause','Çocuk alkışı',4,'A small group of ten happy young children clapping hands and cheering yay in a small room, warm and joyful.'),
+('fx_click','Düğme',1,'One tiny soft wooden click, light tap on a wooden toy button, very short.'),
+('fx_drop','Harf yerine oturdu',1,'A small wooden toy block snapping neatly into its place on a wooden board, one solid soft click.'),
+('fx_drum','Davul',1,'One single soft hit on a small toy hand drum, round warm tone, short.'),
+('fx_train','Tren',3,'Small toy steam train, two quick puffs of steam, then a short cute high whistle, toot toot.'),
+('fx_page','Sayfa çevirme',1,'One thick paper page of a picture book being turned, close, crisp and soft.'),
+('fx_bookend','Kitap sonu',5,'Gentle music box playing a short sweet phrase, slowing down and ending on the last note.'),
+('fx_locked','Kilitli kitap',1,'A small padlock rattling twice, light metal, short and gentle.'),
+('fx_splash','Boyama',1,'One soft bubbly splash of thick paint, small, playful cartoon sound.')]
+S=[('sa-'+k,f'{tr} ({d} saniye)',[(k,t)],t+' '+('' if k in('fx_finish','fx_levelup','fx_bookend','fx_applause') else Q)) for k,tr,d,t in SA]
 if __name__=='__main__':
   t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'page.py'),encoding='utf8').read(); T=t[t.index("T='''")+5:t.index("'''\nopen(")]
-  D=[dict(id=i,n=str(k+1),tr=tr,c=len(l),p=p,h=False) for k,(i,tr,l,p) in enumerate(S)]
+  D=[dict(id=i,n=str(k+1),tr=tr,c=len(l),p=p.strip(),h=False) for k,(i,tr,l,p) in enumerate(S)]
   a=T.index('<ol class="how">');b=T.index('</ol>',a)
-  T=T[:a]+'<ol class="how"><li>GPT ses dosyası üretmek için bir <b>ses eklentisi</b> ister. Eklentiyi kurup aynı sohbette aç.</li><li>Önce <b>1 numarayı</b> dene. Sesler hoşuna giderse diğerlerine geç.</li><li>Gelen zip dosyasını Claude\'a at.</li>'+T[b:]
-  T=T.replace('Little Learners resim promptları','Little Learners ses promptları').replace('Little Learners resimleri','Little Learners sesleri').replace(' resim</small>',' ses</small>').replace('ll_art_done','ll_snd_done').replace('image prompts','sound prompts')
+  T=T[:a]+'<ol class="how"><li><a href="https://huggingface.co/spaces/stabilityai/stable-audio-3" target="_blank" rel="noopener">Stable Audio 3 demosunu aç</a> ve <b>Small SFX</b> seç.</li><li>Promptu yapıştır. <b>Duration</b> kutusuna başlıktaki saniyeyi yaz, <b>Generate</b>\'e bas.</li><li>Beğenmezsen yeniden bas, her seferinde başka ses çıkar. Beğendiğini indir.</li><li>Dosyaya numarasını ver (<b>1</b>, <b>2</b>...) ve Claude\'a at.</li>'+T[b:]
+  T=T.replace('Little Learners resim promptları','Little Learners ses promptları').replace('Little Learners resimleri','Little Learners sesleri').replace('<small>${g.c} resim</small>','').replace('ll_art_done','ll_snd_done').replace('image prompts','sound prompts').replace('grubun ${n} tanesi','sesin ${n} tanesi').replace('</style>','.how a{color:#0b4fa8;font-weight:800}</style>')
   open(sys.argv[1],'w',encoding='utf8').write(T.replace('__D__',json.dumps(D,ensure_ascii=False).replace('<','\\u003c')))
-  print([(d['tr'],d['c'],len(d['p'])) for d in D], sum(d['c'] for d in D))
+  print(len(D))
