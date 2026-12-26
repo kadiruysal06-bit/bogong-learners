@@ -52,8 +52,8 @@ test('every embedded clip is valid MP3 between 0.1 and 2.5 seconds', () => {
   }
 });
 
-test('index.html stays under 8 MB (with the 3D pictures)', () => {
-  assert.ok(Buffer.byteLength(html) < 8 * 1024 * 1024, (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MB');
+test('index.html stays under 10 MB (with the 3D pictures)', () => {
+  assert.ok(Buffer.byteLength(html) < 10 * 1024 * 1024, (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MB');
 });
 
 test('no API key in any file, and .env is git-ignored', () => {

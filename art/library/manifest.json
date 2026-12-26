@@ -109,6 +109,46 @@
   ],
   "status": "new"
  },
+ "bug1": {
+  "group": "32-kitap-bug",
+  "file": "32-kitap-bug/bug1.webp",
+  "what": "the bug sitting on a child's bed, the girl looking at it with surprise",
+  "size": [
+   759,
+   500
+  ],
+  "status": "new"
+ },
+ "bug2": {
+  "group": "32-kitap-bug",
+  "file": "32-kitap-bug/bug2.webp",
+  "what": "the bug close up, smiling, on the blanket",
+  "size": [
+   759,
+   500
+  ],
+  "status": "new"
+ },
+ "bug3": {
+  "group": "32-kitap-bug",
+  "file": "32-kitap-bug/bug3.webp",
+  "what": "the bug hopping high above the bed, the girl laughing",
+  "size": [
+   759,
+   507
+  ],
+  "status": "new"
+ },
+ "bug4": {
+  "group": "32-kitap-bug",
+  "file": "32-kitap-bug/bug4.webp",
+  "what": "the girl in the garden, the bug hopping onto a log",
+  "size": [
+   760,
+   508
+  ],
+  "status": "new"
+ },
  "bus1": {
   "group": "24-kitap-bus",
   "file": "24-kitap-bus/bus1.webp",
@@ -149,6 +189,86 @@
   ],
   "status": "new"
  },
+ "buzz1": {
+  "group": "37-kitap-buzz",
+  "file": "37-kitap-buzz/buzz1.webp",
+  "what": "the girl holding a rag doll, the bug sitting on top of the doll's head",
+  "size": [
+   761,
+   503
+  ],
+  "status": "new"
+ },
+ "buzz2": {
+  "group": "37-kitap-buzz",
+  "file": "37-kitap-buzz/buzz2.webp",
+  "what": "the girl pointing away and talking to the bug, who stays on the doll",
+  "size": [
+   761,
+   503
+  ],
+  "status": "new"
+ },
+ "buzz3": {
+  "group": "37-kitap-buzz",
+  "file": "37-kitap-buzz/buzz3.webp",
+  "what": "the girl blowing air with round cheeks at the bug on the doll",
+  "size": [
+   761,
+   507
+  ],
+  "status": "new"
+ },
+ "buzz4": {
+  "group": "37-kitap-buzz",
+  "file": "37-kitap-buzz/buzz4.webp",
+  "what": "the bug flying away with a smile, the girl hugging her doll",
+  "size": [
+   761,
+   507
+  ],
+  "status": "new"
+ },
+ "dig1": {
+  "group": "30-kitap-dig",
+  "file": "30-kitap-dig/dig1.webp",
+  "what": "the puppy running away happily with a blue cap in its mouth, in a garden",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "dig2": {
+  "group": "30-kitap-dig",
+  "file": "30-kitap-dig/dig2.webp",
+  "what": "the puppy digging a hole in the garden, earth flying, the blue cap next to it",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "dig3": {
+  "group": "30-kitap-dig",
+  "file": "30-kitap-dig/dig3.webp",
+  "what": "looking down at the blue cap lying in the hole",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
+ "dig4": {
+  "group": "30-kitap-dig",
+  "file": "30-kitap-dig/dig4.webp",
+  "what": "Dad with a funny sad face holding his dirty blue cap, the puppy wagging its tail happily",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
  "drum_big": {
   "group": "06-tren-davul",
   "file": "06-tren-davul/drum_big.webp",
@@ -156,6 +276,46 @@
   "size": [
    512,
    512
+  ],
+  "status": "new"
+ },
+ "duck1": {
+  "group": "36-kitap-duck",
+  "file": "36-kitap-duck/duck1.webp",
+  "what": "the duck lying in a small bed with a sad face and a thermometer beside it",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "duck2": {
+  "group": "36-kitap-duck",
+  "file": "36-kitap-duck/duck2.webp",
+  "what": "the vet holding up one thick striped sock",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "duck3": {
+  "group": "36-kitap-duck",
+  "file": "36-kitap-duck/duck3.webp",
+  "what": "the duck wearing the big striped sock like a cosy sleeping bag, only its head showing, smiling",
+  "size": [
+   760,
+   505
+  ],
+  "status": "new"
+ },
+ "duck4": {
+  "group": "36-kitap-duck",
+  "file": "36-kitap-duck/duck4.webp",
+  "what": "the duck dancing happily on the bed, wearing the sock as a hat, the vet clapping",
+  "size": [
+   759,
+   505
   ],
   "status": "new"
  },
@@ -336,6 +496,166 @@
   "size": [
    758,
    513
+  ],
+  "status": "new"
+ },
+ "fox1": {
+  "group": "35-kitap-fox",
+  "file": "35-kitap-fox/fox1.webp",
+  "what": "a closed cardboard box with small holes on a farm path, the hen looking at it",
+  "size": [
+   760,
+   500
+  ],
+  "status": "new"
+ },
+ "fox2": {
+  "group": "35-kitap-fox",
+  "file": "35-kitap-fox/fox2.webp",
+  "what": "the fox popping up out of the box, the hen jumping back in surprise",
+  "size": [
+   760,
+   500
+  ],
+  "status": "new"
+ },
+ "fox3": {
+  "group": "35-kitap-fox",
+  "file": "35-kitap-fox/fox3.webp",
+  "what": "the fox wearing a much too big red hat, sitting in the box",
+  "size": [
+   760,
+   507
+  ],
+  "status": "new"
+ },
+ "fox4": {
+  "group": "35-kitap-fox",
+  "file": "35-kitap-fox/fox4.webp",
+  "what": "the fox sliding down a green hill in the box, the red hat flying off, the hen cheering",
+  "size": [
+   760,
+   507
+  ],
+  "status": "new"
+ },
+ "frog1": {
+  "group": "39-kitap-frog",
+  "file": "39-kitap-frog/frog1.webp",
+  "what": "the frog sitting on a big purple drum in a garden",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "frog2": {
+  "group": "39-kitap-frog",
+  "file": "39-kitap-frog/frog2.webp",
+  "what": "light rain falling on the frog and the drum",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "frog3": {
+  "group": "39-kitap-frog",
+  "file": "39-kitap-frog/frog3.webp",
+  "what": "the frog skipping and jumping on the wet drum, splashing water",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
+ "frog4": {
+  "group": "39-kitap-frog",
+  "file": "39-kitap-frog/frog4.webp",
+  "what": "the frog has landed in the back of a small blue toy truck, legs in the air, laughing",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
+ "frost1": {
+  "group": "41-kitap-frost",
+  "file": "41-kitap-frost/frost1.webp",
+  "what": "a tree stump covered in sparkling white frost in a park on a cold morning",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "frost2": {
+  "group": "41-kitap-frost",
+  "file": "41-kitap-frost/frost2.webp",
+  "what": "the girl in a warm red scarf standing on the frosty stump and wobbling with her arms out",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "frost3": {
+  "group": "41-kitap-frost",
+  "file": "41-kitap-frost/frost3.webp",
+  "what": "Dad in a winter jacket holding the hand of the girl on the stump",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
+ "frost4": {
+  "group": "41-kitap-frost",
+  "file": "41-kitap-frost/frost4.webp",
+  "what": "the girl hugging Dad, both smiling, frosty trees behind",
+  "size": [
+   759,
+   506
+  ],
+  "status": "new"
+ },
+ "gift1": {
+  "group": "40-kitap-gift",
+  "file": "40-kitap-gift/gift1.webp",
+  "what": "the girl in front of a wooden treasure chest with a big pink bow on it",
+  "size": [
+   762,
+   504
+  ],
+  "status": "new"
+ },
+ "gift2": {
+  "group": "40-kitap-gift",
+  "file": "40-kitap-gift/gift2.webp",
+  "what": "the girl thinking with one finger on her chin, two thought bubbles above her: a belt and a small desk",
+  "size": [
+   759,
+   504
+  ],
+  "status": "new"
+ },
+ "gift3": {
+  "group": "40-kitap-gift",
+  "file": "40-kitap-gift/gift3.webp",
+  "what": "the girl lifting a lamp shaped like a yellow star out of the chest",
+  "size": [
+   762,
+   505
+  ],
+  "status": "new"
+ },
+ "gift4": {
+  "group": "40-kitap-gift",
+  "file": "40-kitap-gift/gift4.webp",
+  "what": "the girl in bed at night, the star lamp glowing warmly beside her",
+  "size": [
+   759,
+   506
   ],
   "status": "new"
  },
@@ -579,6 +899,46 @@
   ],
   "status": "new"
  },
+ "king1": {
+  "group": "38-kitap-king",
+  "file": "38-kitap-king/king1.webp",
+  "what": "the king standing in a small toy shop",
+  "size": [
+   763,
+   502
+  ],
+  "status": "new"
+ },
+ "king2": {
+  "group": "38-kitap-king",
+  "file": "38-kitap-king/king2.webp",
+  "what": "the king proudly holding up a gold ring with a big red gem",
+  "size": [
+   760,
+   502
+  ],
+  "status": "new"
+ },
+ "king3": {
+  "group": "38-kitap-king",
+  "file": "38-kitap-king/king3.webp",
+  "what": "the king singing loudly with his arms open, music notes around him",
+  "size": [
+   763,
+   507
+  ],
+  "status": "new"
+ },
+ "king4": {
+  "group": "38-kitap-king",
+  "file": "38-kitap-king/king4.webp",
+  "what": "the king still singing, the shopkeeper and Pip asleep on the counter",
+  "size": [
+   760,
+   507
+  ],
+  "status": "new"
+ },
  "let_aeroplane": {
   "group": "18-harfler-1",
   "file": "18-harfler-1/let_aeroplane.webp",
@@ -593,6 +953,16 @@
   "group": "18-harfler-1",
   "file": "18-harfler-1/let_bear.webp",
   "what": "a brown bear sitting and holding a flower",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_caterpillar": {
+  "group": "27-tirtil-karpuz",
+  "file": "27-tirtil-karpuz/let_caterpillar.webp",
+  "what": "a friendly green caterpillar with a round smiling head and little feet, side view",
   "size": [
    512,
    512
@@ -803,6 +1173,16 @@
   "group": "20-harfler-3",
   "file": "20-harfler-3/let_vulture.webp",
   "what": "a friendly vulture on a branch",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "let_watermelon": {
+  "group": "27-tirtil-karpuz",
+  "file": "27-tirtil-karpuz/let_watermelon.webp",
+  "what": "a big slice of juicy red watermelon with black seeds and a green rind",
   "size": [
    512,
    512
@@ -1829,6 +2209,126 @@
   ],
   "status": "new"
  },
+ "rat1": {
+  "group": "31-kitap-rat",
+  "file": "31-kitap-rat/rat1.webp",
+  "what": "the rat standing on a round colourful rug in a kitchen",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "rat2": {
+  "group": "31-kitap-rat",
+  "file": "31-kitap-rat/rat2.webp",
+  "what": "the rat hugging a big walnut",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "rat3": {
+  "group": "31-kitap-rat",
+  "file": "31-kitap-rat/rat3.webp",
+  "what": "the rat running fast with the walnut, Pip chasing playfully behind",
+  "size": [
+   759,
+   506
+  ],
+  "status": "new"
+ },
+ "rat4": {
+  "group": "31-kitap-rat",
+  "file": "31-kitap-rat/rat4.webp",
+  "what": "the rat hiding inside a big blue cup, only its eyes and ears showing, the cat looking the wrong way",
+  "size": [
+   759,
+   506
+  ],
+  "status": "new"
+ },
+ "tap1": {
+  "group": "28-kitap-tap",
+  "file": "28-kitap-tap/tap1.webp",
+  "what": "the girl sitting on the grass and tapping a big empty tin with two wooden spoons",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "tap2": {
+  "group": "28-kitap-tap",
+  "file": "28-kitap-tap/tap2.webp",
+  "what": "the girl sitting on a small wooden stool, hands on her knees, smiling",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "tap3": {
+  "group": "28-kitap-tap",
+  "file": "28-kitap-tap/tap3.webp",
+  "what": "the girl drinking juice from a glass with a straw",
+  "size": [
+   760,
+   505
+  ],
+  "status": "new"
+ },
+ "tap4": {
+  "group": "28-kitap-tap",
+  "file": "28-kitap-tap/tap4.webp",
+  "what": "the girl sleeping on a picnic rug under a tree, smiling",
+  "size": [
+   760,
+   505
+  ],
+  "status": "new"
+ },
+ "tin1": {
+  "group": "29-kitap-tin",
+  "file": "29-kitap-tin/tin1.webp",
+  "what": "the girl tapping a big shiny tin tub in the garden with one finger, listening",
+  "size": [
+   760,
+   503
+  ],
+  "status": "new"
+ },
+ "tin2": {
+  "group": "29-kitap-tin",
+  "file": "29-kitap-tin/tin2.webp",
+  "what": "the girl tipping the big tin tub onto its side on the grass",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "tin3": {
+  "group": "29-kitap-tin",
+  "file": "29-kitap-tin/tin3.webp",
+  "what": "Pip sitting inside the upright tin tub, only his head and front paws showing, very pleased; the girl surprised",
+  "size": [
+   760,
+   504
+  ],
+  "status": "new"
+ },
+ "tin4": {
+  "group": "29-kitap-tin",
+  "file": "29-kitap-tin/tin4.webp",
+  "what": "Pip curled up asleep inside the tin tub on a small blue blanket",
+  "size": [
+   759,
+   505
+  ],
+  "status": "new"
+ },
  "train_car": {
   "group": "06-tren-davul",
   "file": "06-tren-davul/train_car.webp",
@@ -1976,6 +2476,86 @@
   "size": [
    512,
    512
+  ],
+  "status": "new"
+ },
+ "van1": {
+  "group": "33-kitap-van",
+  "file": "33-kitap-van/van1.webp",
+  "what": "a blue family van covered in soap bubbles in front of a house, a garden hose spraying it",
+  "size": [
+   761,
+   504
+  ],
+  "status": "new"
+ },
+ "van2": {
+  "group": "33-kitap-van",
+  "file": "33-kitap-van/van2.webp",
+  "what": "the puppy soaking wet and covered in foam next to the van",
+  "size": [
+   759,
+   503
+  ],
+  "status": "new"
+ },
+ "van3": {
+  "group": "33-kitap-van",
+  "file": "33-kitap-van/van3.webp",
+  "what": "the wet dog shaking and wagging its tail, water drops flying everywhere",
+  "size": [
+   760,
+   506
+  ],
+  "status": "new"
+ },
+ "van4": {
+  "group": "33-kitap-van",
+  "file": "33-kitap-van/van4.webp",
+  "what": "Mum and Dad soaking wet and laughing next to the van, the puppy between them",
+  "size": [
+   759,
+   506
+  ],
+  "status": "new"
+ },
+ "yum1": {
+  "group": "34-kitap-yum",
+  "file": "34-kitap-yum/yum1.webp",
+  "what": "the girl at a kitchen table, looking happily at a big bread bun on a plate",
+  "size": [
+   761,
+   505
+  ],
+  "status": "new"
+ },
+ "yum2": {
+  "group": "34-kitap-yum",
+  "file": "34-kitap-yum/yum2.webp",
+  "what": "the girl spreading red jam on the bun",
+  "size": [
+   761,
+   505
+  ],
+  "status": "new"
+ },
+ "yum3": {
+  "group": "34-kitap-yum",
+  "file": "34-kitap-yum/yum3.webp",
+  "what": "the girl eating the bun, red jam around her mouth",
+  "size": [
+   761,
+   505
+  ],
+  "status": "new"
+ },
+ "yum4": {
+  "group": "34-kitap-yum",
+  "file": "34-kitap-yum/yum4.webp",
+  "what": "the puppy running off with the bun in its mouth, the girl laughing at the table",
+  "size": [
+   761,
+   505
   ],
   "status": "new"
  }
