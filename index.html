@@ -359,6 +359,15 @@
 
   /* Little Books */
   .rd-shelf{ min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; padding:6px; display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
+  .rd-shelfbox{ position:relative; min-height:0; width:100%; display:flex; justify-content:center; }
+  .rd-shelfbox .rd-shelf{ width:100%; }
+  /* big arrows show that there are more books above or below */
+  .rd-more{ position:absolute; right:clamp(4px,1.4vmin,16px); bottom:4px; z-index:3; width:clamp(60px,12vmin,96px); aspect-ratio:1; border-radius:50%; background:var(--sun,#ffd23f); box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 5px #fff; display:none; place-items:center; }
+  .rd-more::before{ content:''; width:32%; aspect-ratio:1; border:solid #2b2540; border-width:0 .5rem .5rem 0; transform:translateY(-20%) rotate(45deg); }
+  .rd-more.up{ bottom:auto; top:4px; } .rd-more.up::before{ transform:translateY(20%) rotate(225deg); }
+  .rd-more.on{ display:grid; } #rdMoreDown.on{ animation:rdmore 1.3s ease-in-out infinite; }
+  @keyframes rdmore{ 50%{ transform:translateY(7px); } }
+  @media (prefers-reduced-motion:reduce){ #rdMoreDown.on{ animation:none; } }
   .rd-cover{ width:clamp(150px,26vmin,300px); background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(8px,1.6vmin,16px); display:flex; flex-direction:column; align-items:center; gap:.4rem; position:relative; }
   .rd-cover .rd-scene{ width:100%; border-radius:14px; }
   .rd-cover svg.rd-glyphs{ height:clamp(26px,4.6vmin,52px); width:auto; max-width:100%; }
@@ -433,6 +442,8 @@
   @media (max-aspect-ratio:1/1){ #rd-books{ --bgw:100vw; } }
   .readgirl{ line-height:0; position:fixed; left:49.5%; bottom:calc(var(--bgw)*.052); transform:translateX(-50%); pointer-events:none; } .readgirl .ai{ width:auto; height:var(--gh); }
   #rd-books .stage{ padding-bottom:calc(var(--bgw)*.052 + var(--gh)); }
+  /* low, wide tablets: a smaller girl, so a second row of books shows */
+  @media (max-height:700px) and (min-aspect-ratio:1/1){ #rd-books{ --gh:clamp(80px,17vmin,120px); } #rd-books .rd-shelf{ padding-right:clamp(76px,15vmin,120px); padding-left:clamp(76px,15vmin,120px); } }
   @media (max-height:520px){ .readgirl{ display:none; } #rd-books .stage{ padding-bottom:0; } }
   .rd-page img.rd-scene{ min-height:0; height:0; }
   /* the letter stands in the carriage */
@@ -637,7 +648,7 @@
   <section class="screen" id="rd-read"><div class="rd-game" id="rdRead"></div></section>
   <section class="screen" id="rd-clap"><div class="rd-game" id="rdClap"></div></section>
   <section class="screen" id="rd-tricky"><div class="rd-game" id="rdTrickyGame"></div></section>
-  <section class="screen" id="rd-books"><div class="stage"><div class="prompt">Choose a book</div><div class="rd-shelf" id="rdShelf"></div><div class="readgirl"><i data-art="girl_read"></i></div></div></section>
+  <section class="screen" id="rd-books"><div class="stage"><div class="prompt">Choose a book</div><div class="rd-shelfbox"><div class="rd-shelf" id="rdShelf"></div><button class="rd-more up" id="rdMoreUp" aria-label="Books above"></button><button class="rd-more" id="rdMoreDown" aria-label="More books"></button></div><div class="readgirl"><i data-art="girl_read"></i></div></div></section>
   <section class="screen" id="rd-book"><div class="rd-game" id="rdBookView"></div></section>
 </div>
 
@@ -2042,6 +2053,11 @@ function rdTrickyQ(){
 let rdBookIdx=0, rdPageIdx=0;
 /* A book appears on the shelf only when all of its pictures are here. */
 function rdBookReady(b){ return b.pages.every(p=>(typeof ART!=='undefined'&&ART[p.scene])||RD_SCENES[p.scene]); }
+function rdMore(){ const el=rd$('rdShelf'); const go=()=>{ const max=el.scrollHeight-el.clientHeight; rd$('rdMoreDown').classList.toggle('on',max>12&&el.scrollTop<max-12); rd$('rdMoreUp').classList.toggle('on',max>12&&el.scrollTop>12); };
+  el.onscroll=go; window.onresize=()=>{ if(current==='rd-books') go(); }; requestAnimationFrame(()=>requestAnimationFrame(go)); setTimeout(go,300);
+  /* one press moves by whole rows */
+  const move=d=>{ rdFx('fx_page'); const c=el.querySelector('.rd-cover'), row=c?c.offsetHeight+parseFloat(getComputedStyle(el).rowGap||0):200; el.scrollBy({top:d*Math.max(row,Math.floor(el.clientHeight/row)*row),behavior:'smooth'}); };
+  rd$('rdMoreDown').onclick=()=>move(1); rd$('rdMoreUp').onclick=()=>move(-1); }
 function rdBooksShelf(){
   const el=rd$('rdShelf'); let last=null; el.innerHTML='';
   RD_BOOKS.forEach((b,i)=>{ const need=rdBookStep(b); const open=need<=RD.step;
@@ -2052,6 +2068,7 @@ function rdBooksShelf(){
       rdBookIdx=i; rdPageIdx=0; go('rd-book'); };
     if(i===rdBookIdx) last=c;
     el.appendChild(c); });
+  rdMore();
   /* back from a book: the shelf stays at that book */
   if(last) requestAnimationFrame(()=>{ el.scrollTop+=last.getBoundingClientRect().top-el.getBoundingClientRect().top-(el.clientHeight-last.offsetHeight)/2; });
 }
