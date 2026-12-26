@@ -123,19 +123,22 @@ const GAME={
   /* sticks into the basket; ten become a bundle */
   async basket(){
     const st=$('ngStage'), add=q.op==='add'; if(q.op==='tens') return tens();
-    st.innerHTML=`<div class="ng-side"><div class="ng-sticks" id="ngPile"></div>${im(add?'mp_give':'mp_hello','ng-pip')}</div><div class="ng-side"><div class="ng-bk">${artImg('mt_basket','ng-basket')}<div class="ng-sticks" id="ngBin"></div>${artImg('mt_basket','ng-basket front')}</div></div>`;
+    st.innerHTML=`<div class="ng-side"><div class="ng-hold">${im('mp_give')}<div class="ng-fan" id="ngPile"></div>${im('mp_give','paw')}</div></div><div class="ng-side"><div class="ng-bk">${artImg('mt_basket','ng-basket')}<div class="ng-sticks" id="ngBin"></div>${artImg('mt_basket','ng-basket front')}</div></div>`;
     const bin=$('ngBin'), pile=$('ngPile'); let have=0, tens_=0, given=0, busy=true; const total=()=>tens_*10+have;
     const draw=fresh=>{ bin.innerHTML=bundle().repeat(tens_)+Array.from({length:have},(_,i)=>stick(fresh&&i===have-1?'in':'')).join(''); };
+    /* Pip holds the sticks like a fan; a stick flies from the paw to the basket, or back */
+    const fan=()=>{ const k=[...pile.children].filter(x=>!x.dataset.off), s=k.length>1?Math.min(14,96/(k.length-1)):0; k.forEach((x,i)=>{ x.style.transform=`rotate(${38+(i-(k.length-1)/2)*s}deg)`; }); };
+    const fly=(x,from)=>{ if(!x||!x.animate) return; const z=x.getBoundingClientRect(), dx=from.left+from.width/2-z.left-z.width/2, dy=from.top+from.height/2-z.top-z.height/2; x.animate([{transform:`translate(${dx}px,${dy}px) rotate(30deg)`},{transform:`translate(${dx*.4}px,${dy*.4-Math.min(90,innerHeight*.12)}px) rotate(12deg)`,offset:.55},{transform:'none'}],{duration:430,easing:'ease-in-out'}); };
     const tie=async()=>{ await beat(350); tens_++; have-=10; draw(); bin.querySelectorAll('.ng-bu').forEach((b,i,a)=>{ if(i===a.length-1) b.classList.add('in'); }); rdFx('fx_drop'); await say('ten',false); };
     q.recount=async()=>{ let c=0; for(const x of [...bin.children]){ c+=x.classList.contains('ng-bu')?10:1; const w=el('<span class="ng-num"></span>'); w.dataset.n=c; x.replaceWith(w); w.appendChild(x); count(c); await beat(c%10===0||add?560:560); } await beat(700); draw(); };
     for(let i=1;i<=q.a;i++){ have++; draw(true); count(total()); await beat(q.a>8?380:520); if(have===10&&(add||q.a>10)) await tie(); }
     const done=async()=>{ busy=true; await beat(700); st.appendChild(expr(true)); answers([q.a,add?'plus':'minus',q.b,add?'howmany':'howleft'],add?'How many altogether?':'How many are left?'); };
     if(add){
-      for(let i=0;i<q.b;i++){ const b=el(`<button class="ng-tap" aria-label="stick">${stick('in')}</button>`); b.onclick=async()=>{ if(busy||b.dataset.off) return; b.dataset.off=1; b.style.visibility='hidden'; have++; draw(true); rdFx('fx_drop',.6); count(total()); if(have===10&&(tens_*10+10<=q.ans)&&q.ans>=10){ busy=true; await beat(450); await tie(); busy=false; } if(total()===q.ans) done(); }; pile.appendChild(b); }
+      for(let i=0;i<q.b;i++){ const b=el(`<button class="ng-tap" aria-label="stick">${stick('in')}</button>`); b.onclick=async()=>{ if(busy||b.dataset.off) return; const from=b.firstChild.getBoundingClientRect(); b.dataset.off=1; b.style.visibility='hidden'; fan(); have++; draw(); fly(bin.lastElementChild,from); rdFx('fx_drop',.6); count(total()); if(have===10&&(tens_*10+10<=q.ans)&&q.ans>=10){ busy=true; await beat(450); await tie(); busy=false; } if(total()===q.ans) done(); }; pile.appendChild(b); } fan(); pile.parentNode.onclick=e=>{ if(e.target.closest('.ng-tap')) return; const n=[...pile.children].filter(x=>!x.dataset.off).pop(); if(n) n.click(); };
       busy=false; show('Put the sticks in the basket!'); say(['sticks']);
     }else{
       const open=()=>{ [...bin.children].forEach(x=>{ x.style.cursor='pointer'; }); };
-      bin.onclick=async e=>{ const x=e.target.closest('img'); if(busy||!x||given>=q.b) return; if(have===0&&tens_>0){ tens_--; have=10; } have--; given++; draw(); open(); pile.insertAdjacentHTML('beforeend',stick('in')); rdFx('fx_drop',.6); count(given); if(given===q.b) done(); };
+      bin.onclick=async e=>{ const x=e.target.closest('img'); if(busy||!x||given>=q.b) return; const from=x.getBoundingClientRect(); if(have===0&&tens_>0){ tens_--; have=10; } have--; given++; draw(); open(); const g=el(`<span class="ng-tap">${stick()}</span>`); pile.appendChild(g); fan(); fly(g.firstChild,from); rdFx('fx_drop',.6); count(given); if(given===q.b) done(); };
       open(); busy=false; show(`Give Pip ${q.b} stick${q.b>1?'s':''}!`); say(['give',q.b]);
     }
     async function tens(){

@@ -30,6 +30,8 @@
   /* basket */
   .ng-side{ flex:1 1 0; min-width:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; position:relative; }
   .ng-pip{ height:clamp(70px,46%,230px); width:auto; object-fit:contain; }
+  .ng-hold{ position:relative; width:min(64%,35vh,310px); aspect-ratio:279/360; margin-right:16%; flex:none; cursor:pointer; } .ng-hold>img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom; pointer-events:none; } .ng-hold>.paw{ clip-path:polygon(64% 53%,72% 53%,88% 58%,88% 66%,62% 66%); z-index:3; }
+  .ng-fan{ position:absolute; left:80%; bottom:37%; width:0; height:46%; z-index:2; } .ng-fan .ng-tap{ position:absolute; bottom:0; left:0; height:100%; width:auto; margin-left:-14px; padding:0 3px; transform-origin:50% 96%; transition:transform .25s; } .ng-fan .ng-st{ height:100%; }
   .ng-sticks{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:clamp(1px,.5vmin,5px); min-height:20px; } .ng-st{ height:clamp(52px,15vmin,130px); width:auto; } .ng-bu{ height:clamp(56px,16vmin,138px); width:auto; }
   .ng-st.in,.ng-bu.in,.ng-o.in{ animation:ngin .35s cubic-bezier(.3,1.5,.5,1) both; } @keyframes ngin{ from{ transform:translateY(-40px) scale(.6); opacity:0; } }
   .ng-tap{ cursor:pointer; background:none; border:0; padding:0 clamp(2px,.7vmin,7px); line-height:0; } .ng-tap:active{ transform:scale(1.08); }
