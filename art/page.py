@@ -1,9 +1,12 @@
-import json,html,sys
+import json,html,sys,os,glob
 from sets import S,prompt
 D=[dict(id=s['id'],n=s['id'][:2],tr=s['tr'],c=len(s['items']),p=prompt(s,i==0)) for i,s in enumerate(S)]
+LIB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'library')
+for d in D: d['h']=bool(glob.glob(os.path.join(LIB,d['id'],'*.webp')))   # already received
+D.sort(key=lambda d:d['h'])
 T='''<!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Little Learners resim promptları</title>
-<meta name="claude:search" content="A phone checklist of 26 image prompts for a children's learning game. Each row has a copy button, the full prompt and a tick for finished groups. Bright yellow, sky blue and coral look.">
+<meta name="claude:search" content="A phone checklist of image prompts for a children's learning game. Each row has a copy button, the full prompt and a tick for finished groups. Bright yellow, sky blue and coral look.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,11 +37,11 @@ footer{padding:8px 0 40px}
 </style></head><body>
 <header><div class="w"><h1>Little Learners resimleri</h1><p id="say"></p><div class="bar"><i id="fill"></i></div></div></header>
 <main class="w">
-<ol class="how"><li>GPT'de <b>tek bir sohbet</b> aç ve hepsini orada yaptır. Böylece çizim tarzı aynı kalır.</li><li><b>1 numara</b> içine sinmeden 2'ye geçme. Diğerleri ona bakarak çizilecek.</li><li>Resmi indirip Claude'a at, numarasını yaz: "3 numara".</li></ol>
+<ol class="how"><li>GPT sohbetine önce <b>Karakter Referansı</b> resmini ekle (Claude sana gönderdi). Kız, Pip, köpek ve anne hep aynı kalsın.</li><li>Yeni kitapların hepsini <b>aynı sohbette</b> yaptır. Baba ve kırmızı böcek birden çok kitapta geçiyor.</li><li>Resmi indirip Claude'a at, numarasını yaz: "28 numara". Hepsini toplu da atabilirsin.</li></ol>
 <div id="list"></div></main>
 <footer class="w">İşaretler yalnızca bu telefonda saklanır.</footer>
 <script>{
-const D=__D__,K='ll_art_done',$=i=>document.getElementById(i);let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const D=__D__,K='ll_art_done',$=i=>document.getElementById(i);let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}D.forEach(g=>{if(g.h)done[g.id]=true});
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('list').innerHTML=D.map((g,i)=>`<section class="g" id="g${g.n}"><div class="t"><span class="n">${+g.n}</span><div><h2>${esc(g.tr)}</h2><small>${g.c} resim</small></div></div><div class="b"><button class="copy" data-i="${i}">Promptu kopyala</button><button class="tick" data-i="${i}"></button></div><details><summary>Promptu gör</summary><pre id="p${i}">${esc(g.p)}</pre></details></section>`).join('');
 function draw(){const n=D.filter(g=>done[g.id]).length,nx=D.findIndex(g=>!done[g.id]);$('say').textContent=n===D.length?'Hepsi tamam!':`${D.length} grubun ${n} tanesi tamam. Sıradaki: ${+D[nx].n}, ${D[nx].tr}.`;$('fill').style.width=n/D.length*100+'%';

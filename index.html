@@ -294,6 +294,9 @@
   .rd-done{ position:absolute; inset:0; background:rgba(255,255,255,.94); z-index:12; display:none; flex-direction:column; align-items:center; justify-content:center; gap:clamp(12px,3vmin,30px); }
   .rd-done.show{ display:flex; }
   .rd-done .stars{ font-size:clamp(40px,10vmin,100px); letter-spacing:.1em; }
+  .rd-new{ display:flex; flex-wrap:wrap; gap:clamp(10px,2vmin,22px); justify-content:center; align-items:center; max-height:62%; overflow-y:auto; padding:8px; }
+  .rd-new .rd-choice.letter{ width:clamp(72px,14vmin,130px); height:clamp(72px,14vmin,130px); min-width:0; padding:0; }
+  .rd-new .rd-cover{ width:clamp(130px,24vmin,240px); }
   .rd-done .row{ display:flex; gap:clamp(12px,3vmin,30px); }
   .rd-bigbtn{ background:var(--reading); color:#fff; font-weight:800; font-size:clamp(18px,3.4vmin,34px); border-radius:999px; box-shadow:var(--shadow);
     min-height:var(--rd-tap); padding:0 clamp(20px,4vmin,48px); display:flex; align-items:center; gap:.5rem; }
@@ -355,7 +358,7 @@
   .rd-choice.word .heart{ display:none; }
 
   /* Little Books */
-  .rd-shelf{ display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
+  .rd-shelf{ min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; padding:6px; display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
   .rd-cover{ width:clamp(150px,26vmin,300px); background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(8px,1.6vmin,16px); display:flex; flex-direction:column; align-items:center; gap:.4rem; position:relative; }
   .rd-cover .rd-scene{ width:100%; border-radius:14px; }
   .rd-cover svg.rd-glyphs{ height:clamp(26px,4.6vmin,52px); width:auto; max-width:100%; }
@@ -1284,21 +1287,91 @@ const RD_TRICKY=[
 /* Little Books: original stories. Every word must be decodable at the book's step,
    or a tricky word already taught (checked by the automatic tests). */
 const RD_BOOKS=[
+ {id:'tap',title:'I Tap',pages:[
+   {text:'I tap a tin.',scene:'tap1'},
+   {text:'I sit.',scene:'tap2'},
+   {text:'I sip.',scene:'tap3'},
+   {text:'I nap.',scene:'tap4'}]},
+ {id:'tin',title:'Pip in the Tin',pages:[
+   {text:'Tap the tin.',scene:'tin1'},
+   {text:'Tip the tin.',scene:'tin2'},
+   {text:'Pip sat in it!',scene:'tin3'},
+   {text:'Nap, Pip, nap!',scene:'tin4'}]},
  {id:'pip',title:'Pip the Cat',pages:[
    {text:'Pip is a cat.',scene:'pip1'},
    {text:'Pip sat on a mat.',scene:'pip2'},
    {text:'A dog sat on Pip!',scene:'pip3'},
    {text:'Pip is mad.',scene:'pip4'}]},
+ {id:'dig',title:'Dig, Dog, Dig!',pages:[
+   {text:'The dog got a cap.',scene:'dig1'},
+   {text:'Dig, dog, dig!',scene:'dig2'},
+   {text:'The cap is in the pit.',scene:'dig3'},
+   {text:'Dad is sad. The dog is not!',scene:'dig4'}]},
+ {id:'rat',title:'Run, Rat, Run!',pages:[
+   {text:'A red rat is on the rug.',scene:'rat1'},
+   {text:'The rat got a nut.',scene:'rat2'},
+   {text:'Run, rat, run!',scene:'rat3'},
+   {text:'The rat is in the cup.',scene:'rat4'}]},
  {id:'bus',title:'The Red Bus',pages:[
    {text:'The bus is red.',scene:'bus1'},
    {text:'Mum got on the bus.',scene:'bus2'},
    {text:'It is hot on the bus.',scene:'bus3'},
    {text:'Mum had a nap.',scene:'bus4'}]},
+ {id:'bug',title:'The Big Bug',pages:[
+   {text:'A bug is on the bed.',scene:'bug1'},
+   {text:'It is a big, red bug.',scene:'bug2'},
+   {text:'Hop, bug, hop!',scene:'bug3'},
+   {text:'I let the bug hop on a log.',scene:'bug4'}]},
+ {id:'van',title:'The Wet Van',pages:[
+   {text:'The van is wet.',scene:'van1'},
+   {text:'The dog is wet.',scene:'van2'},
+   {text:'Wag, wag, wag!',scene:'van3'},
+   {text:'Mum is wet! Dad is wet!',scene:'van4'}]},
+ {id:'yum',title:'Yum, Yum!',pages:[
+   {text:'Is it a bun? Yes!',scene:'yum1'},
+   {text:'I got jam on the bun.',scene:'yum2'},
+   {text:'Yum, yum, yum!',scene:'yum3'},
+   {text:'The dog got the bun. Yap, yap!',scene:'yum4'}]},
+ {id:'fox',title:'The Fox in the Box',pages:[
+   {text:'A box! Is it a hen?',scene:'fox1'},
+   {text:'No! It is a fox.',scene:'fox2'},
+   {text:'The fox got a big red hat.',scene:'fox3'},
+   {text:'Go, fox, go!',scene:'fox4'}]},
+ {id:'duck',title:'The Sick Duck',pages:[
+   {text:'The duck is sick.',scene:'duck1'},
+   {text:'The vet got a thick sock.',scene:'duck2'},
+   {text:'The sock is on the duck.',scene:'duck3'},
+   {text:'Yes! The duck is not sick.',scene:'duck4'}]},
+ {id:'buzz',title:'Buzz Off!',pages:[
+   {text:'Buzz, buzz! A bug is on the doll.',scene:'buzz1'},
+   {text:'Tell the bug to go.',scene:'buzz2'},
+   {text:'Puff, puff, puff!',scene:'buzz3'},
+   {text:'The bug is off the doll. Yes!',scene:'buzz4'}]},
  {id:'fish',title:'The Big Fish',pages:[
    {text:'Josh got a big net.',scene:'fish1'},
    {text:'A fish is in the net.',scene:'fish2'},
    {text:'Josh will let the fish go.',scene:'fish3'},
-   {text:'Off the fish shot!',scene:'fish4'}]}
+   {text:'Off the fish shot!',scene:'fish4'}]},
+ {id:'king',title:'Sing, King, Sing!',pages:[
+   {text:'The king is in the shop.',scene:'king1'},
+   {text:'The king got a ring.',scene:'king2'},
+   {text:'Sing, king, sing!',scene:'king3'},
+   {text:'It is such a long song!',scene:'king4'}]},
+ {id:'frog',title:'Frog on the Drum',pages:[
+   {text:'A frog sat on a drum.',scene:'frog1'},
+   {text:'Drip, drip! The drum is wet.',scene:'frog2'},
+   {text:'Skip, frog, skip!',scene:'frog3'},
+   {text:'Slip! The frog is in the truck.',scene:'frog4'}]},
+ {id:'gift',title:'The Best Gift',pages:[
+   {text:'I got a gift in a chest.',scene:'gift1'},
+   {text:'Is it a belt? Is it a desk?',scene:'gift2'},
+   {text:'No! It is a lamp.',scene:'gift3'},
+   {text:'The lamp is the best gift!',scene:'gift4'}]},
+ {id:'frost',title:'Frost on the Stump',pages:[
+   {text:'The frost is on the stump.',scene:'frost1'},
+   {text:'I jump on the stump. Help!',scene:'frost2'},
+   {text:'Dad will grab my hand.',scene:'frost3'},
+   {text:'Dad is the best!',scene:'frost4'}]}
 ];
 /* Spelling of book words as sounds (names and words not in RD_WORDS). */
 const RD_BOOK_WORDS={pip:'p-i-p',a:'a',josh:'j-o-sh',had:'h-a-d',shot:'sh-o-t'};
@@ -1430,8 +1503,23 @@ const RD_FONT={
  P:{w:48,d:'M8 80 V12 H26 Q42 12 42 29 Q42 46 26 46 H8'},
  R:{w:50,d:'M8 80 V12 H26 Q42 12 42 29 Q42 46 26 46 H8 M24 46 L44 80'},
  T:{w:48,d:'M4 12 H44 M24 12 V80'},
+ G:{w:58,d:'M50 24 Q42 12 30 12 Q8 13 8 46 Q8 79 30 80 Q50 80 50 52 H34'},
+ H:{w:52,d:'M8 12 V80 M44 12 V80 M8 46 H44'},
+ K:{w:48,d:'M8 12 V80 M42 12 L8 50 M19 39 L43 80'},
+ L:{w:42,d:'M8 12 V80 H38'},
+ N:{w:56,d:'M8 80 V12 L48 80 V12'},
+ S:{w:46,d:'M39 22 Q33 12 22 12 Q8 13 8 28 Q8 41 23 46 Q39 51 39 64 Q39 80 22 80 Q10 80 5 68'},
+ V:{w:52,d:'M5 12 L26 80 L47 12'},
+ W:{w:74,d:'M5 12 L20 80 L37 26 L54 80 L69 12'},
+ Y:{w:50,d:'M5 12 L25 46 L45 12 M25 46 V80'},
+ E:{w:44,d:'M40 12 H8 V80 H40 M8 46 H34'},
+ U:{w:52,d:'M8 12 V56 Q8 80 26 80 Q44 80 44 56 V12'},
+ X:{w:50,d:'M6 12 L44 80 M44 12 L6 80'},
+ Q:{w:60,d:'M38 62 L54 82',e:[[29,46,22,34]]},
+ Z:{w:48,d:'M6 12 H42 L6 80 H42'},
  '.':{w:16,d:'',dotf:[7,77]},
  '!':{w:18,d:'M9 12 V60',dotf:[9,77]},
+ '?':{w:42,d:'M5 28 Q6 12 21 12 Q36 13 36 28 Q36 41 20 47 V59',dotf:[20,77]},
  ',':{w:16,d:'M9 74 Q10 84 4 91'},
  "'":{w:14,d:'M7 12 V26'},
  ' ':{w:24,d:''}
@@ -1683,14 +1771,36 @@ function rdPush(game,w){ const h=RD.hist[game]=RD.hist[game]||[]; h.push(w); if(
 function rdHist(game){ return RD.hist[game]||[]; }
 function rdArrange(right,wrong){ const pos=RD.posBag(); const out=wrong.slice(0,2); out.splice(Math.min(pos,out.length),0,right); return out; }
 function rdLock(box){ box.classList.add('locked'); }
-function rdWrong(btn,miss){ btn.classList.add('bad'); rdLater(()=>btn.classList.remove('bad'),420);
+function rdWrong(btn,miss){ if(RD.round) RD.round.slips.add(RD.round.q); btn.classList.add('bad'); rdLater(()=>btn.classList.remove('bad'),420);
   rdHush(); return rdGuard(Promise.race([playSound(miss>=2?'awwman':'aww'),rdWait(2500)]).then(()=>rdWait(250))); } /* done when the "aww" is over */
 
 /* ---------- Reading: rounds (5 questions, no timer, no lives) ---------- */
 const RD_GAME_EL={hunt:'rdHunt',train:'rdTrain',build:'rdBuild',read:'rdRead',clap:'rdClap',tricky:'rdTrickyGame'};
-function rdStart(game){ rdClearTimers(); RD.round={game,q:0,total:5}; RD_Q[game](); }
+function rdStart(game){ rdClearTimers(); RD.round={game,q:0,total:5,slips:new Set()}; RD_Q[game](); }
+/* Steps open by themselves: four good rounds (at most one question with a slip) at a step,
+   in at least two of the games that test letters and words. The apple still sets any step by hand. */
+const RD_PROG_KEY='ll_reading_progress', RD_TESTS=['hunt','build','read'], RD_NEED=4;
+function rdProgAdd(prog,step,game,slips){
+  const p=prog&&prog.step===step&&prog.n?{step,n:Object.assign({},prog.n)}:{step,n:{}};
+  if(RD_TESTS.includes(game)&&slips<=1) p.n[game]=(p.n[game]||0)+1;
+  const v=RD_TESTS.map(g=>p.n[g]||0);
+  return {prog:p, up:step<13&&v.reduce((a,b)=>a+b,0)>=RD_NEED&&v.filter(Boolean).length>=2};
+}
+function rdSetStep(n){ RD.step=n; RD.hist={}; try{ localStorage.setItem(RD_STEP_KEY,String(n)); localStorage.removeItem(RD_PROG_KEY); }catch(e){} RD.prog=null; rdBadge(); }
+function rdLevelUp(r,done){
+  if(!RD.prog){ try{ RD.prog=JSON.parse(localStorage.getItem(RD_PROG_KEY)); }catch(e){} }
+  const o=rdProgAdd(RD.prog,RD.step,r.game,r.slips.size); RD.prog=o.prog;
+  if(!o.up){ try{ localStorage.setItem(RD_PROG_KEY,JSON.stringify(o.prog)); }catch(e){} return; }
+  rdSetStep(RD.step+1);
+  const fresh=RD_GRAPHEMES.filter(g=>g.step===RD.step), books=RD_BOOKS.map((b,i)=>({b,i})).filter(x=>rdBookReady(x.b)&&rdBookStep(x.b)===RD.step);
+  done.querySelector('.go-title').textContent='Step '+RD.step+'!';
+  const box=document.createElement('div'); box.className='rd-new';
+  fresh.forEach(g=>{ const b=document.createElement('button'); b.className='rd-choice letter'; b.innerHTML=rdGr(g.id); b.onclick=()=>rdPh(g.id); box.appendChild(b); });
+  books.forEach(({b,i})=>{ const c=document.createElement('button'); c.className='rd-cover'; c.innerHTML=rdSceneSVG(b.pages[0].scene)+rdInk(b.title); c.onclick=()=>{ rdBookIdx=i; rdPageIdx=0; go('rd-book'); }; box.appendChild(c); });
+  done.querySelector('.stars').replaceWith(box);
+}
 function rdAgain(){ rdStart(RD.round.game); }
-function rdNext(){ const r=RD.round; r.q++; if(r.q>=r.total){ const el=rd$(RD_GAME_EL[r.game]); el.querySelectorAll('.rd-dots span').forEach(s=>s.className='done'); el.querySelector('.rd-done').classList.add('show'); celebrate(); } else RD_Q[r.game](); }
+function rdNext(){ const r=RD.round; r.q++; if(r.q>=r.total){ const el=rd$(RD_GAME_EL[r.game]); el.querySelectorAll('.rd-dots span').forEach(s=>s.className='done'); rdLevelUp(r,el.querySelector('.rd-done')); el.querySelector('.rd-done').classList.add('show'); celebrate(); } else RD_Q[r.game](); }
 function rdGood(btn,box,after){ rdLock(box); btn.classList.remove('hint'); btn.classList.add('good'); return after; }
 
 /* A: Sound Hunt — hear a sound, tap the letter that makes it */
@@ -1899,9 +2009,12 @@ function rdTrickyQ(){
 
 /* G: Little Books — short stories with only taught words; tap a word to hear it */
 let rdBookIdx=0, rdPageIdx=0;
+/* A book appears on the shelf only when all of its pictures are here. */
+function rdBookReady(b){ return b.pages.every(p=>(typeof ART!=='undefined'&&ART[p.scene])||RD_SCENES[p.scene]); }
 function rdBooksShelf(){
   const el=rd$('rdShelf'); el.innerHTML='';
   RD_BOOKS.forEach((b,i)=>{ const need=rdBookStep(b); const open=need<=RD.step;
+    if(!rdBookReady(b)) return;
     const c=document.createElement('button'); c.className='rd-cover'+(open?'':' locked');
     c.innerHTML=rdSceneSVG(b.pages[0].scene)+rdInk(b.title)+(open?'':`<small>Step ${need}</small>`);
     c.onclick=()=>{ if(!open){ c.animate&&c.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300}); return; }
@@ -1959,10 +2072,10 @@ function rdTeacherOpen(){
      <label class="rd-tbtn" style="cursor:pointer">➕ Add sounds file<input type="file" accept=".json,application/json" style="display:none" onchange="rdImportSounds(this)"></label>
      <button class="rd-tbtn" onclick="rdRemoveSounds()">Remove added sounds</button></div>
    <p class="rd-note">Record the sounds with record.html (open it on a phone) and add the file it makes here. Sounds marked "missing" stay silent in the games: single sounds never use the computer voice.</p>
-   <p class="rd-note">This screen only remembers the chosen step on this device. No names or child records are kept.</p>`;
+   <p class="rd-note">The next step opens by itself after four good rounds in at least two games (Sound Hunt, Word Builder, Read It). You can also choose a step here. Only the step and the number of good rounds are remembered, on this device. No names or child records are kept.</p>`;
   const sg=rd$('rdStepGrid');
   RD_STEPS.forEach(s=>{ const b=document.createElement('button'); b.className='rd-stepbtn'+(s.n===RD.step?' on':''); b.innerHTML=`<b>Step ${s.n}</b>${s.label}`;
-    b.onclick=()=>{ RD.step=s.n; try{ localStorage.setItem(RD_STEP_KEY,String(s.n)); }catch(e){} RD.hist={}; sg.querySelectorAll('.rd-stepbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); rdBadge(); };
+    b.onclick=()=>{ rdSetStep(s.n); sg.querySelectorAll('.rd-stepbtn').forEach(x=>x.classList.remove('on')); b.classList.add('on'); };
     sg.appendChild(b); });
   const grid=rd$('rdSoundGrid');
   RD_GRAPHEMES.forEach(g=>{ const b=document.createElement('button'); b.className='rd-sbtn'; b.dataset.id=g.id; b.title=g.ex;

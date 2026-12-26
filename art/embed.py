@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """python3 art/embed.py   puts the library pictures into index.html (between ART-START and ART-END), small enough for one file."""
-import json,base64,io,os,re
+import json,base64,io,os,re,sys
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));P=os.path.join(H,'..','index.html');M=json.load(open(os.path.join(H,'library/manifest.json')))
+sys.path.insert(0,H); from sets import S; SCENES={s['id'] for s in S if s['kind']=='scene'}
 SKIP={'ic_balloon','pic_goat','pic_egg','let_umbrella','ui_voice_','n_cupcake_','appicon','girl_think','girl_tryagain'}
 SIZE=dict(pic=300,let=380,feel=300,ic=230,ui=150,n=150,balloon=200,bird=200,train=330,drum=420,girl=420,logo=640,appicon=240)
 TRIM={'logo','train_engine','train_car','train_track','bird','drum_big','ui_hand','girl_wave','girl_cheer','girl_clap','girl_read'}|{f'balloon_{c}' for c in 'red orange yellow green blue purple pink'.split()}
@@ -10,7 +11,7 @@ out={};tot=0
 for k,m in M.items():
   if k in SKIP: continue
   im=Image.open(os.path.join(H,'library',m['file']))
-  if m['group'][:2] in('23','24','25','26'): im=im.convert('RGB'); im.thumbnail((900,900) if k[:2]!='bg' else (1100,1100)); q=74
+  if m['group'] in SCENES: im=im.convert('RGB'); im.thumbnail((900,900) if k[:2]!='bg' else (1100,1100)); q=74
   else:
     im=im.convert('RGBA')
     if k in TRIM: im=im.crop(im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox())

@@ -12,8 +12,8 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const between = (s, a, b) => { const i = s.indexOf(a), j = s.indexOf(b); assert.ok(i >= 0 && j > i, 'markers ' + a); return s.slice(i, j); };
 const ctx = { console };
 vm.createContext(ctx);
-vm.runInContext(between(html, '/*RD-DATA-START*/', '/*RD-DATA-END*/') + between(html, '/*RD-PICS-START*/', '/*RD-PICS-END*/') +
-  ';this.R={RD_GRAPHEMES,RD_G,RD_WORDS,RD_WORD,RD_TRICKY,RD_BOOKS,RD_PICS,RD_PIC_FROM_LETTER,RD_PIC_WORDS,RD_CLAP,RD_SAME,rdText,rdWordStep,rdTaught,rdSameSound,rdPickWord,rdPicDistractors,rdSoundDistractors,rdTileDistractors,rdPosBag,rdBookStep,rdBookTokens,rdTrickyTaught,RD_SCENES,rdLooksAlike};', ctx);
+vm.runInContext(between(html, '/*RD-DATA-START*/', '/*RD-DATA-END*/') + between(html, '/*RD-PICS-START*/', '/*RD-PICS-END*/') + between(html, 'const RD_FONT={', '/* Draw a string as an inline SVG') +
+  ';this.R={RD_GRAPHEMES,RD_G,RD_WORDS,RD_WORD,RD_TRICKY,RD_BOOKS,RD_FONT,RD_PICS,RD_PIC_FROM_LETTER,RD_PIC_WORDS,RD_CLAP,RD_SAME,rdText,rdWordStep,rdTaught,rdSameSound,rdPickWord,rdPicDistractors,rdSoundDistractors,rdTileDistractors,rdPosBag,rdBookStep,rdBookTokens,rdTrickyTaught,RD_SCENES,rdLooksAlike};', ctx);
 const R = ctx.R;
 const plain = (x) => JSON.parse(JSON.stringify(x)); // values from the sandbox, as ordinary arrays
 // a seeded random number generator so the tests always run the same way
@@ -143,11 +143,12 @@ test('little books use only words already taught', () => {
     const need = R.rdBookStep(b);
     assert.ok(need <= 13, `${b.title} has a word that is never taught`);
     assert.equal(b.pages.length, 4);
-    for (const p of b.pages) { assert.ok(R.RD_SCENES[p.scene], p.scene); assert.ok(p.text.split(/[.!]/).filter(x => x.trim()).length === 1, 'one sentence: ' + p.text); }
+    for (const p of b.pages) { assert.ok(p.text.split(/[.!?]/).filter(x => x.trim()).length <= (need < 2 ? 1 : 2), 'too many sentences: ' + p.text);
+      for (const ch of p.text + b.title) assert.ok(R.RD_FONT[ch], `no letter shape for "${ch}" in ${p.text}`); }
     const titleStep = R.rdBookStep({ pages: [{ text: b.title }] });
     assert.ok(titleStep <= need, b.title + ' title');
   }
-  assert.deepEqual(plain(R.RD_BOOKS.map(R.rdBookStep)), [2, 4, 10]);
+  assert.deepEqual(plain(R.RD_BOOKS.map(R.rdBookStep)), [1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13]);
 });
 
 test('single sounds never fall back to the computer voice; words may', async () => {
@@ -201,4 +202,23 @@ test('pictures that look alike are never offered together', () => {
 
 test('the end-of-round screen has no fixed id (several games keep one in the page at once)', () => {
   assert.ok(!html.includes('id="rdDone"'));
+});
+
+test('a step opens after four good rounds in two different games', () => {
+  const src = html.slice(html.indexOf('const RD_PROG_KEY'), html.indexOf('function rdSetStep('));
+  const add = new Function(src + ';return rdProgAdd')();
+  let p = null, up;
+  const play = (step, game, slips) => { ({ prog: p, up } = add(p, step, game, slips)); return up; };
+  for (let i = 0; i < 6; i++) assert.equal(play(1, 'hunt', 0), false, 'one game alone is not enough');
+  assert.equal(play(1, 'build', 3), false, 'a hard round does not count');
+  assert.equal(play(1, 'clap', 0), false);
+  assert.equal(play(1, 'build', 1), true);
+  p = null; assert.equal(play(3, 'hunt', 0), false); assert.equal(play(3, 'read', 0), false); assert.equal(play(3, 'hunt', 0), false); assert.equal(play(3, 'read', 0), true);
+  assert.equal(play(4, 'read', 0), false, 'a new step starts from zero');
+  p = null; for (let i = 0; i < 4; i++) { play(13, 'hunt', 0); play(13, 'read', 0); } assert.equal(up, false, 'there is no step 14');
+});
+
+test('the picture prompts and the books tell the same stories', () => {
+  const src = fs.readFileSync(path.join(root, 'art/books.py'), 'utf8');
+  for (const b of R.RD_BOOKS) if (!['pip', 'bus', 'fish'].includes(b.id)) for (const p of b.pages) assert.ok(src.includes(`('${p.text}',`), b.id + ': ' + p.text);
 });

@@ -1,7 +1,7 @@
 # single source: groups, grid, item keys and what to draw. Used by the prompt page and by the cutter.
 S=[]
 def g(id,tr,cols,rows,items,note='',size='square 1:1',kind='sheet',desc=''): S.append(dict(id=id,tr=tr,cols=cols,rows=rows,items=items,note=note,size=size,kind=kind,desc=desc))
-girl="the same little girl: about six years old, big round head, large shiny brown eyes, rosy cheeks, two short brown pigtails with yellow star hair clips, sky blue dungarees over a white T-shirt, yellow sneakers"
+girl="the same little girl: about six years old, big round head, large shiny brown eyes, rosy cheeks, two short brown pigtails with yellow star hair clips, sky blue dungarees with a big pink letter A on the chest, over a white T-shirt, yellow sneakers"
 g('01-karakter','Ana karakter (6 poz)',3,2,[('girl_wave','standing and waving hello'),('girl_cheer','jumping with both arms up, very happy'),('girl_clap','clapping her hands'),('girl_think','thinking, one finger on her chin, looking up'),('girl_tryagain','kind, encouraging smile with a small shrug, not sad'),('girl_read','sitting cross-legged and reading an open book with blank pages')],
  'Every square shows '+girl+'. She must look exactly the same in all six squares. Full body, nothing cut off.','landscape 3:2')
 g('02-logo','Logo ve uygulama simgesi',2,1,[('logo','the words "Little Learners" in big chunky rounded 3D toy letters, two lines, each letter a different bright colour, with one small yellow star on top'),('appicon','a rounded-square app icon: the head of the little girl from picture 1, smiling, on a sky blue background with one yellow star. No text')],
@@ -40,10 +40,12 @@ g('25-kitap-fish','Kitap: The Big Fish',2,2,[('fish1','a boy called Josh with bl
 g('26-arka-planlar','Arka planlar',1,2,[('bg_home','a bright, soft landscape: light blue sky, a few puffy clouds, low green hills at the very bottom. The middle and top stay calm and almost empty, because buttons go there'),('bg_reading','a sunny reading corner: soft cream wall, a low bookshelf and cushions at the very bottom only. The middle and top stay calm and almost empty')],
  'Two separate wide pictures, one above the other, with a clean white gap. Full backgrounds, NOT transparent. No people, no text.','portrait','scene')
 g('27-tirtil-karpuz','Tırtıl ve karpuz',2,1,[('let_caterpillar','a friendly green caterpillar with a round smiling head and little feet, side view'),('let_watermelon','a big slice of juicy red watermelon with black seeds and a green rind')],'','landscape 2:1')
+import books; books.groups(g)
 STYLE="cute 3D toy style for a children's learning game: soft rounded shapes, smooth matte clay-and-plastic look, bright cheerful colours, gentle studio light from the top left, one very soft shadow under the object. Clean and simple, like a high-quality 3D animated film for small children. Original designs only, not any known character or brand"
 def prompt(s,first):
   n=len(s['items']); out=[]
-  if not first: out.append('Use picture 1 from this chat (the little girl) as the style reference. Same 3D look, light and colours.' )
+  if s['id'][:2]>='27': out.append('Use the character reference sheet I gave you in this chat (the girl, Pip the cat, the puppy, Mum) as the style and character reference. Same 3D look, light, colours and faces.')
+  elif not first: out.append('Use picture 1 from this chat (the little girl) as the style reference. Same 3D look, light and colours.' )
   out.append(f"Create ONE image, {s['size']}, in this style: {STYLE}.")
   if n>1: out.append(f"Layout: a perfectly even grid of {s['cols']} columns and {s['rows']} rows ({n} pictures), all the same size, each centred in its own square with wide empty space around it. Nothing touches or crosses into the next square. No lines, frames or boxes between the squares."if s['kind']=='sheet' else f"Layout: {s['cols']} column(s) and {s['rows']} rows, {n} pictures.")
   if s['note']: out.append(s['note'])
