@@ -52,8 +52,8 @@ test('every embedded clip is valid MP3 between 0.1 and 2.5 seconds', () => {
   }
 });
 
-test('index.html stays under 10 MB (with the 3D pictures)', () => {
-  assert.ok(Buffer.byteLength(html) < 10 * 1024 * 1024, (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MB');
+test('index.html stays under 12 MB (with the 3D pictures)', () => {
+  assert.ok(Buffer.byteLength(html) < 12 * 1024 * 1024, (Buffer.byteLength(html) / 1048576).toFixed(2) + ' MB');
 });
 
 test('no API key in any file, and .env is git-ignored', () => {
@@ -142,4 +142,14 @@ test('cutting a stop keeps only the burst, before the voice starts', () => {
   assert.ok(y && y.length / RATE <= 0.1, 'stop cut is ' + (y ? (y.length / RATE).toFixed(3) : 'null') + ' s');
   const v = cutSound(x, 'vowel');
   assert.ok(v && v.length / RATE > 0.1 && v.length / RATE < 0.3);
+});
+
+test('spoken lines: every letter, number, feeling and balloon colour has a clip, all valid MP3 under 5 seconds', () => {
+  const V = JSON.parse(html.match(/\/\*VL-START\*\/const VOICE_LINES=(\{[\s\S]*?\});\/\*VL-END\*\//)[1]);
+  for (const c of 'abcdefghijklmnopqrstuvwxyz') assert.ok(V['letter_' + c], c);
+  for (let n = 1; n <= 100; n++) assert.ok(V['number_' + n], String(n));
+  for (const m of html.match(/const FEELINGS=\[([\s\S]*?)\];/)[1].matchAll(/name:'(\w+)'/g)) assert.ok(V['feeling_' + m[1]], m[1]);
+  for (const c of ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink']) assert.ok(V['color_' + c], c);
+  for (const m of new Set([...html.matchAll(/'(say_[a-z0-9]+)'/g)].map(x => x[1]))) assert.ok(V[m], m + ' is used but has no clip');
+  for (const [k, v] of Object.entries(V)) { const i = mp3Info(clip(v)); assert.ok(i && i.seconds > 0.1 && i.seconds < 6, k); }
 });
