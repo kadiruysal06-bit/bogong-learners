@@ -15,7 +15,7 @@ for k,m in M.items():
   else:
     im=im.convert('RGBA')
     if k in TRIM: im=im.crop(im.getchannel('A').point(lambda v:255 if v>24 else 0).getbbox())
-    n=SIZE[k.split('_')[0]]; im.thumbnail((n,n),Image.LANCZOS); q=80
+    n=SIZE.get(k.split('_')[0],260); im.thumbnail((n,n),Image.LANCZOS); q=80
   b=io.BytesIO(); im.save(b,'WEBP',quality=q,method=6); out[k]='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode(); tot+=len(out[k])
 h=open(P,encoding='utf8').read(); R=r'/\*ART-START\*/.*?/\*ART-END\*/'; assert re.search(R,h,re.S)
 h=re.sub(R,lambda _:'/*ART-START*/const ART='+json.dumps(out)+';/*ART-END*/',h,count=1,flags=re.S); open(P,'w',encoding='utf8').write(h)

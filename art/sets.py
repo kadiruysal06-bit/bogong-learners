@@ -41,6 +41,7 @@ g('26-arka-planlar','Arka planlar',1,2,[('bg_home','a bright, soft landscape: li
  'Two separate wide pictures, one above the other, with a clean white gap. Full backgrounds, NOT transparent. No people, no text.','portrait','scene')
 g('27-tirtil-karpuz','Tırtıl ve karpuz',2,1,[('let_caterpillar','a friendly green caterpillar with a round smiling head and little feet, side view'),('let_watermelon','a big slice of juicy red watermelon with black seeds and a green rind')],'','landscape 2:1')
 import books; books.groups(g)
+import maths; maths.groups(g)
 STYLE="cute 3D toy style for a children's learning game: soft rounded shapes, smooth matte clay-and-plastic look, bright cheerful colours, gentle studio light from the top left, one very soft shadow under the object. Clean and simple, like a high-quality 3D animated film for small children. Original designs only, not any known character or brand"
 def prompt(s,first):
   n=len(s['items']); out=[]

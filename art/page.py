@@ -37,7 +37,7 @@ footer{padding:8px 0 40px}
 </style></head><body>
 <header><div class="w"><h1>Little Learners resimleri</h1><p id="say"></p><div class="bar"><i id="fill"></i></div></div></header>
 <main class="w">
-<ol class="how"><li>GPT sohbetine önce <b>Karakter Referansı</b> resmini ekle (Claude sana gönderdi). Kız, Pip, köpek ve anne hep aynı kalsın.</li><li>Yeni kitapların hepsini <b>aynı sohbette</b> yaptır. Baba ve kırmızı böcek birden çok kitapta geçiyor.</li><li>Resmi indirip Claude'a at, numarasını yaz: "28 numara". Hepsini toplu da atabilirsin.</li></ol>
+<ol class="how"><li>GPT sohbetine önce <b>Karakter Referansı</b> resmini ekle. Kitapları yaptırdığın sohbet duruyorsa ona devam et, çizimler aynı kalır.</li><li>42'den 51'e kadar sırayla kopyala. Hepsi <b>aynı sohbette</b> olsun.</li><li>Hepsini zip yapıp Claude'a at. Dosya adlarında numara olsun: "42", "43".</li></ol>
 <div id="list"></div></main>
 <footer class="w">İşaretler yalnızca bu telefonda saklanır.</footer>
 <script>{
