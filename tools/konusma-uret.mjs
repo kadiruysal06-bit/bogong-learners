@@ -7,7 +7,7 @@ import { hasFfmpeg, decode, encodeMp3, finish, splitWords, seconds, dataUrl } fr
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), WORK = path.join(ROOT, 'konusma-work'), OUT = path.join(ROOT, 'SONUC-konusma.json');
 const GL = process.env.GL_BASE || 'https://generativelanguage.googleapis.com/v1beta';
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'voice-lines.json'), 'utf8'));
-const MODELS = (process.env.TTS_MODEL || 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts').split(',');
+const MODELS = (process.env.TTS_MODEL || 'gemini-3.8-flash-tts').split(',');
 const MAX_USD = 2, say = (...a) => console.log(...a), sleep = ms => new Promise(r => setTimeout(r, ms));
 function findKey() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
@@ -22,6 +22,7 @@ async function api(url, body) {
     let r, t; try { r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(90000) }); t = await r.text(); }
     catch (e) { if (n < 5) { say('  (cevap gelmedi, yeniden deneniyor)'); await sleep(2000 * n); continue; } throw new Error('İnternete ulaşılamadı'); }
     if (r.ok) return JSON.parse(t);
+    if (r.status === 429 && /per[\s_-]*day/i.test(t)) throw Object.assign(new Error('Google günlük istek hakkı doldu'), { daily: 1 });
     if ((r.status === 429 || r.status >= 500) && n < 7) { const d = t.match(/"retryDelay":\s*"([\d.]+)s"/), ms = d ? +d[1] * 1000 + 500 : 2000 * 2 ** (n - 1); if (ms > 300000) throw Object.assign(new Error('Günlük sınır doldu'), { daily: 1, ms }); say(`  (Google meşgul, ${Math.round(ms / 1000)} sn bekleniyor)`); await sleep(ms); continue; }
     throw Object.assign(new Error(`Google ${r.status}: ` + t.split(KEY).join('[anahtar]').slice(0, 300)), { status: r.status });
   }
