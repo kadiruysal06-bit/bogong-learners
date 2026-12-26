@@ -29,7 +29,13 @@ test('the word list comes from the game: 339 words, 30 sounds to make, 37 sound 
 });
 
 test('every embedded key exists in the game', () => {
-  for (const k of Object.keys(embedded)) assert.ok(keys.has(k), k);
+  for (const k of Object.keys(embedded).filter(k => !k.startsWith('syl_'))) assert.ok(keys.has(k), k);
+});
+
+test('Clap It: every word with more than one beat has one recorded clip for each beat', () => {
+  const clap = Function('return ' + html.match(/const RD_CLAP=(\{[\s\S]*?\});/)[1])();
+  const want = Object.entries(clap).filter(([, s]) => s.length > 1).flatMap(([w, s]) => s.map((_, i) => `syl_${w.replace(/[^a-z]/g, '')}_${i}`));
+  assert.deepEqual(Object.keys(embedded).filter(k => k.startsWith('syl_')).sort(), want.sort());
 });
 
 test('only letter sounds that a person approved are embedded, and twins share one clip', () => {
