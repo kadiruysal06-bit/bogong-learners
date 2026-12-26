@@ -62,12 +62,12 @@ SA=[('fx_correct','Doğru cevap',2,'Two quick bright marimba notes going up, wit
 ('fx_bookend','Kitap sonu',5,'Gentle music box playing a short sweet phrase, slowing down and ending on the last note.'),
 ('fx_locked','Kilitli kitap',1,'A small padlock rattling twice, light metal, short and gentle.'),
 ('fx_splash','Boyama',1,'One soft bubbly splash of thick paint, small, playful cartoon sound.')]
-S=[('sa-'+k,f'{tr} ({d} saniye)',[(k,t)],t+' '+('' if k in('fx_finish','fx_levelup','fx_bookend','fx_applause') else Q)) for k,tr,d,t in SA]
+S=[('sa-'+k,f'{tr} ({d} saniye'+(', Medium' if k in('fx_finish','fx_levelup','fx_bookend') else '')+')',[(k,t)],t+' '+('' if k in('fx_finish','fx_levelup','fx_bookend','fx_applause') else Q)) for k,tr,d,t in SA]
 if __name__=='__main__':
   t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'page.py'),encoding='utf8').read(); T=t[t.index("T='''")+5:t.index("'''\nopen(")]
   D=[dict(id=i,n=str(k+1),tr=tr,c=len(l),p=p.strip(),h=False) for k,(i,tr,l,p) in enumerate(S)]
   a=T.index('<ol class="how">');b=T.index('</ol>',a)
-  T=T[:a]+'<ol class="how"><li><a href="https://huggingface.co/spaces/stabilityai/stable-audio-3" target="_blank" rel="noopener">Stable Audio 3 demosunu aç</a> ve <b>Small SFX</b> seç.</li><li>Promptu yapıştır. <b>Duration</b> kutusuna başlıktaki saniyeyi yaz, <b>Generate</b>\'e bas.</li><li>Beğenmezsen yeniden bas, her seferinde başka ses çıkar. Beğendiğini indir.</li><li>Dosyaya numarasını ver (<b>1</b>, <b>2</b>...) ve Claude\'a at.</li>'+T[b:]
+  T=T[:a]+'<ol class="how"><li><a href="https://huggingface.co/spaces/stabilityai/stable-audio-3" target="_blank" rel="noopener">Stable Audio 3 demosunu aç</a> ve <b>Small SFX</b> seç. Başlığında "Medium" yazan üç melodide <b>Medium</b> seç.</li><li>Promptu yapıştır. <b>Duration</b> kutusuna başlıktaki saniyeyi yaz, <b>Generate</b>\'e bas.</li><li>Beğenmezsen yeniden bas, her seferinde başka ses çıkar. Beğendiğini indir.</li><li>Dosyaya numarasını ver (<b>1</b>, <b>2</b>...) ve Claude\'a at.</li>'+T[b:]
   T=T.replace('Little Learners resim promptları','Little Learners ses promptları').replace('Little Learners resimleri','Little Learners sesleri').replace('<small>${g.c} resim</small>','').replace('ll_art_done','ll_snd_done').replace('image prompts','sound prompts').replace('grubun ${n} tanesi','sesin ${n} tanesi').replace('</style>','.how a{color:#0b4fa8;font-weight:800}</style>')
   open(sys.argv[1],'w',encoding='utf8').write(T.replace('__D__',json.dumps(D,ensure_ascii=False).replace('<','\\u003c')))
   print(len(D))
