@@ -29,9 +29,11 @@ SAY=[('say_praise1','Well done!'),('say_praise2','Great job!'),('say_praise3','Y
 ('say_balloons','Wave your hand over the right balloon!'),('say_birds','Catch the birds with your hands!')]+[(f'color_{c}',f'Pop the {c} balloons!') for c in C]
 W='aeroplane bear cow dinosaur elephant fox grapes hippo iguana jellyfish koala lion moon nest owl penguin queen rocket snail turtle unicorn vulture wombat xylophone yo-yo zebra'.split()
 LET=[(f'letter_{w[0]}',f'{w[0].upper()}. {w.capitalize()}.') for w in W]
-N='one two three four five six seven eight nine ten'.split()
+ONE='one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split();TEN='twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def num(n): return 'one hundred' if n==100 else ONE[n-1] if n<20 else TEN[n//10-2]+('-'+ONE[n%10-1] if n%10 else '')
+NUM=[(f'number_{n}',num(n).capitalize()+'.') for n in range(1,101)]
 F='playful silly proud confident curious surprised calm shy hungry tired sad scared mad disgusted'.split()
-REST=[(f'number_{i+1}',n.capitalize()+'.') for i,n in enumerate(N)]+[(f'feeling_{f}',f.capitalize()+'.') for f in F]+[(f'word_{w}',w+'.') for w in 'pan mad bad bag blimp grand stand umbrella'.split()]
+REST=[(f'feeling_{f}',f.capitalize()+'.') for f in F]+[(f'word_{w}',w+'.') for w in 'pan mad bad bag blimp grand stand umbrella'.split()]
 ZIP='When all are ready, put them in ONE ZIP file and give me the download link. Use exactly the file names below. Before you finish, check that every file is there and is not silent.'
 def fx(l,first):
   return ("Use your sound effect generator (audio plugin) to make real, high-quality sound effects. Do not make simple beeps with code. If you have no sound effect tool in this chat, stop and tell me; do not make substitutes.\n\n"
@@ -45,7 +47,8 @@ def vo(l,extra=''):
 S=[('ses-1','Efektler 1: doğru, yanlış, balon, kuş, yıldız',FX1,fx(FX1,1)),('ses-2','Efektler 2: düğme, davul, tren, kitap',FX2,fx(FX2,0)),
 ('ses-3','Konuşmalar: tebrikler ve oyun yönergeleri',SAY,vo(SAY,'Lines ending in "..." go up at the end, because another word follows.')),
 ('ses-4','Harfler: A. Aeroplane. gibi',LET,vo(LET,'Say the NAME of the letter, a short pause, then the word. In Australia H is "aitch" and Z is "zed".')),
-('ses-5','Sayılar, duygular ve eksik kelimeler',REST,vo(REST,'Say each as one single word with a falling tone. All "a" sounds in pan, mad, bad, bag, grand and stand are short.'))]
+('ses-5','Duygular ve eksik kelimeler',REST,vo(REST,'Say each as one single word with a falling tone. All "a" sounds in pan, mad, bad, bag, grand and stand are short.')),
+('ses-6','Sayılar 1–50',NUM[:50],vo(NUM[:50],'Every number with a falling tone, as if it is the only one.')),('ses-7','Sayılar 51–100',NUM[50:],vo(NUM[50:],'Every number with a falling tone, as if it is the only one.'))]
 if __name__=='__main__':
   t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'page.py'),encoding='utf8').read(); T=t[t.index("T='''")+5:t.index("'''\nopen(")]
   D=[dict(id=i,n=str(k+1),tr=tr,c=len(l),p=p,h=False) for k,(i,tr,l,p) in enumerate(S)]
