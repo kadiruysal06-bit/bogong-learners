@@ -7,9 +7,7 @@ def put(a,b,body,anchor,after=False):
   if a in h: h=re.sub(re.escape(a)+r'.*?'+re.escape(b),lambda _:a+body+b,h,count=1,flags=re.S)
   else:
     assert h.count(anchor)==1,(h.count(anchor),anchor[:60]); h=h.replace(anchor,anchor+'\n'+a+body+b if after else a+body+b+'\n'+anchor)
-A=re.findall(r'<svg id="(\w+)"(.*?)</svg>',rd('icons.svg'),re.S)
-art={k:'data:image/svg+xml;base64,'+base64.b64encode(('<svg xmlns="http://www.w3.org/2000/svg"'+s+'</svg>').encode()).decode() for k,s in A}
-put('/*MU-ART*/','/*MU-ART-END*/','Object.assign(ART,'+json.dumps(art)+');','/*ART-END*/',True)
+put('/*MU-ART*/','/*MU-ART-END*/','','/*ART-END*/',True)
 put('/*MU-CSS*/','/*MU-CSS-END*/','\n'+rd('music.css'),'/*NG-CSS-END*/',True)
 put('<!--MU-HTML-->','<!--MU-HTML-END-->','\n'+rd('music.html'),'  <section class="screen" id="coloring">')
 put('/*MU-JS*/','/*MU-JS-END*/','\n'+rd('music-pure.js')+rd('music.js'),'/* ---------- Reading: teacher screen (hold the apple for 3 seconds) ---------- */')

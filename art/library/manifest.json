@@ -1729,6 +1729,126 @@
   ],
   "status": "new"
  },
+ "mu_bell": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_bell.webp",
+  "what": "one shiny golden hand bell with a red wooden handle, slightly tilted",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mu_flute": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_flute.webp",
+  "what": "one chunky light blue toy recorder flute with yellow finger holes, lying diagonally",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mu_mic": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_mic.webp",
+  "what": "one chunky toy microphone with a silver round head and a red handle, slightly tilted",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mu_notes": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_notes.webp",
+  "what": "one single big golden music note standing in front of a short piece of white music staff with five lines",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mu_piano": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_piano.webp",
+  "what": "a small chunky pink toy piano keyboard with white and dark purple keys and a yellow star on top, seen from the front",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mu_songs": {
+  "group": "53-muzik-simge",
+  "file": "53-muzik-simge/mu_songs.webp",
+  "what": "two joined music notes, one blue and one yellow, with a white beam",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_baton": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_baton.webp",
+  "what": "the girl standing, one hand on her hip, the other hand holding up a small conductor baton, smiling at us like a little teacher",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_dance": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_dance.webp",
+  "what": "the girl dancing, one foot off the ground, both arms up, pigtails swinging, laughing",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_drum": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_drum.webp",
+  "what": "the girl standing behind a small purple toy drum with yellow zigzag ropes, one drumstick in each hand, one stick raised, excited smile",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_ear": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_ear.webp",
+  "what": "the girl standing and leaning a little to one side, one hand cupped behind her ear, listening carefully, curious smile",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_phones": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_phones.webp",
+  "what": "the girl standing with big round purple headphones on her head, eyes closed, both hands on the headphones, enjoying the music",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "mug_piano": {
+  "group": "52-muzik-kiz",
+  "file": "52-muzik-kiz/mug_piano.webp",
+  "what": "the girl sitting on a small round stool and playing a small pink toy piano, three-quarter view, her face turned to us, happy; girl, stool and piano are one group",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
  "mv_echidna": {
   "group": "48-mat-hayvanlar",
   "file": "48-mat-hayvanlar/mv_echidna.webp",

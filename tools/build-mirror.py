@@ -17,7 +17,7 @@ def once(o,n):
 once("onclick=\"startColoring('mandala')\"","onclick=\"go('magic')\"")
 once("  if(id==='garden'||id.startsWith('ng-')) NG.enter(id);","  MM.enter(id);\n  if(id==='garden'||id.startsWith('ng-')) NG.enter(id);")
 once("Object.assign(PARENT,{garden:'home',","Object.assign(PARENT,{magic:'coloring'}); Object.assign(TITLES,{magic:'🪞 Magic Mirror'});\nObject.assign(PARENT,{garden:'home',")
-once("  garden:'mic_garden','ng-play'","  magic:'ic_mirror',garden:'mic_garden','ng-play'")
+if "magic:'ic_mirror',garden:'mic_garden'" not in h: once("  garden:'mic_garden','ng-play'","  magic:'ic_mirror',garden:'mic_garden','ng-play'")
 # the old flat mirror inside the painting screen is gone
 for o in ["  if(coloringMode==='mandala'){ ctx.save(); ctx.fillStyle='#0a0f2a'; ctx.fillRect(0,0,w,h); ctx.restore(); return; }\n"," if(coloringMode==='mandala'){ mirCx=p.x; mirCy=p.y; }","  if(coloringMode==='mandala'){ drawMirror(lastX,lastY,p.x,p.y); lastX=p.x; lastY=p.y; return; }\n"]: h=h.replace(o,'')
 h=re.sub(r"let mirCx=0, mirCy=0;\nconst MIRROR_SYM=8;\nfunction drawMirror.*?\n}\n",'',h,flags=re.S)
