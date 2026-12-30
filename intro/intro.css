@@ -5,3 +5,4 @@
   @keyframes inbob{ 50%{ transform:translateY(-3%) rotate(-1deg); } } @keyframes ingo{ 50%{ transform:scale(1.07); } }
   .mascot-home.dance .girl,.mascot-home.dance img{ animation:indance .52s ease-in-out infinite alternate; transform-origin:50% 100%; } @keyframes indance{ from{ transform:rotate(-5deg); } to{ transform:rotate(5deg) translateY(-4%); } }
   @media (prefers-reduced-motion:reduce){ .intro *,.mascot-home.dance img{ animation:none !important; } }
+  #paintMusic{ position:relative; } #paintMusic.mute .ai{ filter:grayscale(1); opacity:.45; } #paintMusic.mute::after{ content:''; position:absolute; left:.7em; top:50%; width:1.7em; height:4px; border-radius:4px; background:#e2506a; transform:rotate(-38deg); }
