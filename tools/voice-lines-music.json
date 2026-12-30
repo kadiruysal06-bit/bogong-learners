@@ -1,0 +1,99 @@
+{
+ "voice": "en-au-tutor-3",
+ "groups": [
+  {
+   "name": "Müzik: kısa söz",
+   "size": 6,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, calm. This is the beginning of a sentence, another word follows, so the voice stays level and does not fall at the end. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "mus_find",
+     "Find the note"
+    ]
+   ]
+  },
+  {
+   "name": "Müzik: cümleler",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "mus_welcome",
+     "Welcome to the music room!"
+    ],
+    [
+     "mus_read",
+     "Read the note. Where is it on the piano?"
+    ],
+    [
+     "mus_ear",
+     "Listen! Which key makes this sound?"
+    ],
+    [
+     "mus_lower",
+     "Too high. Try a lower one!"
+    ],
+    [
+     "mus_higher",
+     "Too low. Try a higher one!"
+    ],
+    [
+     "mus_lowhigh",
+     "Is this sound low or high?"
+    ],
+    [
+     "mus_islow",
+     "Low, like a big bear!"
+    ],
+    [
+     "mus_ishigh",
+     "High, like a little bird!"
+    ],
+    [
+     "mus_song",
+     "Listen to the song first, or play along!"
+    ],
+    [
+     "mus_follow",
+     "Follow the notes, one by one!"
+    ],
+    [
+     "mus_beat",
+     "Listen to the beat. Then tap the drum the same way!"
+    ],
+    [
+     "mus_tap",
+     "Now you tap!"
+    ],
+    [
+     "mus_slower",
+     "A little slower!"
+    ],
+    [
+     "mus_faster",
+     "A little faster!"
+    ],
+    [
+     "mus_even",
+     "Keep it steady, like a clock!"
+    ],
+    [
+     "mus_free",
+     "Play anything you like!"
+    ],
+    [
+     "mus_mine",
+     "Here is your song!"
+    ],
+    [
+     "mus_bravo",
+     "You played the whole song!"
+    ],
+    [
+     "mus_star",
+     "You are a music star!"
+    ]
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import json,base64,io,os,re,sys
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));P=os.path.join(H,'..','index.html');M=json.load(open(os.path.join(H,'library/manifest.json')))
 sys.path.insert(0,H); from sets import S; SCENES={s['id'] for s in S if s['kind']=='scene'}
-SKIP={'ic_balloon','pic_goat','pic_egg','let_umbrella','ui_voice_','n_cupcake_','appicon','girl_think','girl_tryagain'}
+SKIP={'ic_balloon','pic_goat','pic_egg','let_umbrella','ui_voice_','n_cupcake_','appicon'}
 SIZE=dict(pic=300,let=380,feel=300,ic=230,ui=150,n=150,balloon=200,bird=200,train=330,drum=420,girl=420,logo=640,appicon=240)
 TRIM={'logo','train_engine','train_car','train_track','bird','drum_big','ui_hand','girl_wave','girl_cheer','girl_clap','girl_read'}|{f'balloon_{c}' for c in 'red orange yellow green blue purple pink'.split()}
 SIZE.update(mic=230,mt=260,ms=440,mf=300,mg=240,mv=260,mp=360,mc=200)
