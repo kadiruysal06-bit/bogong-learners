@@ -11,6 +11,10 @@ if len(sys.argv)==5:
   for i,f in enumerate(sys.argv[1:],1):
     last=i==4; subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af','loudnorm=I=-17:TP=-2:LRA=11','-ar','44100','-ac','1' if last else '2','-b:a','64k' if last else '80k','-map_metadata','-1',f'intro/song{i}.mp3'],check=True)
 s='Object.assign(EMBED,{'+','.join(f'{k}:"data:audio/mpeg;base64,{base64.b64encode(open(f"intro/song{i}.mp3","rb").read()).decode()}"' for i,k in ((1,'intro_1'),(2,'intro_2'),(3,'intro_3'),(4,'paint_song')))+'});'
+import os
+A={k:'data:image/webp;base64,'+base64.b64encode(open('intro/'+f,'rb').read()).decode() for k,f in (('intro_p','acilis-dik.webp'),('intro_l','acilis-yatay.webp')) if os.path.exists('intro/'+f)}
+import json
+put('/*IN-ART*/','/*IN-ART-END*/','Object.assign(ART,'+json.dumps(A)+');','/*MU-ART-END*/',True)
 put('/*IN-CSS*/','/*IN-CSS-END*/','\n'+rd('intro.css'),'/*MU-CSS-END*/',True)
 put('/*IN-SONG*/','/*IN-SONG-END*/',s,'Object.assign(EMBED, READING_SOUNDS, VOICE_LINES);',True)
 put('/*IN-JS*/','/*IN-JS-END*/','\n'+rd('intro.js'),'/* ---------- mobile audio unlock (phones block sound until a tap) ---------- */')
