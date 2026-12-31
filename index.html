@@ -515,6 +515,25 @@
   .bc-close{ position:fixed; z-index:10; right:clamp(12px,2.4vmin,26px); margin-top:0; width:clamp(46px,8.500vmin,68px); height:clamp(46px,8.500vmin,68px); border-radius:50%; background:#ec4899; color:#fff; font-size:clamp(20px,4vmin,34px); font-weight:800; box-shadow:var(--shadow); }
   @keyframes bcshake{ 0%,60%,100%{ transform:rotate(0); } 15%{ transform:rotate(-9deg) scale(1.06); } 30%{ transform:rotate(8deg) scale(1.08); } 45%{ transform:rotate(-5deg); } } @keyframes bcprize{ 0%{ transform:scale(0) rotate(-25deg); } 100%{ transform:scale(1); } } @keyframes bcturn{ to{ transform:rotate(360deg); } }
 /*BC-CSS-END*/
+/*BP-CSS*/
+  .bp-sky{ position:absolute; inset:0; transition:background-color 1.6s, opacity .5s; background-color:transparent; } .bp-sky::before,.bp-sky::after{ content:''; position:absolute; inset:0; opacity:0; transition:opacity 1.6s; } .bp-sky::before{ background:linear-gradient(#fff0,#fff9); }
+  .bp[data-scene="1"] .bp-sky{ background-color:#a5dcff; } .bp[data-scene="2"] .bp-sky{ background-color:#bfe6ff; } .bp[data-scene="3"] .bp-sky{ background-color:#ffd9b8; } .bp[data-scene="4"] .bp-sky{ background-color:#d9ccff; } .bp[data-scene="5"] .bp-sky{ background-color:#c6bcff; } .bp:not([data-scene="0"]) .bp-sky::before{ opacity:1; } .bp.cam .bp-sky{ opacity:.45; }
+  .bp[data-scene="4"] .bp-sky::after,.bp[data-scene="5"] .bp-sky::after{ opacity:1; background:radial-gradient(circle at 20% 30%,#fff 0 3px,transparent 4px) 0 0/190px 170px,radial-gradient(circle at 70% 60%,#fff6c2 0 4px,transparent 5px) 0 0/260px 230px,radial-gradient(circle at 45% 80%,#fff 0 2px,transparent 3px) 0 0/130px 150px; }
+  .bp-arc{ position:absolute; left:50%; bottom:8%; width:min(96vw,150vh); transform:translateX(-50%); pointer-events:none; } .bp-arc path{ fill:none; stroke-width:21; opacity:.16; transition:opacity .5s; } .bp-arc path.on{ opacity:.95; }
+  .bp-moon{ position:absolute; left:50%; top:-70vmin; width:58vmin; margin-left:-29vmin; transition:top 1.5s cubic-bezier(.3,1.3,.5,1); pointer-events:none; } .bp-moon .ai{ width:100%; height:auto; } .bp.land .bp-moon{ top:14vmin; }
+  .bp-team{ position:absolute; inset:0; pointer-events:none; z-index:2; animation:bpfloat 4s ease-in-out infinite; } .bp-ada{ position:absolute; left:50%; bottom:clamp(36px,6vmin,60px); width:21vmin; margin-left:-10.500vmin; transition:transform 1.4s ease-in-out; } .bp-ada>.ai{ width:100%; height:auto; display:block; }
+  .bp-bunch{ position:absolute; left:50%; bottom:86%; width:30vmin; height:30vmin; transform:translateX(-26%); } .bp-bunch svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .bp-bunch path{ fill:none; stroke:#fff; stroke-width:1.6; } .bp-bunch img{ position:absolute; width:9.500vmin; transform:translate(-50%,-50%); animation:pop .35s; }
+  .bp-pal{ position:absolute; bottom:clamp(40px,7vmin,70px); width:12vmin; margin-left:-6vmin; animation:bpin 1s ease-out both; } .bp-pal img{ display:block; width:100%; } .bp-pal img:first-child{ width:58%; margin:0 auto -14%; } .p0{ left:30%; } .p1{ left:70%; } .p2{ left:18%; bottom:clamp(60px,13vmin,120px)!important; } .p3{ left:83%; bottom:clamp(60px,13vmin,120px)!important; } .p4{ left:41%; bottom:clamp(30px,3vmin,34px)!important; }
+  .bp.rise .bp-ada,.bp.land .bp-ada{ transform:translateY(-34vh); } .bp.rise .bp-team{ animation-duration:.7s; } .bp.land .bp-pal{ animation:bphop .7s ease-in-out infinite; }
+  .bp-cloud{ position:absolute; top:-30vmin; aspect-ratio:1.9; background:radial-gradient(closest-side,#fff 96%,#fff0) 50% 0/56% 88% no-repeat,radial-gradient(closest-side,#fff 96%,#fff0) 0 88%/52% 62% no-repeat,radial-gradient(closest-side,#fff 96%,#fff0) 100% 92%/54% 66% no-repeat,radial-gradient(closest-side,#fff 96%,#fff0) 50% 100%/70% 50% no-repeat; opacity:.95; animation:bpfall 1.5s linear forwards; z-index:1; pointer-events:none; }
+  .bp-track{ position:absolute; z-index:4; left:clamp(6px,1.4vmin,14px); top:16%; bottom:14%; width:clamp(34px,6.500vmin,56px); display:flex; flex-direction:column; align-items:center; pointer-events:none; } .bp-track>.ai{ width:100%; height:auto; } .bp-track .line{ flex:1; width:36%; border-radius:99px; background:linear-gradient(#a78bfa,#60a5fa,#4ade80); position:relative; box-shadow:0 0 0 4px #fffc; margin:4px 0; } .bp-track .me{ position:absolute; left:50%; width:clamp(40px,8vmin,68px); aspect-ratio:1; transform:translate(-50%,50%); background:#fff; border-radius:50%; overflow:hidden; box-shadow:var(--shadow); transition:bottom 1.6s ease-in-out; } .bp-track .me .ai{ width:150%; height:auto; margin:4% 0 0 -26%; display:block; max-width:none; }
+  .bp-top{ flex-wrap:nowrap; max-width:74vw; border-radius:28px; } .bp-slot{ position:relative; width:clamp(26px,6vmin,54px); opacity:.42; transition:.25s; } .bp-slot .ai{ width:100%; height:auto; display:block; } .bp-slot b,.balloon .bi b{ position:absolute; left:0; right:0; text-align:center; color:#fff; font-weight:900; text-shadow:0 2px 5px #0007,0 0 3px #0006; } .bp-slot b{ top:15%; font-size:clamp(12px,2.800vmin,25px); }
+  .bp-slot.done{ opacity:1; } .bp-slot.done::after{ content:'✓'; position:absolute; right:-2px; bottom:0; width:1.2em; height:1.2em; line-height:1.2em; text-align:center; border-radius:50%; background:#22a55b; color:#fff; font-size:clamp(10px,2vmin,16px); font-weight:900; } .bp-slot.want{ opacity:1; width:clamp(40px,9.500vmin,86px); animation:hintpulse 1.1s ease-in-out infinite; } .bp-slot.want b{ font-size:clamp(18px,4.400vmin,40px); } .bp-pic .ai{ width:clamp(34px,8vmin,70px); height:clamp(34px,8vmin,70px); object-fit:contain; display:block; }
+  .bp-bar{ width:min(46vw,420px); height:clamp(18px,3.600vmin,32px); border-radius:99px; background:#e4eef6; overflow:hidden; } .bp-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#facc15,#fb7185); transition:width .15s; }
+  .bp .balloon .bi{ position:relative; } .balloon .bi b{ top:16%; font-size:clamp(30px,8vmin,64px); line-height:1; } .bp .balloon .bi.no{ animation:shake .4s; } .bp .balloon.k-star img{ filter:drop-shadow(0 0 12px #ffe45c); } .bp .balloon.k-crow,.bp .balloon.k-star{ z-index:4; } .bp .popscore .ai{ width:1.4em; height:1.4em; vertical-align:-.35em; }
+  @keyframes bpfloat{ 50%{ transform:translateY(-1.600vmin); } } @keyframes bpin{ from{ transform:translateY(60vh) scale(.5); } } @keyframes bphop{ 50%{ transform:translateY(-7vmin) rotate(6deg); } } @keyframes bpfall{ to{ top:115%; } }
+  @media (max-width:520px){ .bp .popscore{ top:60px; } .bp-top{ max-width:94vw; } }
+/*BP-CSS-END*/
   .rd-shelf{ min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; padding:6px; display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
   .rd-shelfbox{ position:relative; min-height:0; width:100%; display:flex; justify-content:center; }
   .rd-shelfbox .rd-shelf{ width:100%; }
@@ -808,20 +827,26 @@
   <section class="screen" id="pop">
     <div class="stage">
       <div class="menu two">
-        <button class="tile play" onclick="go('pop-balloon')"><div class="big"><i data-art="balloon_red"></i></div><div class="lab">Balloon Pop</div></button>
+        <button class="tile play" onclick="go('pop-balloon')"><div class="big"><i data-art="balloon_red"></i></div><div class="lab">Balloon Trip</div></button>
         <button class="tile learn" onclick="go('pop-bird')"><div class="big"><i data-art="bird"></i></div><div class="lab">Bird Catch</div></button>
       </div>
     </div>
   </section>
 
+<!--BP-HTML-->
   <section class="screen" id="pop-balloon">
-    <div class="poparea" id="balloonArea">
+    <div class="poparea bp" id="balloonArea" data-scene="0">
       <video id="balloonVideo" playsinline muted></video>
-      <div class="target" id="balloonTarget">Pop the <b id="targetName">red</b> balloons! <span class="tswatch" id="targetSwatch"></span></div>
-      <div class="popscore" id="balloonScore"><i data-art="balloon_red"></i> 0</div>
+      <div class="bp-sky"></div><svg class="bp-arc" id="bpArc" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax meet"></svg>
+      <div class="bp-moon"><i data-art="let_moon"></i></div>
+      <div class="bp-team" id="bpTeam"><div id="bpPals"></div><div class="bp-ada"><div class="bp-bunch" id="bpBunch"></div><i data-art="girl_cheer"></i></div></div>
+      <div class="bp-track"><i data-art="let_moon"></i><div class="line"><span class="me" id="bpMe"><i data-art="girl_wave"></i></span></div><i data-art="n_flower"></i></div>
+      <div class="bc-top bp-top" id="bpSlots"></div>
+      <div class="popscore" id="balloonScore"></div>
       <div class="camnote" id="balloonNote">Starting camera…</div>
     </div>
   </section>
+<!--BP-HTML-END-->
 
 <!--BC-HTML-->
   <section class="screen" id="pop-bird">
@@ -997,7 +1022,7 @@ const TITLES={ home:"🌟 Ada's Play Garden", letters:'🔤 Letters', 'letters-l
   'letters-hunt':'🔎 Letter Hunt', numbers:'🔢 Numbers', 'numbers-count':'🔢 Count',
   'numbers-hunt':'🔎 Number Hunt', coloring:'🎨 Art Garden', 'coloring-draw':'🎨 Art Garden', feelings:'🙂 Feelings',
   'feelings-checkin':'🙂 How I Feel', 'feelings-match':'🔎 Feelings Match',
-  pop:'🎈 Pop & Catch', 'pop-balloon':'🎈 Balloon Pop', 'pop-bird':'🐦 Bird Catch' };
+  pop:'🎈 Pop & Catch', 'pop-balloon':'🎈 Balloon Trip', 'pop-bird':'🐦 Bird Catch' };
 let current='home';
 const TITLE_ART={ letters:'ic_letters', numbers:'ic_numbers', coloring:'ic_coloring', feelings:'ic_feelings', pop:'balloon_red', 'pop-bird':'bird', reading:'ic_reading',
   music:'mu_piano','mu-pick':'mu_piano','mu-play':'mu_piano',magic:'ic_mirror',garden:'mic_garden','ng-play':'mic_garden','ng-free':'mic_free','rd-hunt':'ic_ear','rd-train':'ic_train','rd-build':'ic_puzzle','rd-read':'ic_eyes','rd-clap':'ic_drum','rd-tricky':'ic_heart','rd-books':'ic_books','rd-book':'ic_books' };
@@ -1272,64 +1297,89 @@ function scanHits(videoEl, objs, hitFn, w, h){
   }
 }
 
-/* ---------- Game 1: Balloon Pop (pop the target color) ---------- */
-const COLORS=[{hex:'#e6322e',name:'red'},{hex:'#ff8c00',name:'orange'},{hex:'#ffdd00',name:'yellow'},
-  {hex:'#35c759',name:'green'},{hex:'#2e9bff',name:'blue'},{hex:'#8b5cf6',name:'purple'},{hex:'#ff5bb0',name:'pink'}];
-let balloonScore=0, balloonObjs=[], balloonTarget=null, balloonSpeed=1, balloonCorrect=0;
-function startBalloon(){
-  balloonScore=0; balloonCorrect=0; balloonSpeed=1; balloonObjs=[]; prevFrame=null;
-  lastFrameT=performance.now(); lastHandT=0; handPts=null;
-  document.getElementById('balloonScore').innerHTML=artImg('balloon_red')+' 0';
-  clearEls('balloonArea'); pickTarget(true);
-  openCamera(document.getElementById('balloonVideo'), document.getElementById('balloonNote'), 'Wave your hand over the right balloon!');
-  ensureHands(document.getElementById('balloonNote'));
-  if(camSpawnT) clearInterval(camSpawnT); camSpawnT=setInterval(spawnBalloon,1000); spawnBalloon(); spawnBalloon();
-  if(camRAF) cancelAnimationFrame(camRAF); camRAF=requestAnimationFrame(balloonLoop);
-}
-function pickTarget(first){
-  balloonTarget=COLORS[Math.floor(Math.random()*COLORS.length)];
-  document.getElementById('targetName').textContent=balloonTarget.name;
-  document.getElementById('targetSwatch').style.background=balloonTarget.hex;
-  const say=()=>playSound('color_'+balloonTarget.name, 'Pop the '+balloonTarget.name+' balloons'); if(first) intro('say_balloons',say); else if(EMBED['color_'+balloonTarget.name]) rdLater(()=>{ if(current==='pop-balloon') say(); },1500); else say();
-}
-function spawnBalloon(){
-  if(current!=='pop-balloon' || balloonObjs.length>8) return;
-  const area=document.getElementById('balloonArea'); const w=area.clientWidth,h=area.clientHeight;
-  const size=Math.max(64,Math.min(120,w*0.13));
-  const col=(balloonTarget && Math.random()<0.55) ? balloonTarget : COLORS[Math.floor(Math.random()*COLORS.length)];
-  const el=document.createElement('button'); el.className='balloon'; el.style.width=size+'px';
-  el.innerHTML='<div class="bi">'+(art('balloon_'+col.name)?artImg('balloon_'+col.name,''):balloonSVG(col.hex))+'</div>';
-  const x=Math.random()*Math.max(1,(w-size));
-  const b={el,inner:el.firstChild,x,y:h+size,vy:0.5+Math.random()*0.4,size,color:col.name,alive:true,_wrongT:0};
-  el.style.transform='translate('+x+'px, '+b.y+'px)';
-  el.addEventListener('pointerdown',()=>hitBalloon(b));
-  area.appendChild(el); balloonObjs.push(b);
-}
-function hitBalloon(b){
-  if(!b.alive) return;
-  if(b.color===balloonTarget.name){
-    b.alive=false; b.inner.classList.add('pop');
-    burstAt('balloonArea', b.x+b.size*0.2, b.y+b.size*0.2);
-    balloonScore++; document.getElementById('balloonScore').innerHTML=artImg('balloon_red')+' '+balloonScore; playSound('pop','pop');
-    if(++balloonCorrect%4===0){ celebrate('star'); pickTarget(); }
-    setTimeout(()=>{ b.el.remove(); balloonObjs=balloonObjs.filter(x=>x!==b); },500);
-  } else {
-    const now=performance.now(); if(now-b._wrongT<900) return; b._wrongT=now;
-    playSound('aww'); balloonSpeed=Math.min(1.8,balloonSpeed+0.1); spawnBalloon();
-    if(b.el.animate) b.el.animate([{transform:'translate('+b.x+'px,'+b.y+'px) rotate(-7deg)'},{transform:'translate('+b.x+'px,'+b.y+'px) rotate(7deg)'},{transform:'translate('+b.x+'px,'+b.y+'px)'}],{duration:300});
-  }
-}
-function balloonLoop(){
-  if(current!=='pop-balloon') return;
-  const now=performance.now(); let dt=(now-lastFrameT)/16.67; lastFrameT=now; if(dt>3)dt=3; if(dt<=0)dt=1;
-  const area=document.getElementById('balloonArea'); const w=area.clientWidth,h=area.clientHeight;
-  for(const b of balloonObjs){ if(!b.alive) continue; b.y-=b.vy*balloonSpeed*(h/115)*dt;
-    if(b.y+b.size<0){ b.el.remove(); b.alive=false; } else b.el.style.transform='translate('+b.x+'px, '+b.y+'px)'; }
-  balloonObjs=balloonObjs.filter(b=>b.alive);
-  if(cameraOn) scanHits(document.getElementById('balloonVideo'), balloonObjs, hitBalloon, w, h);
-  camRAF=requestAnimationFrame(balloonLoop);
-}
-
+/*BP-JS*/
+/* ---------- Balloon Trip: rules (also used by the automatic tests) ---------- */
+const BP_MODES=['color','number','rainbow','word','mix','giant'], BP_RAINBOW=['red','orange','yellow','green','blue','purple','pink'], BP_WORDS=['ada','cat','dog','sun','bus','hat','pig','bed','cup','fox','map','van'];
+/* stop i of a trip; every trip to the moon is a little faster. speed: screens per second, gap: ms between balloons */
+function bpStage(i,trip){ const t=Math.min(trip,5); return { mode:BP_MODES[i], speed:.165+.01*i+.016*t, gap:Math.max(620,1050-45*i-50*t), crow:i>0||trip>0, lose:i>0||trip>0, hits:Math.min(20,12+2*trip) }; }
+/* The balloons wanted, in order. */
+function bpSeq(mode,trip,rnd){ const r=rnd||Math.random, any=l=>l[Math.floor(r()*l.length)], other=(l,x)=>any(l.filter(y=>y!==x));
+  if(mode==='color'){ const a=any(BP_RAINBOW), b=other(BP_RAINBOW,a); return [a,a,a,b,b,b].map(c=>({c})); }
+  if(mode==='mix'){ const o=[]; for(let i=0;i<7;i++) o.push({c:other(BP_RAINBOW,i?o[i-1].c:'')}); return o; }
+  if(mode==='rainbow') return BP_RAINBOW.map(c=>({c}));
+  if(mode==='number'){ const k=trip%5, s=k===2?5+Math.floor(r()*9):1, f=[n=>n,n=>n,n=>s+n-1,n=>2*n,n=>10*n][k], len=[5,7,6,6,7][k]; return Array.from({length:len},(_,i)=>({t:String(f(i+1))})); }
+  if(mode==='word') return [...BP_WORDS[trip%BP_WORDS.length]].map(x=>({t:x.toUpperCase()}));
+  return []; }
+const bpFits=(b,w)=>!!w&&(w.c?b.c===w.c:b.t===w.t);
+/* A new balloon: the wanted one, or one that is clearly something else. */
+function bpMake(seq,got,right,rnd){ const r=rnd||Math.random, any=l=>l[Math.floor(r()*l.length)], w=seq[got]; if(w.c) return right?{c:w.c}:{c:any(BP_RAINBOW.filter(c=>c!==w.c))};
+  const c=any(BP_RAINBOW); if(right) return {c,t:w.t}; if(/\d/.test(w.t)){ const n=+w.t, l=seq.map(x=>+x.t).concat([n+1,n+2,Math.max(1,n-1),n+3]).filter(x=>x!==n&&x<=100); return {c,t:String(any(l))}; }
+  const l=seq.map(x=>x.t).concat([...'ABCDEFGHKMNPRSTUZ']).filter(x=>x!==w.t); return {c,t:any(l)}; }
+/* ---------- Game 1: Balloon Trip. Ada flies from the garden to the moon; every stop asks for something else. ---------- */
+let balloonObjs=[];
+const BP=(()=>{
+const $=i=>document.getElementById(i), KEY='ll_balloons_v1', PALS=['mv_joey','mv_koala','mv_wombat','mv_possum','mv_echidna','mv_snail','mv_kookaburra','mv_rosella','pic_cat','pic_dog','let_penguin','let_dinosaur','pic_frog','let_unicorn','let_lion'];
+let S={trip:0,i:0,moons:0}; try{ const o=JSON.parse(localStorage.getItem(KEY)); for(const k in S) if(o&&Number.isInteger(o[k])&&o[k]>=0) S[k]=o[k]; S.i=Math.min(5,S.i); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+let L=null, seq=[], got=0, mode='play', run=0, spawnAt=0, bad=0, crowAt=0, starAt=0, askAt=0, shown=true, hits=0, told={}, pals=[];
+const now=()=>performance.now(), on=()=>current==='pop-balloon', size=()=>{ const a=$('balloonArea'); return [a.clientWidth,a.clientHeight]; }, unit=()=>Math.min(...size());
+const later=(f,ms)=>{ const r=run; rdLater(()=>{ if(r===run&&on()) f(); },ms); };
+const line=(k,times)=>{ told[k]=(told[k]||0)+1; return EMBED[k]&&told[k]<=(times||1)?talk([k]):Promise.resolve(false); };
+const quiz=()=>L.mode==='number'&&S.trip>0;   /* later trips: she has to know the next number herself; a hint comes after a while */
+function sayWant(){ const w=seq[got]; if(!w||mode!=='play') return; askAt=now(); if(w.c) talk(['color_'+w.c]); else if(quiz()&&!shown) return; else if(/\d/.test(w.t)) talk(['number_'+w.t]); else talk(['say_find','letter_'+w.t.toLowerCase()],80); }
+function hud(){ const e=$('bpSlots'); if(L.mode==='giant'){ e.innerHTML=`<div class="bp-bar"><i style="width:${100*hits/L.hits}%"></i></div>`; return; }
+  const w=seq.map(x=>x.t).join('').toLowerCase(), pic=L.mode==='word'?`<span class="bp-pic">${artImg(w==='ada'?'girl_wave':'pic_'+w)}</span>`:'';
+  e.innerHTML=pic+seq.map((x,i)=>{ const hide=quiz()&&i>=got&&!(i===got&&shown), c=x.c||BP_RAINBOW[i%7]; return `<span class="bp-slot ${i<got?'done':i===got?'want':''}">${artImg('balloon_'+c)}${x.t?`<b>${hide?'?':x.t}</b>`:''}</span>`; }).join(''); }
+/* Ada's own bunch: one balloon for every right answer */
+function bunch(){ const n=got, e=$('bpBunch'); let h='', s=''; for(let i=0;i<n;i++){ const a=(n===1?0:(i/(n-1)-.5)*Math.min(150,34*n))*Math.PI/180, r=i%2?104:126, x=100+Math.sin(a)*r*.8, y=150-Math.cos(a)*r, w=seq[i]||{}; s+=`<path d="M100 196Q${(x+100)/2} ${y+66} ${x} ${y+28}"/>`; h+=`<img src="${art('balloon_'+(w.c||BP_RAINBOW[i%7]))}" style="left:${x/2}%;top:${y/2}%" alt="">`; } e.innerHTML=`<svg viewBox="0 0 200 200">${s}</svg>`+h; }
+function drawPals(){ $('bpPals').innerHTML=pals.map((k,i)=>`<div class="bp-pal p${i}"><img src="${art('balloon_'+BP_RAINBOW[(i*3+1)%7])}" alt=""><img src="${art(k)}" alt=""></div>`).join(''); }
+function track(){ $('bpMe').style.bottom=(4+S.i*18.4)+'%'; $('balloonScore').innerHTML=artImg('let_moon')+' '+S.moons; $('balloonArea').dataset.scene=S.i; }
+function rainbow(){ const k=['#ef4444','#fb923c','#facc15','#4ade80','#60a5fa','#a78bfa','#f472b6']; $('bpArc').innerHTML=L.mode==='rainbow'?k.map((c,i)=>`<path d="M${40+i*22} 420A${360-i*22} ${360-i*22} 0 0 1 ${760-i*22} 420" stroke="${c}" class="${i<got?'on':''}"/>`).join(''):''; }
+function draw(){ hud(); bunch(); rainbow(); }
+function add(o){ const el=document.createElement('button'); el.className='balloon k-'+o.kind; el.style.width=o.size+'px'; el.innerHTML='<div class="bi">'+artImg(o.pic,'')+(o.t?`<b>${o.t}</b>`:'')+'</div>'; el.setAttribute('aria-label',(o.c||o.kind)+' '+(o.t||'')); const b={el,inner:el.firstChild,alive:true,ph:Math.random()*6,wrongAt:0,t0:0,t1:0,safe:0,...o}; el.addEventListener('pointerdown',e=>{ e.preventDefault(); touch(b); }); place(b); $('balloonArea').appendChild(el); balloonObjs.push(b); return b; }
+function place(b){ const sway=b.kind==='balloon'||b.kind==='star'?Math.sin(b.ph)*b.size*.1:0; b.el.style.transform=`translate(${b.x+sway}px, ${b.y}px)${b.kind==='crow'&&b.vx<0?' scaleX(-1)':''}${b.kind==='giant'?` scale(${b.k})`:''}`; }
+function drop(b){ b.alive=false; b.el.remove(); balloonObjs=balloonObjs.filter(x=>x!==b); }
+function spawn(){ const [w,h]=size(), s=Math.max(74,Math.min(150,unit()*.19)), live=balloonObjs.filter(b=>b.alive&&b.kind==='balloon'); if(live.length>=9) return; const have=live.filter(b=>bpFits(b,seq[got])&&b.y>h*.25).length, right=bad>=2||Math.random()<(have<1?.8:have<2?.45:.18); bad=right?0:bad+1;
+  const o=bpMake(seq,got,right), edge=w*.09; let x=0; for(let i=0;i<8;i++){ x=edge+Math.random()*Math.max(1,w-s-edge*1.3); if(live.every(b=>b.y<h*.72||Math.abs(b.x-x)>s*.95)) break; } add({kind:'balloon',...o,pic:'balloon_'+o.c,x,y:h+4,size:s,v:.85+Math.random()*.35}); }
+function spark(x,y,k,pic){ for(let i=0;i<k;i++){ const e=document.createElement('div'), a=Math.PI*2*i/k+Math.random()*.5, d=unit()*(.1+Math.random()*.12); e.className='bc-fly s'; e.innerHTML=artImg(pic||'n_star'); $('balloonArea').appendChild(e); const p=`translate(${x}px,${y}px) translate(-50%,-50%)`; if(e.animate) e.animate([{transform:p+' scale(.3)',opacity:1},{transform:p+` translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1)`,opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'}); setTimeout(()=>e.remove(),670); } }
+function step(k){ const before=seq[got]; got=Math.max(0,Math.min(seq.length,got+k)); shown=!quiz()||k<0; draw(); if(got>=seq.length){ mode='wait'; later(up,650); return; } const w=seq[got]; if(k<0||w.t||w.c!==before.c) later(sayWant,420); else askAt=now(); }
+function wrong(b){ const t=now(); if(t-b.wrongAt<900) return; b.wrongAt=t; b.inner.classList.remove('no'); void b.inner.offsetWidth; b.inner.classList.add('no'); playSound('aww'); if(L.lose&&got>0) leak(); else later(sayWant,700); }
+/* one balloon of the bunch slips away */
+function leak(){ const a=$('bpBunch').getBoundingClientRect(), q=$('balloonArea').getBoundingClientRect(), x=a.left-q.left+a.width/2, y=a.top-q.top+a.height*.3, e=document.createElement('div'), w=seq[got-1]; e.className='bc-fly'; e.innerHTML=artImg('balloon_'+(w.c||BP_RAINBOW[(got-1)%7])); $('balloonArea').appendChild(e); if(e.animate) e.animate([{transform:`translate(${x}px,${y}px) translate(-50%,-50%)`},{transform:`translate(${x+90}px,-80px) translate(-50%,-50%) rotate(30deg)`}],{duration:1300,easing:'ease-in',fill:'forwards'}); setTimeout(()=>e.remove(),1320); step(-1); }
+function touch(b){ if(!b.alive||!on()) return; const cx=b.x+b.size/2, cy=b.y+b.size/2;
+  if(b.kind==='giant'){ if(mode!=='giant') return; const t=now(); if(t-b.wrongAt<110) return; b.wrongAt=t; hits++; b.k=1+hits/L.hits*.55; b.inner.classList.remove('no'); void b.inner.offsetWidth; b.inner.classList.add('no'); rdFx('fx_pop',.5); spark(cx,cy,4); hud(); if(hits>=L.hits){ mode='wait'; b.alive=false; b.inner.classList.add('pop'); rdFx('fx_pop'); spark(cx,cy,22); setTimeout(()=>drop(b),500); later(moon,500); } return; }
+  if(mode!=='play') return;
+  if(b.kind==='crow'){ if(b.off) return; b.off=true; b.vx=(b.x<size()[0]/2?-1:1)*.5; b.vy=-.35; caw(); spark(cx,cy,6); return; }
+  if(b.kind==='star'){ b.alive=false; b.inner.classList.add('pop'); rdFx('fx_star'); spark(cx,cy,12); setTimeout(()=>drop(b),500); step(Math.min(2,seq.length-got)); return; }
+  if(!bpFits(b,seq[got])) return wrong(b);
+  b.alive=false; b.inner.classList.add('pop'); playSound('pop','pop'); spark(cx,cy,7); setTimeout(()=>drop(b),500); step(1); }
+const caw=()=>{ if(!soundOn) return; const c=rdCtx(); if(!c) return; let t=c.currentTime+.01; for(const [a,z,d] of [[620,430,.2],[600,400,.26]]){ const o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(); o.type='sawtooth'; f.type='bandpass'; f.frequency.value=1300; f.Q.value=.9; o.frequency.setValueAtTime(a,t); o.frequency.exponentialRampToValueAtTime(z,t+d); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.02); t+=d+.09; } };
+/* camera: the right balloon pops at once, a wrong one only when a hand stays on it */
+function seen(b){ const t=now(); if(b.kind==='crow'||b.kind==='star'||(b.kind==='balloon'&&bpFits(b,seq[got]))) return touch(b); if(b.kind==='giant'){ if(t-b.wrongAt>330) touch(b); return; } if(t-b.t1>230) b.t0=t; b.t1=t; if(t-b.t0>=480){ b.t1=0; touch(b); } }
+function clear(){ balloonObjs.slice().forEach(b=>{ b.inner.classList.add('pop'); b.alive=false; setTimeout(()=>drop(b),450); }); }
+/* up to the next stop: a new friend comes along */
+function up(){ if(L.mode==='word'){ const w=wordClip(seq.map(x=>x.t).join('').toLowerCase()); if(EMBED[w]) talk([w]); } mode='up'; clear(); rdFx('fx_levelup'); const a=$('balloonArea'); a.classList.add('rise'); for(let i=0;i<9;i++){ const c=document.createElement('div'); c.className='bp-cloud'; c.style.left=(Math.random()*96-6)+'%'; c.style.width=(16+Math.random()*20)+'vmin'; c.style.animationDelay=(Math.random()*1.1)+'s'; a.appendChild(c); setTimeout(()=>c.remove(),3000); }
+  S.i++; save(); later(track,700); later(()=>{ pals.push(PALS[(S.trip*5+S.i-1)%PALS.length]); drawPals(); rdFx('fx_star'); line(S.i===1?'say_bfriend':'say_bup',1); },1500); later(()=>{ a.classList.remove('rise'); stop(); },3100); }
+function moon(){ mode='moon'; const a=$('balloonArea'); a.classList.add('land'); rdHush(); celebrate('finish'); line('say_bmoon',9); S.moons++; S.trip++; S.i=0; save(); $('balloonScore').innerHTML=artImg('let_moon')+' '+S.moons; for(let i=0;i<5;i++) later(()=>{ const [w,h]=size(); spark(w*(.15+Math.random()*.7),h*(.15+Math.random()*.4),12); rdFx('fx_pop',.35); },500+i*650); later(()=>{ a.classList.remove('land'); pals=[]; drawPals(); track(); stop(); },6500); }
+function stop(){ L=bpStage(S.i,S.trip); seq=bpSeq(L.mode,S.trip); got=0; bad=0; hits=0; shown=!quiz(); balloonObjs.slice().forEach(drop); const t=now(); spawnAt=t+500; crowAt=t+(told.say_bcrow?9000:7000)+Math.random()*4000; starAt=t+12000+Math.random()*8000; askAt=t; track(); mode=L.mode==='giant'?'giant':'play'; draw();
+  if(mode==='giant'){ const s=unit()*.36, [w,h]=size(); add({kind:'giant',pic:'balloon_'+BP_RAINBOW[S.trip%7],x:(w-s)/2,y:h*.17,size:s,k:1}); line('say_bgiant',9); return; }
+  const first={number:quiz()?'say_bnext':'say_bnumbers',rainbow:'say_brainbow',word:'say_bword'}[L.mode]; if(first&&EMBED[first]) line(first,9).then(ok=>{ if(ok&&mode==='play') sayWant(); }); else if(S.i===0&&!told.say_balloons&&cameraOn) line('say_balloons',1).then(()=>sayWant()); else later(sayWant,250); }
+function start(){ run++; balloonObjs=[]; prevFrame=null; lastFrameT=now(); lastHandT=0; handPts=null; told={}; clearEls('balloonArea'); const a=$('balloonArea'); a.classList.remove('rise','land'); a.querySelectorAll('.bc-fly,.bp-cloud').forEach(e=>e.remove()); pals=Array.from({length:S.i},(_,i)=>PALS[(S.trip*5+i)%PALS.length]); drawPals();
+  openCamera($('balloonVideo'),$('balloonNote'),'Wave your hand over the right balloon!'); ensureHands($('balloonNote')); if(camSpawnT){ clearInterval(camSpawnT); camSpawnT=null; } stop(); if(camRAF) cancelAnimationFrame(camRAF); camRAF=requestAnimationFrame(loop); }
+function loop(){ if(!on()) return; const t=now(); let dt=(t-lastFrameT)/1000; lastFrameT=t; if(dt>.05) dt=.05; if(dt<0) dt=.016; camRAF=requestAnimationFrame(loop); const [w,h]=size(); $('balloonArea').classList.toggle('cam',cameraOn);
+  if(mode==='play'){ if(t>spawnAt){ spawnAt=t+L.gap; spawn(); }
+    if(t>starAt&&got<seq.length-1){ starAt=t+20000+Math.random()*10000; const s=unit()*.15; add({kind:'star',pic:'n_star',x:w*(.15+Math.random()*.65),y:h,size:s,v:1.7}); }
+    if(L.crow&&t>crowAt){ crowAt=t+13000+Math.random()*7000; if(got>0){ const s=unit()*.17, left=Math.random()<.5, b=add({kind:'crow',pic:'bird_crow',x:left?-s:w,y:h*(.12+Math.random()*.2),size:s,vx:0,vy:0}); b.aim=true; caw(); line('say_bcrow',2); } }
+    if(t-askAt>8000){ if(quiz()&&!shown){ shown=true; hud(); } sayWant(); } }
+  for(const b of balloonObjs.slice()){ if(!b.alive) continue; b.ph+=dt*2.2;
+    if(b.kind==='crow'){ const q=$('balloonArea').getBoundingClientRect(), r=$('bpBunch').getBoundingClientRect(), gx=r.left-q.left+r.width/2-b.size/2, gy=r.top-q.top+r.height*.25-b.size/2; if(!b.off){ const dx=gx-b.x, dy=gy-b.y, d=Math.hypot(dx,dy)||1, v=Math.max(w,h)*.115; b.vx=dx/d*v/w; b.vy=dy/d*v/h; if(d<b.size*.45){ b.off=true; b.vx=(Math.random()<.5?-1:1)*.4; b.vy=-.4; caw(); if(got>0&&mode==='play') leak(); } } b.x+=b.vx*w*dt; b.y+=b.vy*h*dt+Math.sin(b.ph*3)*1.2; if(b.y<-b.size||b.x<-b.size*1.5||b.x>w+b.size*.5){ drop(b); continue; } }
+    else if(b.kind!=='giant'){ b.y-=b.v*L.speed*h*dt; if(b.y+b.size*1.2<0){ drop(b); continue; } }
+    place(b); }
+  if(cameraOn&&(mode==='play'||mode==='giant')) scanHits($('balloonVideo'),balloonObjs,seen,w,h); }
+return { start, seen, get s(){ return { ...S, mode, got, seq, L, hits, pals, obj:balloonObjs }; } };
+})();
+const startBalloon=()=>BP.start();
+/*BP-JS-END*/
 /*BC-JS*/
 /* ---------- Bird Catch: rules (also used by the automatic tests) ---------- */
 /* Level n = presents opened so far. need: birds for one present. The others are there to be left alone. */

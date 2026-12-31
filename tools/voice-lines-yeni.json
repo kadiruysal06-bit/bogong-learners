@@ -37,6 +37,49 @@
    ]
   },
   {
+   "name": "Balonlar: cümleler",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "say_bup",
+     "Up, up, and away!"
+    ],
+    [
+     "say_bfriend",
+     "A new friend is coming with us!"
+    ],
+    [
+     "say_bnumbers",
+     "Pop the numbers, one by one!"
+    ],
+    [
+     "say_bnext",
+     "What number comes next?"
+    ],
+    [
+     "say_brainbow",
+     "Let us make a rainbow!"
+    ],
+    [
+     "say_bword",
+     "Pop the letters to make the word!"
+    ],
+    [
+     "say_bcrow",
+     "Shoo! Chase the crow away!"
+    ],
+    [
+     "say_bgiant",
+     "A giant balloon! Pop, pop, pop!"
+    ],
+    [
+     "say_bmoon",
+     "Hooray! We are on the moon!"
+    ]
+   ]
+  },
+  {
    "name": "Duygu: happy",
    "size": 7,
    "style": "warm, calm and very clear, like a teacher saying one word to a young child, gentle pace, falling tone. Each one is its own separate sentence, with a clear silence after it",
