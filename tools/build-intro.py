@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 tools/build-intro.py [1.mp3 2.mp3 3.mp3 paint.mp3]   puts the opening screen, its three songs and the painting music (intro/) into index.html; with four songs: evens their loudness first."""
+"""python3 tools/build-intro.py [1.mp3 2.mp3 3.mp3 4.mp3 5.mp3]   puts the opening screen, its five songs and the painting music (intro/) into index.html; with five songs: evens their loudness first."""
 import re,sys,base64,subprocess
 P='index.html';h=open(P,encoding='utf8').read();rd=lambda f:open('intro/'+f,encoding='utf8').read()
 def put(a,b,body,anchor,after=False):
@@ -7,10 +7,9 @@ def put(a,b,body,anchor,after=False):
   if a in h: h=re.sub(re.escape(a)+r'.*?'+re.escape(b),lambda _:a+body+b,h,count=1,flags=re.S)
   else:
     assert h.count(anchor)==1,(h.count(anchor),anchor[:60]); h=h.replace(anchor,anchor+'\n'+a+body+b if after else a+body+b+'\n'+anchor)
-if len(sys.argv)==5:
-  for i,f in enumerate(sys.argv[1:],1):
-    last=i==4; subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af','loudnorm=I=-17:TP=-2:LRA=11','-ar','44100','-ac','1' if last else '2','-b:a','64k' if last else '80k','-map_metadata','-1',f'intro/song{i}.mp3'],check=True)
-s='Object.assign(EMBED,{'+','.join(f'{k}:"data:audio/mpeg;base64,{base64.b64encode(open(f"intro/song{i}.mp3","rb").read()).decode()}"' for i,k in ((1,'intro_1'),(2,'intro_2'),(3,'intro_3'),(4,'paint_song')))+'});'
+if len(sys.argv)==6:
+  for i,f in enumerate(sys.argv[1:],1): subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-af','loudnorm=I=-17:TP=-2:LRA=11','-ar','44100','-ac','1','-b:a','64k','-map_metadata','-1',f'intro/song{i}.mp3'],check=True)
+s='Object.assign(EMBED,{'+','.join(f'{k}:"data:audio/mpeg;base64,{base64.b64encode(open(f"intro/{i}.mp3","rb").read()).decode()}"' for i,k in [(f'song{n}',f'intro_{n}') for n in range(1,6)]+[('paint','paint_song')])+'});'
 import os
 A={k:'data:image/webp;base64,'+base64.b64encode(open('intro/'+f,'rb').read()).decode() for k,f in (('intro_p','acilis-dik.webp'),('intro_l','acilis-yatay.webp')) if os.path.exists('intro/'+f)}
 import json
