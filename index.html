@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Little Learners — Classroom Play</title>
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Little Learners">
+<title>Ada's Play Garden</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Ada's Garden">
 
 <!--
   ============================================================
-  LITTLE LEARNERS  ·  classroom learning game (skeleton v2)
+  ADA'S PLAY GARDEN  ·  learning game (skeleton v2)
   ============================================================
   Single file. Phone / tablet / laptop / SMART Board. Offline.
 
@@ -613,7 +613,7 @@
 
   <section class="screen active" id="home">
     <div class="stage">
-      <h1 class="logo" aria-label="Little Learners"><i data-art="logo"></i></h1>
+      <h1 class="logo" aria-label="Ada's Play Garden"><i data-art="logo"></i></h1>
       <div class="hello">Hello! What shall we play?</div>
       <div class="menu three">
         <button class="tile letters"  onclick="go('letters')"><div class="big"><i data-art="ic_letters"></i></div><div class="lab">Letters</div></button>
@@ -967,7 +967,7 @@ const PARENT={ home:null, letters:'home', 'letters-learn':'letters', 'letters-hu
   numbers:'home', 'numbers-count':'numbers', 'numbers-hunt':'numbers', coloring:'home', 'coloring-draw':'coloring',
   feelings:'home', 'feelings-checkin':'feelings', 'feelings-match':'feelings',
   pop:'home', 'pop-balloon':'pop', 'pop-bird':'pop' };
-const TITLES={ home:'🌟 Little Learners', letters:'🔤 Letters', 'letters-learn':'🔤 Learn Letters',
+const TITLES={ home:"🌟 Ada's Play Garden", letters:'🔤 Letters', 'letters-learn':'🔤 Learn Letters',
   'letters-hunt':'🔎 Letter Hunt', numbers:'🔢 Numbers', 'numbers-count':'🔢 Count',
   'numbers-hunt':'🔎 Number Hunt', coloring:'🎨 Coloring', 'coloring-draw':'🎨 Coloring', feelings:'🙂 Feelings',
   'feelings-checkin':'🙂 How I Feel', 'feelings-match':'🔎 Feelings Match',
@@ -2790,7 +2790,7 @@ function muLowHigh(n,rnd){ rnd=rnd||Math.random; const out=[]; for(let i=0;i<n;i
 function muJudge(taps,beats,bpm,easy){ const goal=60000/bpm, gaps=taps.slice(1).map((t,i)=>t-taps[i]); if(gaps.length!==beats.length) return 'uneven'; const beat=(taps[taps.length-1]-taps[0])/beats.reduce((a,b)=>a+b,0), tol=(easy?.42:.3), tempo=(easy?.3:.21);
   const even=gaps.every((g,i)=>Math.abs(g-beats[i]*beat)<=tol*beats[i]*beat); if(beat<goal*(1-tempo)) return 'slower'; if(beat>goal*(1+tempo)) return 'faster'; return even?'ok':'uneven'; }
 const muStars=slips=>slips<=1?3:slips<=4?2:1;
-/* ---------- Music: a little piano school inside Little Learners ---------- */
+/* ---------- Music: a little piano school inside Ada's Play Garden ---------- */
 const MU=(()=>{
 const $=i=>document.getElementById(i), KEY='ll_music_v1', el=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.firstElementChild; };
 const D={lang:'tr',names:'abc',light:'auto',vol:80,rooms:{},best:{},know:{},played:0,sound:'piano',mine:[]};

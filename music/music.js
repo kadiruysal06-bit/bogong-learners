@@ -1,4 +1,4 @@
-/* ---------- Music: a little piano school inside Little Learners ---------- */
+/* ---------- Music: a little piano school inside Ada's Play Garden ---------- */
 const MU=(()=>{
 const $=i=>document.getElementById(i), KEY='ll_music_v1', el=h=>{ const d=document.createElement('div'); d.innerHTML=h; return d.firstElementChild; };
 const D={lang:'tr',names:'abc',light:'auto',vol:80,rooms:{},best:{},know:{},played:0,sound:'piano',mine:[]};
