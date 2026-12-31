@@ -18,6 +18,6 @@ once('<button class="tile reading"  onclick="go(\'reading\')">','<button class="
 once('<div class="rd-teacher" id="rdTeacher">','<div class="rd-teacher" id="ngFamily"><div class="rd-tpanel ng-fam" id="ngFam"></div></div>\n<div class="rd-teacher" id="rdTeacher">')
 once("  if(id==='reading'||id.startsWith('rd-')) rdEnter(id);","  if(id==='garden'||id.startsWith('ng-')) NG.enter(id);\n  if(id==='reading'||id.startsWith('rd-')) rdEnter(id);")
 once("Object.assign(PARENT,{reading:'home',","Object.assign(PARENT,{garden:'home','ng-play':'garden','ng-free':'garden',reading:'home',")
-once("Object.assign(TITLES,{reading:'📖 Reading',","Object.assign(TITLES,{garden:'🌻 Number Garden','ng-play':'🌻 Number Garden','ng-free':'🧮 Free Beads',reading:'📖 Reading',")
+once("Object.assign(TITLES,{reading:'📖 Story Garden',","Object.assign(TITLES,{garden:'🌻 Number Garden','ng-play':'🌻 Number Garden','ng-free':'🧮 Free Beads',reading:'📖 Story Garden',")
 once("'rd-hunt':'ic_ear',","garden:'mic_garden','ng-play':'mic_garden','ng-free':'mic_free','rd-hunt':'ic_ear',")
 open(P,'w',encoding='utf8').write(h);print('ok',round(len(h)/1048576,2),'MB')

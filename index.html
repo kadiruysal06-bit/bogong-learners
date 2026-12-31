@@ -619,9 +619,9 @@
         <button class="tile letters"  onclick="go('letters')"><div class="big"><i data-art="ic_letters"></i></div><div class="lab">Letters</div></button>
         <button class="tile numbers"  onclick="go('numbers')"><div class="big"><i data-art="ic_numbers"></i></div><div class="lab">Numbers</div></button>
         <button class="tile garden" onclick="go('garden')"><div class="big"><i data-art="mic_garden"></i></div><div class="lab">Number Garden</div></button>
-        <button class="tile reading"  onclick="go('reading')"><div class="big"><i data-art="ic_reading"></i></div><div class="lab">Reading</div></button>
-        <button class="tile music" onclick="go('music')"><div class="big"><i data-art="mu_piano"></i></div><div class="lab">Music</div></button>
-        <button class="tile coloring" onclick="go('coloring')"><div class="big"><i data-art="ic_coloring"></i></div><div class="lab">Coloring</div></button>
+        <button class="tile reading"  onclick="go('reading')"><div class="big"><i data-art="ic_reading"></i></div><div class="lab">Story Garden</div></button>
+        <button class="tile music" onclick="go('music')"><div class="big"><i data-art="mu_piano"></i></div><div class="lab">Music Garden</div></button>
+        <button class="tile coloring" onclick="go('coloring')"><div class="big"><i data-art="ic_coloring"></i></div><div class="lab">Art Garden</div></button>
         <button class="tile feelings" onclick="go('feelings')"><div class="big"><i data-art="ic_feelings"></i></div><div class="lab">Feelings</div></button>
         <button class="tile pop" onclick="go('pop')"><div class="big"><i data-art="balloon_red"></i></div><div class="lab">Balloon Pop</div></button>
       </div>
@@ -969,7 +969,7 @@ const PARENT={ home:null, letters:'home', 'letters-learn':'letters', 'letters-hu
   pop:'home', 'pop-balloon':'pop', 'pop-bird':'pop' };
 const TITLES={ home:"🌟 Ada's Play Garden", letters:'🔤 Letters', 'letters-learn':'🔤 Learn Letters',
   'letters-hunt':'🔎 Letter Hunt', numbers:'🔢 Numbers', 'numbers-count':'🔢 Count',
-  'numbers-hunt':'🔎 Number Hunt', coloring:'🎨 Coloring', 'coloring-draw':'🎨 Coloring', feelings:'🙂 Feelings',
+  'numbers-hunt':'🔎 Number Hunt', coloring:'🎨 Art Garden', 'coloring-draw':'🎨 Art Garden', feelings:'🙂 Feelings',
   'feelings-checkin':'🙂 How I Feel', 'feelings-match':'🔎 Feelings Match',
   pop:'🎈 Pop & Catch', 'pop-balloon':'🎈 Balloon Pop', 'pop-bird':'🐦 Bird Catch' };
 let current='home';
@@ -2271,10 +2271,10 @@ function rdBookPage(){
 const RD_Q={hunt:rdHuntQ,train:rdTrainQ,build:rdBuildQ,read:rdReadQ,clap:rdClapQ,tricky:rdTrickyQ};
 
 /* ---------- Reading: hub, screen changes ---------- */
-Object.assign(PARENT,{music:'home','mu-pick':'music','mu-play':'mu-pick'}); Object.assign(TITLES,{music:'🎵 Music','mu-pick':'🎵 Music','mu-play':'🎵 Music'});
+Object.assign(PARENT,{music:'home','mu-pick':'music','mu-play':'mu-pick'}); Object.assign(TITLES,{music:'🎵 Music Garden','mu-pick':'🎵 Music Garden','mu-play':'🎵 Music Garden'});
 Object.assign(PARENT,{magic:'coloring'}); Object.assign(TITLES,{magic:'🪞 Magic Mirror'});
 Object.assign(PARENT,{garden:'home','ng-play':'garden','ng-free':'garden',reading:'home','rd-hunt':'reading','rd-train':'reading','rd-build':'reading','rd-read':'reading','rd-clap':'reading','rd-tricky':'reading','rd-books':'reading','rd-book':'rd-books'});
-Object.assign(TITLES,{garden:'🌻 Number Garden','ng-play':'🌻 Number Garden','ng-free':'🧮 Free Beads',reading:'📖 Reading','rd-hunt':'👂 Sound Hunt','rd-train':'🚂 Sound Train','rd-build':'🧩 Word Builder','rd-read':'👀 Read It','rd-clap':'🥁 Clap It','rd-tricky':'❤️ Tricky Words','rd-books':'📚 Little Books','rd-book':'📚 Little Books'});
+Object.assign(TITLES,{garden:'🌻 Number Garden','ng-play':'🌻 Number Garden','ng-free':'🧮 Free Beads',reading:'📖 Story Garden','rd-hunt':'👂 Sound Hunt','rd-train':'🚂 Sound Train','rd-build':'🧩 Word Builder','rd-read':'👀 Read It','rd-clap':'🥁 Clap It','rd-tricky':'❤️ Tricky Words','rd-books':'📚 Little Books','rd-book':'📚 Little Books'});
 function rdBadge(){ const s=RD_STEPS[RD.step-1]; rd$('rdStepBadge').innerHTML='Step '+RD.step+(RD.step<=10?' · '+rdInk(s.label.replace(/ /g,'  ')):' · '+s.label); }
 function rdEnter(id){
   rdClearTimers();
