@@ -3268,5 +3268,25 @@
    512
   ],
   "status": "new"
+ },
+ "bird_gold": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/bird_gold.webp",
+  "what": "golden bird (the blue bird, recoloured)",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "bird_crow": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/bird_crow.webp",
+  "what": "cheeky crow (the blue bird, recoloured)",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
  }
 }

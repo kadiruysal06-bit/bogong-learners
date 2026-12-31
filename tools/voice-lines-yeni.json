@@ -1,0 +1,51 @@
+{
+ "voice": "en-au-tutor-3",
+ "groups": [
+  {
+   "name": "Kuşlar: cümleler",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "say_bluebirds",
+     "Catch the blue birds!"
+    ],
+    [
+     "say_crow",
+     "Oh no! The crow took one!"
+    ],
+    [
+     "say_butterfly",
+     "Hee hee! That tickles!"
+    ],
+    [
+     "say_bee",
+     "Buzz! Watch out for the bee!"
+    ],
+    [
+     "say_gold",
+     "A golden bird! Quick!"
+    ],
+    [
+     "say_present",
+     "You got a present! Touch it!"
+    ],
+    [
+     "say_newfriend",
+     "Look what you got!"
+    ]
+   ]
+  },
+  {
+   "name": "Duygu: happy",
+   "size": 7,
+   "style": "warm, calm and very clear, like a teacher saying one word to a young child, gentle pace, falling tone. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "feeling_happy",
+     "Happy"
+    ]
+   ]
+  }
+ ]
+}

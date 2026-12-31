@@ -1,0 +1,6 @@
+// Bird Catch rules. Run: node --test tests/birds.test.mjs
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import vm from 'node:vm';
+const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(new URL('../birds/birds-pure.js', import.meta.url), 'utf8') + ';this.L=bcLevel;this.T=bcTouch;this.P=bcPrize', c);
+test('levels grow gently and always leave enough birds', () => { for (let n = 0; n < 40; n++) { const a = c.L(n), b = c.L(n + 1); assert.ok(a.bird >= 4 && a.need <= 8 && b.need >= a.need && b.speed >= a.speed && a.speed < 1.5); } assert.equal(c.L(0).crow + c.L(0).bee, 0); assert.ok(c.L(1).crow && c.L(3).bee); });
+test('touches: birds fill, gold gives three, the crow takes one but never below zero', () => { assert.equal(c.T('bird', 4, 5), 5); assert.equal(c.T('gold', 3, 5), 5); assert.equal(c.T('gold', 0, 5), 3); assert.equal(c.T('crow', 0, 5), 0); assert.equal(c.T('crow', 3, 5), 2); assert.equal(c.T('butterfly', 3, 5), 3); assert.equal(c.T('bee', 3, 5), 3); });
+test('every present is a new friend until all are found', () => { const all = [...'abcdefgh'], have = []; let last; for (const _ of all) { const w = c.P(all, have, last); assert.ok(!have.includes(w)); have.push(w); last = w; } for (let i = 0; i < 50; i++) { const w = c.P(all, have, last); assert.notEqual(w, last); last = w; } });
