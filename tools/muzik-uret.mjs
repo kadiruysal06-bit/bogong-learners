@@ -7,14 +7,15 @@ const say = (...a) => console.log(...a), sleep = ms => new Promise(r => setTimeo
 function findKey() { if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim(); const dirs = [ROOT];
   for (const up of ['..', '../..']) { const b = path.resolve(ROOT, up); let n = []; try { n = fs.readdirSync(b); } catch {} for (const d of n.filter(x => /^Little-Learners-/.test(x))) dirs.push(path.join(b, d), path.join(b, d, 'Little-Learners-Sesler')); }
   for (const d of dirs) try { const m = fs.readFileSync(path.join(d, '.env'), 'utf8').match(/^\s*GEMINI_API_KEY\s*=\s*["']?([^"'\s]+)/m); if (m) return m[1]; } catch {} return ''; }
-// Each song is made twice, because the name can be sung two ways: "Ah-da" (Turkish) and "Ay-da" (English).
+// "Ahda" in the words came out as a long "aah", so the name is now written plainly and the short Turkish vowels are described. Two tries for each style.
 const words = n => `Lyrics:\n[Verse]\nOpen the gate and come on in,\n${n}'s Play Garden, let's begin!\nA, B, C and one, two, three,\nSing and clap along with me!\n[Chorus]\nLa la la, hooray, hooray!\n${n}'s Play Garden, time to play!`;
 const BASE = 'A 30-second opening song for a learning game for five-year-old children, set in a sunny garden. Original melody, major key, easy to sing, playful, clean and gentle mix, nothing loud or sudden. It starts at once with music and has a clear, happy ending. ';
 const STYLES = [
   ['1-cocuk-korosu', 'A small group of happy young children sing together, with clear words. Ukulele, glockenspiel, hand claps and light drums, 116 BPM. Joyful children giggling and laughing at the beginning and at the end.'],
   ['2-ogretmen-ve-cocuklar', 'A warm, friendly female singer leads and children answer her in chorus. Acoustic guitar, xylophone, tambourine and whistling, 108 BPM. Children laughing softly between the lines and cheering at the end.'],
   ['3-neseli-bando', 'A cheerful toy marching band: piccolo, tuba, toy piano, snare drum and glockenspiel, 122 BPM. Children sing the words and shout hooray, with giggles in the background.']];
-const NAMES = [['Ada', 'Ahda', 'The name "Ahda" is a girl\'s name with two syllables, sung "AH-dah": the first vowel is the "ah" in "father".'], ['Eyda', 'Ayda', 'The name "Ayda" is a girl\'s name with two syllables, sung "AY-duh": the first vowel is the "ay" in "day".']];
+const SAY = 'Very important: "Ada" is a Turkish girl\'s name. Sing it the Turkish way, exactly as in Spanish or Italian: two short, open, equal "a" vowels, like the two vowels of the Spanish word "casa", a quick and crisp "A-da". No "h" sound, no long "aah", and never the English "AY-duh". Sing the name on two short, equal notes.';
+const NAMES = [['kisa-1', 'Ada', SAY], ['kisa-2', 'Adá', SAY + ' In the lyrics it is written "Adá" only to show this pronunciation.']];
 const SONGS = STYLES.flatMap(([f, st]) => NAMES.map(([k, n, how]) => [`${f}-${k}`, `${BASE}${st} ${how}\n\n${words(n)}`]));
 const KEY = findKey(); if (!KEY) { say('Google anahtarı bulunamadı. Bu klasör "Little-Learners-Sesler" klasörünün yanında durmalı.'); process.exit(1); }
 async function make(text) { for (let n = 1; ; n++) { let r, t;
