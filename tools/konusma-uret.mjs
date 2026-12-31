@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Little Learners: makes the spoken lines in voice-lines.json with the same Gemini voice as the words.
+// Ada's Play Garden: makes the spoken lines in voice-lines.json with the same Gemini voice as the words.
 // node tools/konusma-uret.mjs      Finished clips are kept in konusma-work, so a second run only makes what is missing.
 // The key is read from .env (here, or in an older Little-Learners-Sesler folder) and is sent only to Google. It is never printed.
 import fs from 'node:fs'; import path from 'node:path'; import readline from 'node:readline/promises'; import { fileURLToPath } from 'node:url';
@@ -49,7 +49,7 @@ const DIG = Object.fromEntries(DATA.groups.flatMap(g => g.items).filter(([k]) =>
 function same(key, text, heard) { const h = norm(heard), t = norm(text); if (h === t) return true; if (DIG[h] === t) return true; if (key.startsWith('letter_')) return (LET[key.slice(7)] || '').split(' ').includes(h); return /^(say|mth|mus)_/.test(key) && h.length > 3 && (t.includes(h) || h.includes(t)) && Math.abs(h.length - t.length) < 4; }
 const file = k => path.join(WORK, k + '.json'), done = k => { try { return JSON.parse(fs.readFileSync(file(k), 'utf8')); } catch { return null; } };
 async function main() {
-  say('\nLittle Learners: konuşmalar\n');
+  say('\nAda\'s Play Garden: konuşmalar\n');
   if (!hasFfmpeg()) throw new Error('ffmpeg bulunamadı');
   if (!KEY) { if (!process.stdin.isTTY) throw new Error('Kayıtlı anahtar bulunamadı'); const rl = readline.createInterface({ input: process.stdin, output: process.stdout }); KEY = (await rl.question('Google AI Studio anahtarını yapıştır ve Enter\'a bas: ')).trim(); rl.close(); fs.writeFileSync(path.join(ROOT, '.env'), `GEMINI_API_KEY=${KEY}\n`); } else say('Kayıtlı anahtar bulundu.');
   fs.mkdirSync(WORK, { recursive: true });

@@ -89,6 +89,169 @@
      "Happy"
     ]
    ]
+  },
+  {
+   "name": "Menü: adlar",
+   "size": 5,
+   "style": "cheerful Australian kindergarten teacher saying the name of a game to a young child, very clear, bright and smiling. Each one is its own separate short name, with a clear pause between them",
+   "items": [
+    [
+     "say_nletters",
+     "Letters!"
+    ],
+    [
+     "say_nnumbers",
+     "Numbers!"
+    ],
+    [
+     "say_nnumbergarden",
+     "Number Garden!"
+    ],
+    [
+     "say_nstorygarden",
+     "Story Garden!"
+    ],
+    [
+     "say_nmusicgarden",
+     "Music Garden!"
+    ],
+    [
+     "say_nartgarden",
+     "Art Garden!"
+    ],
+    [
+     "say_nfeelings",
+     "Feelings!"
+    ],
+    [
+     "say_nballoonpop",
+     "Balloon Pop!"
+    ],
+    [
+     "say_nlearnletters",
+     "Learn Letters!"
+    ],
+    [
+     "say_nletterhunt",
+     "Letter Hunt!"
+    ],
+    [
+     "say_ncount",
+     "Count!"
+    ],
+    [
+     "say_nnumberhunt",
+     "Number Hunt!"
+    ],
+    [
+     "say_nblankpage",
+     "Blank Page!"
+    ],
+    [
+     "say_npictures",
+     "Pictures!"
+    ],
+    [
+     "say_nmagicmirror",
+     "Magic Mirror!"
+    ],
+    [
+     "say_nhowifeel",
+     "How I Feel!"
+    ],
+    [
+     "say_nfeelingsmatch",
+     "Feelings Match!"
+    ],
+    [
+     "say_nballoontrip",
+     "Balloon Trip!"
+    ],
+    [
+     "say_nbirdcatch",
+     "Bird Catch!"
+    ],
+    [
+     "say_nsoundhunt",
+     "Sound Hunt!"
+    ],
+    [
+     "say_nsoundtrain",
+     "Sound Train!"
+    ],
+    [
+     "say_nreadit",
+     "Read It!"
+    ],
+    [
+     "say_nwordbuilder",
+     "Word Builder!"
+    ],
+    [
+     "say_nclapit",
+     "Clap It!"
+    ],
+    [
+     "say_ntrickywords",
+     "Tricky Words!"
+    ],
+    [
+     "say_nlittlebooks",
+     "Little Books!"
+    ],
+    [
+     "say_nbasket",
+     "Basket!"
+    ],
+    [
+     "say_nbeads",
+     "Beads!"
+    ],
+    [
+     "say_nfroghop",
+     "Frog Hop!"
+    ],
+    [
+     "say_nbalance",
+     "Balance!"
+    ],
+    [
+     "say_nstories",
+     "Stories!"
+    ],
+    [
+     "say_nsharing",
+     "Sharing!"
+    ],
+    [
+     "say_nshop",
+     "Shop!"
+    ],
+    [
+     "say_nfreebeads",
+     "Free Beads!"
+    ],
+    [
+     "say_nlearnnotes",
+     "Learn Notes!"
+    ],
+    [
+     "say_nlistenfind",
+     "Listen and Find!"
+    ],
+    [
+     "say_nsongs",
+     "Songs!"
+    ],
+    [
+     "say_ndrumbeat",
+     "Drum Beat!"
+    ],
+    [
+     "say_nfreepiano",
+     "Free Piano!"
+    ]
+   ]
   }
  ]
 }

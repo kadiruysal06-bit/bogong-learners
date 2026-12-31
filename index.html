@@ -2032,6 +2032,10 @@ function rdHush(){ RD.sayTok=(RD.sayTok||0)+1; RD.talkNo=(RD.talkNo||0)+1; rdSto
 /* Effects play next to a voice and never stop it. */
 async function rdFx(key,vol){ if(!soundOn) return false; try{ const hit=await rdBuf(key), c=rdCtx(); if(!hit) return false; const n=c.createBufferSource(); n.buffer=hit.buf; const g=c.createGain(); g.gain.value=vol||1; n.connect(g); g.connect(c.destination); n.start();
   await new Promise(r=>setTimeout(r,hit.buf.duration*1000)); return true; }catch(e){ return false; } }
+/* A tapped menu button says its own name ("Story Garden!"), so no reading is needed. What the new page says waits for it. */
+let _name=null;
+document.addEventListener('click',async ev=>{ const b=ev.target.closest&&ev.target.closest('.tile,.mu-room,.ng-card,[data-say]'); if(!b||!soundOn) return; const l=b.dataset.say||(b.querySelector('.lab')||b.querySelector('span')||b.querySelector('b')||b).textContent, k='say_n'+l.toLowerCase().replace(/[^a-z0-9]/g,''); if(!EMBED[k]) return;
+  const me=_name={}; RD.nameEnd=performance.now()+1200; const hit=await rdBuf(k).catch(()=>null), c=rdCtx(); if(_name!==me) return; if(!hit||!c){ RD.nameEnd=0; return; } const n=c.createBufferSource(); n.buffer=hit.buf; n.connect(c.destination); n.start(); me.stop=()=>{ try{ n.stop(); }catch(e){} }; RD.nameEnd=performance.now()+hit.buf.duration*1000; },true);
 /* Say several recorded clips one after another. Anything else that speaks, or leaving the screen, ends it.
    Gives true only if everything was said. Clips that are missing are left out. */
 async function talk(keys,gap){
@@ -2050,7 +2054,8 @@ function wrongSound(miss){ rdHush(); const no=RD.talkNo; return Promise.race([pl
 async function rdClip(key,max,inTalk){
   if(!inTalk) RD.talkNo=(RD.talkNo||0)+1;
   const src=EMBED[key]; if(!src||!soundOn) return false; const c=rdCtx(); if(!c) return false;
-  const gen=RD.gen, hit=await rdBuf(key); if(!hit) return false; if(gen!==RD.gen) return true;
+  const gen=RD.gen, no=RD.talkNo, hit=await rdBuf(key); if(!hit) return false; if(gen!==RD.gen) return true;
+  while((RD.nameEnd||0)>performance.now()){ await new Promise(r=>setTimeout(r,RD.nameEnd-performance.now()+60)); if(gen!==RD.gen||no!==RD.talkNo||!soundOn) return true; }   /* the name of the tapped button comes first */
   const n=c.createBufferSource(); n.buffer=hit.buf; const len=Math.min(hit.buf.duration,max||99), g=c.createGain(); n.connect(g); g.connect(c.destination);
   rdStopClips(); try{ if('speechSynthesis' in window&&speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){}
   if(len<hit.buf.duration){ const t=c.currentTime; g.gain.setValueAtTime(1,t+len-.06); g.gain.linearRampToValueAtTime(0,t+len); }
