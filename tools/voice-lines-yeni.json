@@ -250,6 +250,21 @@
     [
      "say_nfreepiano",
      "Free Piano!"
+    ],
+    [
+     "say_nwriteabc",
+     "Write A, B, C!"
+    ]
+   ]
+  },
+  {
+   "name": "Yazma: cümle",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "say_trace",
+     "Start at the green dot, and follow the line!"
     ]
    ]
   }
