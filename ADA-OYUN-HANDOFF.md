@@ -8,7 +8,7 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 ## 1. Kısaca
 - 4-6 yaş için İngilizce öğrenme oyunu. Eski adı Little Learners, yeni adı **Ada's Play Garden** (kısayol adı: Ada's Garden).
 - Canlı: https://bogong-learners.vercel.app. Vercel projesi `bogong-learners`; `main` dalına giden her şey kendiliğinden yayına çıkar.
-- Oyunun tamamı tek dosya: `index.html` (15,55 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
+- Oyunun tamamı tek dosya: `index.html` (15,7 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
 - Denendiği cihazlar: iPad ve Lenovo Android tablet.
 - **Durum:** 31 Aralık 2026 sürümü yayında (`art` ve `main` aynı). `song-cards` dalında şarkı kartları ve dört düzeltme hazır, inceleme ve yayın onayı bekliyor (bölüm 10).
 
@@ -105,6 +105,8 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 3. Letter Hunt'ta resmin altındaki kelime soru açıkken görünmez, doğru cevaptan sonra belirir; yerleşim kaymaz.
 4. Ana sayfa düğmesi "Pop & Catch" oldu, sayfa adıyla aynı.
 
-**Kayıt bekleyenler (Kadir laptopta kaydedecek):** `mus_s1`-`mus_s12` (şarkı adları), `word_apple`, `say_npopcatch` ("Pop and Catch!"). Hepsi `tools/voice-lines-yeni.json` içinde. Kaydedilene kadar şarkı kartında ad atlanır ve doğrudan melodi çalar; A harfinde yalnız harf adı duyulur; Pop & Catch düğmesi sessizdir.
+**Sesler:** 14 yeni kayıt (`mus_s1`-`mus_s12`, `word_apple`, `say_npopcatch`) laptopta `Adas-Play-Garden-Konusma-2` ile üretildi ve oyuna eklendi. Eksik ses yok.
+
+**Son kontrolde eklenenler:** dik ekranda şarkı resimleri büyütüldü; Letter Hunt'ta doğru cevaptan sonraki bekleme 2,2 sn oldu (her beşincide 3 sn), çünkü alkışlayan Ada kelimenin üstünü örtüyordu.
 
 **Değişen test:** okuma testlerindeki "kelimeler cihaz sesine düşebilir" testi artık "hiçbir şey cihaz sesine düşmez" diye bakıyor. Yeni testler: `tests/songcards.test.mjs` (7 test).
