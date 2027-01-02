@@ -8,9 +8,10 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 ## 1. Kısaca
 - 4-6 yaş için İngilizce öğrenme oyunu. Eski adı Little Learners, yeni adı **Ada's Play Garden** (kısayol adı: Ada's Garden).
 - Canlı: https://bogong-learners.vercel.app. Vercel projesi `bogong-learners`; `main` dalına giden her şey kendiliğinden yayına çıkar.
-- Oyunun tamamı tek dosya: `index.html` (15,7 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
+- Oyunun tamamı tek dosya: `index.html` (15,72 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
 - Denendiği cihazlar: iPad ve Lenovo Android tablet.
-- **Durum:** 3 Ocak 2027 sürümü yayında: şarkı kartları, yeni Count, kamera motoru `camera/` içinde, dört düzeltme. `art` ve `main` aynı. Yarım iş yok.
+- **Durum:** 3 Ocak 2027 sürümü yayında: şarkı kartları, yeni Count, kamera motoru `camera/` içinde, dört düzeltme. `art` ve `main` aynı.
+- `ball-run` dalında yeni oyun **Roll & Grow** hazır (bölüm 11), inceleme ve yayın onayı bekliyor; 6 sesi kaydedilmedi.
 
 ## 2. Çalışma kuralları
 1. **Yayından önce mutlaka sorulur.** Her onay yalnız o yayın içindir. Onay gelmeden `main` dalına oyun değişikliği gitmez.
@@ -35,6 +36,7 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 | Feelings | How I Feel; Feelings Match (ses sorar, üç karakterden biri seçilir) | `index.html` |
 | Balloon Trip | Ada bahçeden Ay'a uçar, 6 durak, 6 görev, karga balon çalar | `balloons/` |
 | Bird Catch | sepet doldurma, hediye, 26 arkadaşlık albüm; karga, arı, kelebek, altın kuş | `birds/` |
+| Roll & Grow (Pop & Catch içinde) | top koşusu: aynı sayıya çarp, top bir büyüsün; 5 bölüm (3, 4, 5, 7, 10) | `roll/` (ball-run dalı) |
 
 Menü düğmeleri adını sesle söyler. Balon ve kuş oyunları kamerayla ya da dokunarak oynanır.
 Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`, `ll_music_v1`, `ll_intro_song`, `ll_count_v1`, `ll_paint_music` ve diğerleri. **Bu adlar değişirse çocuğun ilerlemesi silinir.**
@@ -45,7 +47,7 @@ Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`
 - `art/embed.py` içinde `ALIAS`: aynı kütüphane resmini ikinci bir adla, başka boyutta gömer (şimdilik `let_apple` = `n_apple`, 380 px). `embed.py` `apple-touch-icon.png` dosyasını da yeniden yazar; içerik değişmediyse o dosya commit'e girmez.
 - Resim kütüphanesi ve GPT promptları: `art/sets.py`, `art/books.py`, `art/maths.py`, `art/music.py`, `art/library/`. Ayrıntı: `art/README.md`.
 - Logo ve ad değişikliği: `art/yeni-ad/` (`logo-adali.png` tanıtım için, `logo-adasiz.png` oyunun içinde, `yerlestir.py` yerleştirir).
-- Test: `node --test tests/*.mjs` (68 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
+- Test: `node --test tests/*.mjs` (81 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
 
 ## 5. Yayına alma
 Onaydan sonra:
@@ -118,3 +120,15 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 **Kamera motoru (`camera/`):** MediaPipe el tanıma artık sitenin kendi klasöründen yükleniyor, başka siteye istek gitmiyor. Klasöre ulaşılamazsa (tek dosyalık deneme) ya da cihaz çok eskiyse aynı sürüm internetten alınır, o da olmazsa hareket algılama çalışır. `camera` klasörü `.vercelignore` dosyasına **yazılmaz**. Denerken üstüne çizgi çizilmiş el fotoğrafı kullanma, model bulamaz.
 
 **Değişen test:** okuma testlerindeki "kelimeler cihaz sesine düşebilir" testi artık "hiçbir şey cihaz sesine düşmez" diye bakıyor. Yeni testler: `tests/songcards.test.mjs` (7 test).
+
+## 11. ball-run dalı: Roll & Grow (3 Ocak 2027, inceleme bekliyor)
+- Ada'nın istediği top koşusu oyununun kendi hâli. Başka bir oyunun adı, resmi, simgesi ya da düzeni yok; yalnız "koşarken aynı topu topla, büyüt" fikri.
+- Yeri: Pop & Catch sayfasında, iki oyunun altında geniş düğme. Geri düğmesi Pop & Catch'e döner. Ana sayfa taşmasın diye oraya konmadı; istenirse ana sayfaya alınabilir.
+- Oynanış: top yolda kendi kendine yuvarlanır, parmakla sağa sola kaydırılır (klavyede oklar). Aynı sayılı topa çarpınca birleşir, bir büyür, rengi değişir, öğretmen sayıyı söyler (`number_N`, zaten kayıtlı). Başka sayı kenara itilir, ceza yok. Taş bir sayı geri götürür, 1'in altına inmez. Kaçırılan sayı sonraki sıralarda yine gelir; bölüm kaybedilmez.
+- Sayı ve renk: 1 turuncu, 2 yeşil, 3 mavi, 4 mor, 5 pembe, 6 sarı, 7 kırmızı, 8 turkuaz, 9 kahverengi, 10 altın (gökkuşağı halkalı). Topun üstünde sayı ve on çerçevesi gibi noktalar (üstte beş, altta kalanı).
+- Bölümler: hedef 3, 4, 5, 7, 10. İlk iki bölümde gereken top parlayan halkayla gösterilir, ilk bölümde taş yok. Taş hiçbir zaman gereken topun hemen önüne konmaz. Beşinci bölümden sonra tur başa döner, biraz hızlanır. Kayıt: `ll_roll_v1` (`{lv, round}`).
+- Bitiş: çiçekli gökkuşağı kemeri, konfeti, büyük top ve Ada'nın sevinen resmi, yeşil oynat düğmesi sonraki bölümü açar.
+- Her şey kodla çiziliyor (canvas), yeni resim ya da kütüphane yok; dosyaya yaklaşık 27 KB ekledi.
+- Dosyalar: `roll/roll-pure.js` (kurallar), `roll/roll.js` (ekran), `roll/roll.html`, `roll/roll.css`; derleme `python3 tools/build-roll.py`; test `tests/roll.test.mjs` (13 test, sahte sayfada oyunu baştan sona oynatır).
+- Kayıt bekleyen 6 cümle: `say_nrollgrow`, `say_roll`, `say_rollto`, `say_rollsame`, `say_rolloops`, `say_rollwin` (`tools/voice-lines-yeni.json` sonunda, `SES-EKSIK.md`'de). Kaydedilene kadar sessiz geçer.
+- Cihazda bakılacak: parmakla kaydırma hızı, topların büyüklüğü telefonda, bölümlerin hızı 5 yaş için.

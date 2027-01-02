@@ -337,6 +337,44 @@
      "apple"
     ]
    ]
+  },
+  {
+   "name": "Roll & Grow: cümleler",
+   "size": 5,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "say_roll",
+     "Slide your finger, and roll into the same number!"
+    ],
+    [
+     "say_rollto",
+     "Can you make your ball grow to..."
+    ],
+    [
+     "say_rollsame",
+     "Look for the same colour!"
+    ],
+    [
+     "say_rolloops",
+     "Oops! Roll around the rocks!"
+    ],
+    [
+     "say_rollwin",
+     "Hooray! Look how big your ball is!"
+    ]
+   ]
+  },
+  {
+   "name": "Menü: Roll & Grow",
+   "size": 5,
+   "style": "cheerful Australian kindergarten teacher saying the name of a game to a young child, very clear, bright and smiling. Each one is its own separate short name, with a clear pause between them",
+   "items": [
+    [
+     "say_nrollgrow",
+     "Roll and Grow!"
+    ]
+   ]
   }
  ]
 }
