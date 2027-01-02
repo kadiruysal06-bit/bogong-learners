@@ -168,16 +168,6 @@
   .tab.on{ background:var(--numbers); color:#fff; }
   .grid{ display:grid; gap:clamp(6px,1.4vmin,14px); width:min(96vw,1000px); overflow:auto;
     padding:clamp(6px,1.4vmin,14px); align-content:start; justify-items:center; }
-  .grid.count20{ grid-template-columns:repeat(5,1fr); }
-  .grid.count100{ grid-template-columns:repeat(10,1fr); }
-  .ncell{ width:100%; aspect-ratio:1/1; border-radius:clamp(10px,2vmin,20px); display:grid; place-items:center;
-    font-weight:800; color:#fff; box-shadow:var(--shadow); font-size:clamp(16px,3.4vmin,30px); }
-  .grid.count100 .ncell{ font-size:clamp(11px,2vmin,20px); border-radius:clamp(6px,1.4vmin,14px); }
-  .ncell:active{ transform:scale(.94); }
-  .count-pop{ position:absolute; inset:0; background:rgba(255,255,255,.96); display:none;
-    flex-direction:column; align-items:center; justify-content:center; gap:clamp(6px,2vmin,20px); z-index:5; }
-  .count-pop.show{ display:flex; }
-  .count-pop .num{ font-size:clamp(70px,22vmin,220px); font-weight:800; color:var(--numbers); line-height:.9; }
   .dots{ display:flex; flex-wrap:wrap; gap:clamp(4px,1.2vmin,12px); justify-content:center; max-width:80vw; }
   .dot{ font-size:clamp(24px,5vmin,48px); }
 
@@ -559,6 +549,27 @@
   @media (max-aspect-ratio:1/1){ .stage.wr{ grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr); } .wr-side{ flex-direction:row; } .wr-foot{ grid-column:1; } .wr-board{ height:auto; aspect-ratio:236/196; } }
   @keyframes wrdot{ 50%{ transform:scale(1.35); } } @keyframes wrlook{ 50%{ transform:scale(2.300); } } @keyframes wrneat{ 50%{ stroke-width:17; } } @keyframes wrwin{ 50%{ transform:translateY(-7px); } }
 /*WR-CSS-END*/
+/*CN-CSS*/
+  /* Count */
+  .stage.cn{ gap:clamp(6px,1.4vmin,14px); padding:clamp(4px,1vmin,10px) clamp(8px,1.6vmin,18px) clamp(8px,1.6vmin,18px); width:100%; height:100%; justify-content:flex-start; } .cn .tab{ display:flex; align-items:center; gap:.4em; padding:.25rem 1.1rem .25rem .6rem; } .cn .tab .ai{ height:clamp(30px,5.6vmin,50px); width:auto; }
+  .cn-box{ flex:1; min-height:0; width:100%; display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); place-items:center; container-type:size; }
+  .cn-grid{ width:100%; height:100%; max-width:1300px; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(4,minmax(0,1fr)); gap:clamp(6px,1.4vmin,14px); }
+  .cn-t{ position:relative; min-width:0; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:6%; padding:4%; border-radius:clamp(12px,2.4vmin,26px); background:var(--c); color:#fff; box-shadow:0 .3rem 0 rgba(0,0,0,.14); } .cn-t b{ font-size:clamp(26px,8vmin,74px); line-height:1; } .cn-t .ai{ width:50%; height:88%; object-fit:contain; filter:brightness(0) invert(1); opacity:.45; } .cn-t.won .ai{ filter:none; opacity:1; } .cn-t .st{ position:absolute; z-index:2; top:5%; right:4%; width:clamp(16px,3.4vmin,32px); } .cn-t:active{ transform:scale(.95); }
+  .cn-pic{ position:relative; width:min(100cqw,150cqh); aspect-ratio:3/2; background:#fff center/cover; border-radius:clamp(10px,2vmin,20px); overflow:hidden; box-shadow:var(--shadow); display:grid; grid-template:repeat(10,1fr)/repeat(10,1fr); } .cn-pic [data-n]{ position:relative; min-width:0; min-height:0; padding:0; background:none; border-radius:0; }
+  .cn-pic span{ position:absolute; inset:0; display:grid; place-items:center; background:var(--c); color:#fff; font-weight:800; font-size:clamp(13px,3.4vmin,32px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.45); transition:transform .45s cubic-bezier(.5,-.4,.7,1),opacity .45s; } .cn-pic .open span{ transform:scale(0) rotate(90deg); opacity:0; } .cn-pic .up span{ z-index:2; border-radius:22%; box-shadow:0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.4); animation:cnup .9s ease-in-out infinite alternate; } .cn-pic .up{ z-index:3; } @keyframes cnup{ to{ transform:scale(1.16); } }
+  .cn-pic .hey{ animation:cnhey .5s; } .cn-pic .row{ animation:cnhey .5s var(--d); } @keyframes cnhey{ 50%{ background:rgba(255,255,255,.75); } }
+  .cn-pic .cn-more{ display:none; position:absolute; right:3%; bottom:4%; width:clamp(64px,14vmin,120px); background:none; padding:0; z-index:4; animation:cnpop .4s; } .cn-pic .cn-more .ai{ width:100%; height:auto; } .cn-pic.full .cn-more{ display:block; }
+  .cn-play{ width:100%; height:100%; min-height:0; display:grid; grid-template:minmax(0,1fr) auto/minmax(0,26%) minmax(0,1fr); gap:clamp(4px,1.2vmin,12px); padding:0 clamp(8px,1.8vmin,20px) clamp(8px,1.8vmin,18px); } .cn-side{ grid-row:1/3; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; }
+  .cn-num{ position:relative; display:grid; place-items:center; } .cn-num b{ font-size:clamp(90px,34vmin,330px); line-height:.9; text-shadow:0.035em 0.000em 0 #fff,0.032em 0.013em 0 #fff,0.025em 0.025em 0 #fff,0.013em 0.032em 0 #fff,0.000em 0.035em 0 #fff,-0.013em 0.032em 0 #fff,-0.025em 0.025em 0 #fff,-0.032em 0.013em 0 #fff,-0.035em 0.000em 0 #fff,-0.032em -0.013em 0 #fff,-0.025em -0.025em 0 #fff,-0.013em -0.032em 0 #fff,-0.000em -0.035em 0 #fff,0.013em -0.032em 0 #fff,0.025em -0.025em 0 #fff,0.032em -0.013em 0 #fff,0 .07em .08em rgba(0,0,0,.25); } .done .cn-num b{ animation:cnbig .7s; } @keyframes cnbig{ 40%{ transform:scale(1.25) rotate(-5deg); } 70%{ transform:scale(.95) rotate(3deg); } } .cn-girl{ min-height:0; height:38vmin; } .cn-girl .girl{ height:100%; width:auto; max-width:100%; object-fit:contain; }
+  .cn-field{ min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; touch-action:manipulation; cursor:pointer; } .cn-row{ display:flex; } .cn-row.gap{ margin-top:18px; }
+  .cn-spot{ position:relative; width:var(--s); height:var(--s); display:grid; place-items:center; } .cn-spot::before{ content:''; position:absolute; left:12%; right:12%; bottom:5%; height:24%; border-radius:50%; background:rgba(255,255,255,.6); box-shadow:inset 0 0 0 3px rgba(255,255,255,.85); } .cn-spot .pet{ position:relative; width:82%; height:82%; object-fit:contain; pointer-events:none; } .cn-spot em{ position:absolute; right:5%; top:3%; min-width:1.5em; padding:.12em .3em; border-radius:99px; color:#fff; font-style:normal; font-weight:800; text-align:center; font-size:clamp(13px,calc(var(--s)*.17),30px); box-shadow:0 0 0 2px #fff; pointer-events:none; }
+  .cn-hand{ position:absolute; z-index:3; width:54%; max-width:90px; left:36%; top:44%; pointer-events:none; animation:cnhand .7s ease-in-out infinite alternate; } @keyframes cnhand{ to{ transform:translateY(-16%) scale(.92); } }
+  .pet.in{ animation:cnin .55s cubic-bezier(.3,1.5,.5,1); } @keyframes cnin{ from{ transform:translateY(-130%) scale(.5); } 65%{ transform:translateY(0) scale(1.1,.86); } } .pet.hop{ animation:cnhop .5s; } .pet.dance{ animation:cnhop .6s var(--d) 3; } @keyframes cnhop{ 40%{ transform:translateY(-24%) rotate(-7deg); } 75%{ transform:translateY(0) scale(1.08,.9); } }
+  .cn-btns{ display:flex; align-items:center; justify-content:center; gap:clamp(14px,3vmin,32px); visibility:hidden; } .done .cn-btns{ visibility:visible; animation:cnpop .4s .5s both; } .cn-btns button{ background:none; padding:0; width:clamp(50px,10vmin,90px); } .cn-btns button.big{ width:clamp(62px,13vmin,120px); } .cn-btns .ai{ width:100%; height:auto; display:block; } @keyframes cnpop{ from{ transform:scale(.3); opacity:0; } }
+  .cn-burst{ position:absolute; left:50%; top:50%; width:clamp(22px,5vmin,46px); margin:-3% 0 0 -3%; pointer-events:none; z-index:5; animation:cnburst 1s ease-out both; } .cn-burst .ai{ width:100%; height:auto; } @keyframes cnburst{ from{ transform:scale(.3); } to{ transform:translate(var(--x),var(--y)) scale(1) rotate(160deg); opacity:0; } }
+  @media (max-aspect-ratio:1/1){ .cn-grid{ grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(5,minmax(0,1fr)); } .cn-t{ flex-direction:column; gap:3%; } .cn-t .ai{ width:86%; height:54%; } .cn-t b{ font-size:clamp(26px,9vmin,70px); } .cn-pic{ width:min(100cqw,86cqh); aspect-ratio:6/7; } .cn-play{ grid-template:auto minmax(0,1fr) auto/minmax(0,1fr); } .cn-side{ grid-row:auto; flex-direction:row; justify-content:center; gap:8vw; } .cn-num b{ font-size:clamp(90px,30vmin,260px); } .cn-girl{ height:30vmin; } }
+  @media (prefers-reduced-motion:reduce){ .cn-play *,.cn-pic *{ animation-duration:.01s !important; animation-iteration-count:1 !important; } }
+/*CN-CSS-END*/
   .rd-shelf{ min-height:0; overflow-y:auto; touch-action:pan-y; -webkit-overflow-scrolling:touch; padding:6px; display:flex; gap:clamp(14px,3vmin,40px); flex-wrap:wrap; justify-content:center; }
   .rd-shelfbox{ position:relative; min-height:0; width:100%; display:flex; justify-content:center; }
   .rd-shelfbox .rd-shelf{ width:100%; }
@@ -619,7 +630,7 @@
     body::before,body[data-bg=read]::before{ background-size:100% auto; --h:68.7vw; -webkit-mask-image:linear-gradient(to top,#000 calc(var(--h)*.6),transparent calc(var(--h)*.99)); mask-image:linear-gradient(to top,#000 calc(var(--h)*.6),transparent calc(var(--h)*.99)); }
     body[data-bg=read]::before{ --h:79vw; } }
   @media (min-aspect-ratio:1/1){ .hello{ display:none; } #home .tile{ min-height:22vh; } .logo .ai{ height:clamp(60px,17vmin,170px); } .mascot-home{ width:clamp(64px,13vmin,170px); margin-top:4px; }
-    .feelgrid{ grid-template-columns:repeat(5,1fr); width:min(96vw,125vh); } .feel{ padding:clamp(4px,1vmin,12px); } @media (max-height:520px){ .feelgrid{ grid-template-columns:repeat(8,1fr); width:96vw; } .feel .name{ font-size:11px; } } .grid.count20{ grid-template-columns:repeat(10,1fr); } }
+    .feelgrid{ grid-template-columns:repeat(5,1fr); width:min(96vw,125vh); } .feel{ padding:clamp(4px,1vmin,12px); } @media (max-height:520px){ .feelgrid{ grid-template-columns:repeat(8,1fr); width:96vw; } .feel .name{ font-size:11px; } } }
   @media (max-width:520px){ .bar .title{ font-size:16px; white-space:nowrap; } }
   .card{ padding-block:clamp(14px,2.6vmin,30px); }
   .logo{ margin:0; line-height:0; } .logo .ai{ width:auto; height:clamp(76px,19vmin,190px); max-width:92vw; }
@@ -738,21 +749,6 @@
     </div>
   </section>
 
-  <section class="screen" id="numbers-count">
-    <div class="stage">
-      <div class="tabs">
-        <button class="tab on" id="tab20"  onclick="numTab(20)">1 – 20</button>
-        <button class="tab"    id="tab100" onclick="numTab(100)">Count to 100</button>
-      </div>
-      <div class="grid count20" id="numGrid"></div>
-      <div class="count-pop" id="countPop" onclick="hideCount()">
-        <div class="num" id="countNum">1</div>
-        <div class="dots" id="countDots"></div>
-        <div class="pill">tap to close</div>
-      </div>
-    </div>
-  </section>
-
   <section class="screen" id="numbers-hunt">
     <div class="score" id="nhScore"><i data-art="n_star"></i> 0</div>
     <div class="stage">
@@ -816,6 +812,18 @@
     <div class="wr-foot"><button class="wr-b" id="wrPrev" aria-label="Before">‹</button><div class="wr-strip" id="wrStrip"></div><button class="wr-b" id="wrNext" aria-label="Next">›</button></div>
   </div></section>
 <!--WR-HTML-END-->
+<!--CN-HTML-->
+  <!-- COUNT -->
+  <section class="screen" id="numbers-count"><div class="stage cn">
+    <div class="tabs"><button class="tab" id="cnT20" aria-label="1 to 20"><i data-art="let_penguin"></i> 1 – 20</button><button class="tab" id="cnT100" aria-label="Count to 100"><i data-art="ic_picture"></i> 1 – 100</button></div>
+    <div class="cn-box" id="cnBox"></div>
+  </div></section>
+  <section class="screen" id="numbers-play"><div class="cn-play" id="cnPlay">
+    <div class="cn-side"><div class="cn-num" id="cnNum"></div><div class="cn-girl" id="cnGirl"></div></div>
+    <div class="cn-field" id="cnField"></div>
+    <div class="cn-btns" id="cnBtns"><button id="cnAgain" aria-label="Again"><i data-art="ui_again"></i></button><button class="big" id="cnNext" aria-label="Next number"><i data-art="ui_play"></i></button></div>
+  </div></section>
+<!--CN-HTML-END-->
   <section class="screen" id="coloring-draw">
     <div class="stage">
       <div class="canvas-wrap"><canvas id="paintCanvas"></canvas></div>
@@ -1081,6 +1089,7 @@ function go(id){ document.getElementById('reaction').classList.remove('show'); /
   if(id==='pop-bird') startBird();
   INTRO.leave(id);
   WR.enter(id);
+  CN.enter(id);
   INTRO.leave(id);
   MU.enter(id);
   MM.enter(id);
@@ -1121,17 +1130,6 @@ function newLetterHunt(){
 }
 
 const NUM_COLORS=['#ef6350','#f6a723','#ffd23f','#16a394','#4bb3fd','#8b5cf6','#ec6ea3'];
-function buildNumbers(max){ const g=document.getElementById('numGrid'); g.className='grid '+(max===20?'count20':'count100'); g.innerHTML='';
-  for(let n=1;n<=max;n++){ const b=document.createElement('button'); b.className='ncell'; b.textContent=n;
-    b.style.background=NUM_COLORS[(n-1)%NUM_COLORS.length]; b.onclick=()=>showCount(n); g.appendChild(b); } }
-function numTab(max){ document.getElementById('tab20').classList.toggle('on',max===20);
-  document.getElementById('tab100').classList.toggle('on',max===100); buildNumbers(max); }
-function showCount(n){ playSound('number_'+n,String(n)); document.getElementById('countNum').textContent=n;
-  const dots=document.getElementById('countDots'); dots.innerHTML=''; const show=(n<=20)?n:0;
-  for(let i=0;i<show;i++){ const d=document.createElement('span'); d.className='dot'; d.innerHTML=artImg('n_star'); dots.appendChild(d); }
-  document.getElementById('countPop').classList.add('show'); }
-function hideCount(){ document.getElementById('countPop').classList.remove('show'); }
-
 let nhScore=0, nhAnswer=0, nhCounted=0, nhLast=0;
 function newNumberHunt(){
   do{ nhAnswer=Math.floor(Math.random()*8)+2; }while(nhAnswer===nhLast); nhLast=nhAnswer; nhCounted=0;
@@ -3217,6 +3215,48 @@ $('wrSay').onclick=say; $('wrShow').onclick=()=>show(true); $('wrAgain').onclick
 return { enter, get s(){ return { n, at, done, G, S, demo:!!demo }; } };
 })();
 /*WR-JS-END*/
+/*CN-JS*/
+/* Count: numbers 1-20 with animal friends, and 1-100 over a hidden picture. Pure parts, tested in tests/count.test.mjs */
+const CN_PETS=['let_elephant','pic_cat','let_bear','pic_duck','pic_frog','let_penguin','n_ladybird','pic_chick','let_koala','pic_pig','let_lion','n_butterfly','pic_dog','let_turtle','pic_crab','let_owl','n_bee','let_fox','pic_fish','let_snail'];
+const CN_PICS=['frog3','fish4','fox2','bug2','bus1','pip3','duck4','van3','gift3','king3','buzz4','frost2'];
+/* spots for n friends in rows of five; after ten a new group starts, so 13 looks like ten and three */
+function cnRows(n){ const out=[]; for(let a=0;a<n;a+=5) out.push(Math.min(5,n-a)); return out; }
+function cnLoad(t){ let o={}; try{ o=JSON.parse(t)||{}; }catch(e){} const ok=(a,m)=>[...new Set(Array.isArray(a)?a:[])].filter(n=>Number.isInteger(n)&&n>=1&&n<=m); return {won:ok(o.won,20),open:ok(o.open,100),pic:Number.isInteger(o.pic)&&o.pic>=0?o.pic%CN_PICS.length:0}; }
+const cnNextUp=open=>{ for(let n=1;n<=100;n++) if(!open.includes(n)) return n; return 0; };
+const CN=(()=>{
+const $=i=>document.getElementById(i), KEY='ll_count_v1', COL=['#ef6350','#f08a24','#d99a06','#16a394','#2f8fd8','#8b5cf6','#dd4f90'], ROW=['#ef6350','#f08a24','#e0a90c','#5faa3c','#16a394','#2f9fd8','#4a74e0','#8b5cf6','#c556ae','#ec5f8f'];
+let S=cnLoad(null); try{ S=cnLoad(localStorage.getItem(KEY)); }catch(e){} const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+let tab=20, n=1, got=0, over=false, last=0, run=0, idle=null; const col=k=>COL[(k-1)%COL.length], later=(f,ms)=>{ const r=run; setTimeout(()=>{ if(r===run) f(); },ms); };
+/* ---- the two boards ---- */
+function board(){ $('cnT20').classList.toggle('on',tab===20); $('cnT100').classList.toggle('on',tab===100); tab===20?friends():hidden(); }
+function friends(){ $('cnBox').innerHTML=`<div class="cn-grid">${CN_PETS.map((p,i)=>`<button class="cn-t ${S.won.includes(i+1)?'won':''}" data-n="${i+1}" style="--c:${col(i+1)}"><b>${i+1}</b>${artImg(p)}${S.won.includes(i+1)?artImg('n_star','st'):''}</button>`).join('')}</div>`; $('cnBox').querySelectorAll('button').forEach(b=>b.onclick=()=>{ n=+b.dataset.n; go('numbers-play'); }); }
+function hidden(){ const up=cnNextUp(S.open); let h=''; for(let k=1;k<=100;k++) h+=`<button data-n="${k}" class="${S.open.includes(k)?'open':''} ${k===up?'up':''}" style="--c:${ROW[Math.floor((k-1)/10)]}" aria-label="${k}"><span>${k}</span></button>`;
+  $('cnBox').innerHTML=`<div class="cn-pic ${up?'':'full'}" style="background-image:url(${art(CN_PICS[S.pic])})">${h}<button class="cn-more" aria-label="Next picture">${artImg('ui_play')}</button></div>`; const p=$('cnBox').firstChild;
+  p.querySelector('.cn-more').onclick=()=>{ S.open=[]; S.pic=(S.pic+1)%CN_PICS.length; save(); run++; hidden(); };
+  p.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.n; playSound('number_'+k,String(k)); if(S.open.includes(k)){ b.classList.remove('hey'); void b.offsetWidth; b.classList.add('hey'); return; }
+    S.open.push(k); save(); b.classList.remove('up'); b.classList.add('open'); const u=cnNextUp(S.open); p.querySelectorAll('.up').forEach(x=>x.classList.remove('up')); if(u) p.querySelector(`[data-n="${u}"]`).classList.add('up');
+    const a=Math.floor((k-1)/10)*10; if([...Array(10)].every((_,i)=>S.open.includes(a+i+1))){ rdFx(u?'fx_star':'fx_finish',.5); [...p.querySelectorAll('[data-n]')].slice(a,a+10).forEach((x,i)=>{ x.style.setProperty('--d',i*50+'ms'); x.classList.add('row'); }); } else rdFx('fx_pop',.35);
+    if(!u) later(()=>{ burst(p,16); talk(['say_newfriend']); p.classList.add('full'); },1100); }); }
+/* ---- one number: every touch brings one friend ---- */
+function burst(el,m){ for(let i=0;i<m;i++){ const s=document.createElement('i'), a=Math.PI*2*i/m, d=90+Math.random()*130; s.className='cn-burst'; s.innerHTML=artImg('n_star'); s.style.setProperty('--x',Math.cos(a)*d+'px'); s.style.setProperty('--y',Math.sin(a)*d+'px'); el.appendChild(s); setTimeout(()=>s.remove(),1100); } }
+function hint(ms){ clearTimeout(idle); $('cnField').querySelectorAll('.cn-hand').forEach(x=>x.remove()); if(over) return; const r=run; idle=setTimeout(()=>{ const s=$('cnField').querySelectorAll('.cn-spot')[got]; if(r===run&&s&&!over) s.insertAdjacentHTML('beforeend',artImg('ui_hand','cn-hand')); },ms); }
+function size(){ const f=$('cnField'), R=cnRows(n), w=f.clientWidth-16, h=f.clientHeight-16-(n>10?22:0); if(w>0) f.style.setProperty('--s',Math.floor(Math.max(34,Math.min(w/Math.max(...R),h/R.length,230)))+'px'); }
+function play(){ run++; got=0; over=false; last=0; $('cnPlay').classList.remove('done'); $('cnNum').innerHTML=`<b style="color:${col(n)}">${n}</b>`; $('cnGirl').innerHTML=girl('wave');
+  $('cnField').innerHTML=cnRows(n).map((c,r)=>`<div class="cn-row ${r===2?'gap':''}">${'<span class="cn-spot"></span>'.repeat(c)}</div>`).join(''); size(); hint(300); playSound('number_'+n,String(n)); }
+function touch(e){ const spots=[...$('cnField').querySelectorAll('.cn-spot')];
+  if(over){ const s=e.target.closest('.cn-spot'), i=spots.indexOf(s); if(i>=0){ playSound('number_'+(i+1),String(i+1)); const a=s.querySelector('.pet'); a.classList.remove('in','hop'); void a.offsetWidth; a.classList.add('hop'); } return; }
+  const t=performance.now(); if(t-last<430||got>=n) return; last=t; const s=spots[got++]; hint(3500);
+  s.innerHTML=`${artImg(CN_PETS[n-1],'pet in')}<em style="background:${col(n)}">${got}</em>`; rdFx('fx_pop',.4); playSound('number_'+got,String(got)); if(got===n){ over=true; clearTimeout(idle); later(finish,950); } }
+function finish(){ const first=!S.won.includes(n); if(first){ S.won.push(n); save(); } $('cnPlay').classList.add('done'); $('cnGirl').innerHTML=girl(n%2?'cheer':'clap'); burst($('cnNum'),12);
+  $('cnField').querySelectorAll('.pet').forEach((p,i)=>{ p.classList.remove('in'); p.style.setProperty('--d',i*70+'ms'); p.classList.add('dance'); });
+  const all=first&&S.won.length===20; rdFx(all?'fx_finish':'fx_star',.5); talk(['number_'+n,all?'say_praise6':anyOf(PRAISE.slice(0,4))],160); }
+$('cnT20').onclick=()=>{ tab=20; run++; rdHush(); board(); }; $('cnT100').onclick=()=>{ tab=100; run++; rdHush(); board(); };
+$('cnField').addEventListener('pointerdown',touch); $('cnAgain').onclick=play; $('cnNext').onclick=()=>{ if(n>=20) return go('numbers-count'); n++; play(); };
+window.addEventListener('resize',()=>{ if(current==='numbers-play') size(); });
+PARENT['numbers-play']='numbers-count'; TITLES['numbers-play']=TITLES['numbers-count'];
+return {enter(id){ run++; clearTimeout(idle); if(id==='numbers-count') board(); if(id==='numbers-play') play(); }, get S(){ return S; }, get got(){ return got; }};
+})();
+/*CN-JS-END*/
 /* ---------- mobile audio unlock (phones block sound until a tap) ---------- */
 let audioReady=false;
 function unlockAudio(){
@@ -3231,7 +3271,7 @@ function unlockAudio(){
 }
 ['pointerdown','touchend','click','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio));
 
-buildNumbers(20); buildPaints(); buildBrushMenu(); buildFeelings();
+buildPaints(); buildBrushMenu(); buildFeelings();
 </script>
 </body>
 </html>

@@ -27,6 +27,7 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 |---|---|---|
 | Açılış | iki resim (dik, yatay), her açılışta değişen 5 şarkı; 1 ve 2 favori, iki kat sık | `intro/` |
 | Letters, Numbers | öğrenme, Letter Hunt, Number Hunt | `index.html` |
+| Count | 1-20: her sayının hayvan arkadaşı; 1-100: gizli resim | `count/` |
 | Number Garden | matematik oyunları | `maths/` |
 | Story Garden | okuma: Sound Hunt, Sound Train, Read It, Word Builder, Clap It, Tricky Words, Little Books | `index.html`, `READING.md` |
 | Music Garden | nota öğrenme, dinle bul, 12 resimli şarkı kartı, davul, serbest piyano | `music/` |
@@ -36,15 +37,15 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 | Bird Catch | sepet doldurma, hediye, 26 arkadaşlık albüm; karga, arı, kelebek, altın kuş | `birds/` |
 
 Menü düğmeleri adını sesle söyler. Balon ve kuş oyunları kamerayla ya da dokunarak oynanır.
-Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`, `ll_music_v1`, `ll_intro_song`, `ll_paint_music` ve diğerleri. **Bu adlar değişirse çocuğun ilerlemesi silinir.**
+Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`, `ll_music_v1`, `ll_intro_song`, `ll_count_v1`, `ll_paint_music` ve diğerleri. **Bu adlar değişirse çocuğun ilerlemesi silinir.**
 
 ## 4. Dosyalar nasıl değiştirilir
-- Klasörü olan bölümler (`intro maths mirror music birds balloons write`) **kendi klasöründe** değiştirilir, sonra `python3 tools/build-<ad>.py` çalışır. `index.html` içindeki o parçalar elle değiştirilmez, sonraki derlemede kaybolur.
-- Resim değişince sıra: `python3 art/embed.py`, sonra build-maths, mirror, music, intro, birds, balloons, write.
+- Klasörü olan bölümler (`intro maths mirror music birds balloons write count`) **kendi klasöründe** değiştirilir, sonra `python3 tools/build-<ad>.py` çalışır. `index.html` içindeki o parçalar elle değiştirilmez, sonraki derlemede kaybolur.
+- Resim değişince sıra: `python3 art/embed.py`, sonra build-maths, mirror, music, intro, birds, balloons, write, count.
 - `art/embed.py` içinde `ALIAS`: aynı kütüphane resmini ikinci bir adla, başka boyutta gömer (şimdilik `let_apple` = `n_apple`, 380 px). `embed.py` `apple-touch-icon.png` dosyasını da yeniden yazar; içerik değişmediyse o dosya commit'e girmez.
 - Resim kütüphanesi ve GPT promptları: `art/sets.py`, `art/books.py`, `art/maths.py`, `art/music.py`, `art/library/`. Ayrıntı: `art/README.md`.
 - Logo ve ad değişikliği: `art/yeni-ad/` (`logo-adali.png` tanıtım için, `logo-adasiz.png` oyunun içinde, `yerlestir.py` yerleştirir).
-- Test: `node --test tests/*.mjs` (63 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
+- Test: `node --test tests/*.mjs` (67 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
 
 ## 5. Yayına alma
 Onaydan sonra:
@@ -108,5 +109,10 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 **Sesler:** 14 yeni kayıt (`mus_s1`-`mus_s12`, `word_apple`, `say_npopcatch`) laptopta `Adas-Play-Garden-Konusma-2` ile üretildi ve oyuna eklendi. Eksik ses yok.
 
 **Son kontrolde eklenenler:** dik ekranda şarkı resimleri büyütüldü; Letter Hunt'ta doğru cevaptan sonraki bekleme 2,2 sn oldu (her beşincide 3 sn), çünkü alkışlayan Ada kelimenin üstünü örtüyordu.
+
+**Yenilenen Count (Numbers > Count), `count/`:**
+- 1-20: kartta sayı ve hayvanın gölgesi durur. Karta girince her dokunuşta bir hayvan zıplayıp gelir, öğretmen sayar. Bitince hayvanlar dans eder, kart renklenir ve yıldız alır. Beşerli sıralar, ondan sonra boşluk (13 = on ve üç). Dokunulmazsa el işareti yol gösterir.
+- 1-100: sayıların altında gizli resim var (12 kitap resmi sırayla). Sıradaki sayı parlar, ama her sayı açılabilir. Yarım kalan resim kayıtlı kalır.
+- Kayıt `ll_count_v1`. Yeni ses ya da resim eklenmedi.
 
 **Değişen test:** okuma testlerindeki "kelimeler cihaz sesine düşebilir" testi artık "hiçbir şey cihaz sesine düşmez" diye bakıyor. Yeni testler: `tests/songcards.test.mjs` (7 test).
