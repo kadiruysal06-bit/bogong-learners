@@ -10,7 +10,7 @@ Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 - Canlı: https://bogong-learners.vercel.app. Vercel projesi `bogong-learners`; `main` dalına giden her şey kendiliğinden yayına çıkar.
 - Oyunun tamamı tek dosya: `index.html` (15,7 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
 - Denendiği cihazlar: iPad ve Lenovo Android tablet.
-- **Durum:** 31 Aralık 2026 sürümü yayında (`art` ve `main` aynı). `song-cards` dalında şarkı kartları ve dört düzeltme hazır, inceleme ve yayın onayı bekliyor (bölüm 10).
+- **Durum:** 3 Ocak 2027 sürümü yayında: şarkı kartları, yeni Count, kamera motoru `camera/` içinde, dört düzeltme. `art` ve `main` aynı. Yarım iş yok.
 
 ## 2. Çalışma kuralları
 1. **Yayından önce mutlaka sorulur.** Her onay yalnız o yayın içindir. Onay gelmeden `main` dalına oyun değişikliği gitmez.
@@ -52,7 +52,7 @@ Onaydan sonra:
 ```
 git fetch
 git rev-list --count art..origin/main     # 0 olmalı
-git show origin/main:index.html > index16.html     # sıradaki yedek; her yayında numara bir artar
+git show origin/main:index.html > index17.html     # sıradaki yedek; her yayında numara bir artar
 git add -A && git commit -m "..." && git push origin art
 git checkout main && git merge --ff-only art && git push origin main && git checkout art
 ```
@@ -90,9 +90,9 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 7. Kapalı test: kişisel hesapta 12 kişi, 14 gün. Kurallar değişebilir, başlamadan Google'ın sayfasından yeniden bakılmalı.
 8. Mağaza başlığı önerisi: `Ada's Play Garden: ABC & Maths` (30 karakter).
 
-**Küçük fikirler (istenmedi, sorulmalı):** Write ABC'ye rakamlar; Victoria okullarındaki eğik yazı seçeneği; eski `index1-15.html` yedeklerini yayından çıkarmak.
+**Küçük fikirler (istenmedi, sorulmalı):** Write ABC'ye rakamlar; Victoria okullarındaki eğik yazı seçeneği; eski `index1-16.html` yedeklerini yayından çıkarmak.
 
-## 10. song-cards dalı (3 Ocak 2027, yayın onayı bekliyor)
+## 10. 3 Ocak 2027 sürümü (yayında)
 **Şarkı kartları (Music Garden > Songs):**
 - Her kartta renkli çubuklar yerine büyük bir resim var; şarkı adı küçük yazıyla duruyor, kart rengi ve üç yıldız aynı.
 - Resimler: s1 `sng_steps`, s2 `pic_moth`, s3 `pic_bun`, s4 `sng_lamb`, s5 `sng_twinkle`, s6 `ic_letters`, s7 `sng_boat`, s8 `sng_bridge`, s9 `let_cow`, s10 `pic_bell`, s11 `feel_happy`, s12 `sng_rainbow` (`MU_SONG_PIC`, `music/music-pure.js`). Altı yeni `sng_` resmi `art/library/54-sarkilar/` içinde; `embed.py`'de `sng` 260 px ve nesneye kırpılıyor. Resmi olmayan kart kendiliğinden renkli çubuklara döner.
