@@ -1289,19 +1289,23 @@ function detectMotion(videoEl){
 }
 function motionAt(grid,cx,cy,w,h){ const gx=Math.min(GRID_W-1,Math.max(0,(cx/(w/GRID_W))|0)), gy=Math.min(GRID_H-1,Math.max(0,(cy/(h/GRID_H))|0)); return grid[gy*GRID_W+gx]; }
 
-/* ---------- Optional hand tracking (MediaPipe, loaded at runtime; falls back to motion) ---------- */
+/* ---------- Hand tracking (MediaPipe). It lives in camera/ next to this page, so nothing comes from another site and it works without internet once loaded.
+   Only if that folder is not there (the one-file test copy) or the device is too old for it, the same version is taken from the internet. No hands at all: motion. ---------- */
 let handLandmarker=null, handReady=false, handTried=false;
+const HAND_FROM=[{js:'camera/vision_bundle.mjs',wasm:'camera/wasm',model:'camera/hand_landmarker.task'},
+  {js:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs',wasm:'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm',model:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'}];
+async function loadHands(from){
+  const at=u=>new URL(u,document.baseURI).href, vision=await import(at(from.js)), fileset=await vision.FilesetResolver.forVisionTasks(at(from.wasm)); let err;
+  for(const delegate of ['GPU','CPU']) try{ return await vision.HandLandmarker.createFromOptions(fileset,{ baseOptions:{ modelAssetPath:at(from.model), delegate }, numHands:2, runningMode:'VIDEO' }); }catch(e){ err=e; }
+  throw err;
+}
 async function ensureHands(noteEl){
   if(handTried) return; handTried=true;
-  try{
-    const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
-    const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-    handLandmarker=await vision.HandLandmarker.createFromOptions(fileset,{
-      baseOptions:{ modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate:'GPU' },
-      numHands:2, runningMode:'VIDEO' });
-    handReady=true;
-    if(noteEl && (current==='pop-balloon'||current==='pop-bird')){ noteEl.style.display=''; noteEl.textContent='✋ Hand tracking on!'; setTimeout(()=>{ if(current==='pop-balloon'||current==='pop-bird') noteEl.style.display='none'; },2500); }
-  }catch(e){ handReady=false; }  // stays on motion detection
+  for(const from of HAND_FROM) try{
+    if(location.protocol==='file:'&&from===HAND_FROM[0]) continue;   // a page opened as a file cannot load its neighbours
+    handLandmarker=await loadHands(from); handReady=true; break;
+  }catch(e){ handReady=false; }   // stays on motion detection
+  if(handReady&&noteEl&&(current==='pop-balloon'||current==='pop-bird')){ noteEl.style.display=''; noteEl.textContent='✋ Hand tracking on!'; setTimeout(()=>{ if(current==='pop-balloon'||current==='pop-bird') noteEl.style.display='none'; },2500); }
 }
 const hcanvas=document.createElement('canvas'); hcanvas.width=256; hcanvas.height=192;
 const hctx=hcanvas.getContext('2d',{willReadFrequently:true});

@@ -45,7 +45,7 @@ Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`
 - `art/embed.py` içinde `ALIAS`: aynı kütüphane resmini ikinci bir adla, başka boyutta gömer (şimdilik `let_apple` = `n_apple`, 380 px). `embed.py` `apple-touch-icon.png` dosyasını da yeniden yazar; içerik değişmediyse o dosya commit'e girmez.
 - Resim kütüphanesi ve GPT promptları: `art/sets.py`, `art/books.py`, `art/maths.py`, `art/music.py`, `art/library/`. Ayrıntı: `art/README.md`.
 - Logo ve ad değişikliği: `art/yeni-ad/` (`logo-adali.png` tanıtım için, `logo-adasiz.png` oyunun içinde, `yerlestir.py` yerleştirir).
-- Test: `node --test tests/*.mjs` (67 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
+- Test: `node --test tests/*.mjs` (68 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
 
 ## 5. Yayına alma
 Onaydan sonra:
@@ -84,7 +84,7 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 1. Adı mağazalarda ve IP Australia marka kaydında aramak: "Ada's Play Garden" ve "Pip". Web aramasında aynı adla uygulama çıkmadı, marka kaydına bakılmadı.
 2. Gizlilik sayfası: görüntü kaydedilmez ve cihazdan çıkmaz.
 3. Oyunlar dokunarak açılsın; kamera küçük bir ebeveyn sorusunun arkasında olsun; gözetim ve çevre uyarısı eklensin.
-4. El tanıma parçası (MediaPipe) şu an internetten iniyor; uygulamanın içine konacak.
+4. ~~El tanıma parçası uygulamanın içine konacak~~ **Yapıldı (3 Ocak 2027):** `camera/` klasörü (17 MB). Android paketine bu klasör de girecek; orada `HAND_FROM` listesindeki internet yedeği silinecek.
 5. Siteyi gösteren kabuk değil, oyunu içinde taşıyan ve internetsiz çalışan Android paketi.
 6. Kullanım hakları: yapay zekâ şarkı, ses ve resimlerinin ticari şartları. **Eski alkış ve iki "aww" sesinin kaynağı bilinmiyor**, bulunamazsa yenisi üretilir.
 7. Kapalı test: kişisel hesapta 12 kişi, 14 gün. Kurallar değişebilir, başlamadan Google'ın sayfasından yeniden bakılmalı.
@@ -114,5 +114,7 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 - 1-20: kartta sayı ve hayvanın gölgesi durur. Karta girince her dokunuşta bir hayvan zıplayıp gelir, öğretmen sayar. Bitince hayvanlar dans eder, kart renklenir ve yıldız alır. Beşerli sıralar, ondan sonra boşluk (13 = on ve üç). Dokunulmazsa el işareti yol gösterir.
 - 1-100: sayıların altında gizli resim var (12 kitap resmi sırayla). Sıradaki sayı parlar, ama her sayı açılabilir. Yarım kalan resim kayıtlı kalır.
 - Kayıt `ll_count_v1`. Yeni ses ya da resim eklenmedi.
+
+**Kamera motoru (`camera/`):** MediaPipe el tanıma artık sitenin kendi klasöründen yükleniyor, başka siteye istek gitmiyor. Klasöre ulaşılamazsa (tek dosyalık deneme) ya da cihaz çok eskiyse aynı sürüm internetten alınır, o da olmazsa hareket algılama çalışır. `camera` klasörü `.vercelignore` dosyasına **yazılmaz**. Denerken üstüne çizgi çizilmiş el fotoğrafı kullanma, model bulamaz.
 
 **Değişen test:** okuma testlerindeki "kelimeler cihaz sesine düşebilir" testi artık "hiçbir şey cihaz sesine düşmez" diye bakıyor. Yeni testler: `tests/songcards.test.mjs` (7 test).
