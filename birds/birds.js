@@ -3,7 +3,7 @@ let birdObjs=[];
 const BC=(()=>{
 const $=i=>document.getElementById(i), KEY='ll_birds_v1', ALL=LETTERS.map(d=>d.word), PIC=Object.fromEntries(LETTERS.map(d=>[d.word,d.img]));
 const LOOK={bird:['bird',1],gold:['bird_gold',.92],crow:['bird_crow',1.12],butterfly:['n_butterfly',.95],bee:['n_bee',.85]};
-let S={have:[]}; try{ const o=JSON.parse(localStorage.getItem(KEY)); if(o&&Array.isArray(o.have)) S.have=o.have.filter(w=>PIC[w]); }catch(e){}
+let S={have:[]}; try{ const o=JSON.parse(localStorage.getItem(KEY)); if(o&&Array.isArray(o.have)) S.have=[...new Set(o.have.map(w=>w==='aeroplane'?'apple':w))].filter(w=>PIC[w]);   /* A became apple: an aeroplane she already has stays in the album as the apple */ }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 let L=bcLevel(0), n=0, got=0, mode='play', dizzy=0, scat=0, last=null, goldAt=0, run=0, told={};
 const now=()=>performance.now(), size=()=>{ const a=$('birdArea'); return [a.clientWidth,a.clientHeight]; }, on=()=>current==='pop-bird', top=()=>$('bcTop').offsetHeight+14;

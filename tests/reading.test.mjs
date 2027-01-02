@@ -151,17 +151,17 @@ test('little books use only words already taught', () => {
   assert.deepEqual(plain(R.RD_BOOKS.map(R.rdBookStep)), [1, 1, 2, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 13]);
 });
 
-test('single sounds never fall back to the computer voice; words may', async () => {
+test('nothing falls back to the computer voice: a missing sound or word stays silent and still finishes', async () => {
   const src = html.slice(html.indexOf('function playSound('), html.indexOf('function speak('));
   const spoken = [];
-  const c = { soundOn: true, useVoice: true, _cache: {}, EMBED: {}, AUDIO: {}, AUDIO_BASE: 'audio/', Promise, setTimeout, isFinite,
+  const c = { soundOn: true, _cache: {}, EMBED: {}, AUDIO: {}, AUDIO_BASE: 'audio/', Promise, setTimeout, isFinite,
     Audio: function () { this.play = () => Promise.reject(new Error('missing')); }, speak: t => spoken.push(t),
     fallbackText: k => k.startsWith('word_') ? k.slice(5) : '', rdMissing: () => {} };
   vm.createContext(c); vm.runInContext(src + ';this.playSound=playSound;', c);
   for (const g of R.RD_GRAPHEMES) assert.equal(await c.playSound('snd_' + g.id), false);
   assert.deepEqual(spoken, []);
   assert.equal(await c.playSound('word_cat', 'cat'), false);
-  assert.deepEqual(spoken, ['cat']);
+  assert.deepEqual(spoken, []);   // since Jan 2027 the device voice is off for good
 });
 
 test('record.html: trims silence, writes a WAV, and reads back only sound keys', () => {

@@ -1,6 +1,6 @@
 # Ada's Play Garden: devir notu
 
-Son güncelleme: 2 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürdürmek için yazıldı.
+Son güncelleme: 3 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürdürmek için yazıldı.
 **Yeni sohbete ilk mesaj:** "bogong-learners deposundaki ADA-OYUN-HANDOFF.md dosyasını oku, oradan devam edelim."
 
 > Bu depo herkese açık. Buraya anahtar, şifre, kişisel bilgi yazılmaz.
@@ -8,9 +8,9 @@ Son güncelleme: 2 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 ## 1. Kısaca
 - 4-6 yaş için İngilizce öğrenme oyunu. Eski adı Little Learners, yeni adı **Ada's Play Garden** (kısayol adı: Ada's Garden).
 - Canlı: https://bogong-learners.vercel.app. Vercel projesi `bogong-learners`; `main` dalına giden her şey kendiliğinden yayına çıkar.
-- Oyunun tamamı tek dosya: `index.html` (15,4 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
+- Oyunun tamamı tek dosya: `index.html` (15,55 MB; test sınırı 16 MB). Ses ve resimler içinde gömülü.
 - Denendiği cihazlar: iPad ve Lenovo Android tablet.
-- **Durum:** son istenen her şey yapıldı ve 31 Aralık 2026'da yayınlandı. `art` ve `main` aynı. Yarım iş yok.
+- **Durum:** 31 Aralık 2026 sürümü yayında (`art` ve `main` aynı). `song-cards` dalında şarkı kartları ve dört düzeltme hazır, inceleme ve yayın onayı bekliyor (bölüm 10).
 
 ## 2. Çalışma kuralları
 1. **Yayından önce mutlaka sorulur.** Her onay yalnız o yayın içindir. Onay gelmeden `main` dalına oyun değişikliği gitmez.
@@ -29,7 +29,7 @@ Son güncelleme: 2 Ocak 2027. Bu dosya, işi başka bir Claude hesabından sürd
 | Letters, Numbers | öğrenme, Letter Hunt, Number Hunt | `index.html` |
 | Number Garden | matematik oyunları | `maths/` |
 | Story Garden | okuma: Sound Hunt, Sound Train, Read It, Word Builder, Clap It, Tricky Words, Little Books | `index.html`, `READING.md` |
-| Music Garden | nota öğrenme, dinle bul, 12 şarkı, davul, serbest piyano | `music/` |
+| Music Garden | nota öğrenme, dinle bul, 12 resimli şarkı kartı, davul, serbest piyano | `music/` |
 | Art Garden | Blank Page, Pictures, Write ABC (harf yazma), Magic Mirror (3D) | `write/`, `mirror/`, `index.html` |
 | Feelings | How I Feel; Feelings Match (ses sorar, üç karakterden biri seçilir) | `index.html` |
 | Balloon Trip | Ada bahçeden Ay'a uçar, 6 durak, 6 görev, karga balon çalar | `balloons/` |
@@ -41,9 +41,10 @@ Kayıtlar cihazda (localStorage): `ll_write_v1`, `ll_birds_v1`, `ll_balloons_v1`
 ## 4. Dosyalar nasıl değiştirilir
 - Klasörü olan bölümler (`intro maths mirror music birds balloons write`) **kendi klasöründe** değiştirilir, sonra `python3 tools/build-<ad>.py` çalışır. `index.html` içindeki o parçalar elle değiştirilmez, sonraki derlemede kaybolur.
 - Resim değişince sıra: `python3 art/embed.py`, sonra build-maths, mirror, music, intro, birds, balloons, write.
+- `art/embed.py` içinde `ALIAS`: aynı kütüphane resmini ikinci bir adla, başka boyutta gömer (şimdilik `let_apple` = `n_apple`, 380 px). `embed.py` `apple-touch-icon.png` dosyasını da yeniden yazar; içerik değişmediyse o dosya commit'e girmez.
 - Resim kütüphanesi ve GPT promptları: `art/sets.py`, `art/books.py`, `art/maths.py`, `art/music.py`, `art/library/`. Ayrıntı: `art/README.md`.
 - Logo ve ad değişikliği: `art/yeni-ad/` (`logo-adali.png` tanıtım için, `logo-adasiz.png` oyunun içinde, `yerlestir.py` yerleştirir).
-- Test: `node --test tests/*.mjs` (56 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
+- Test: `node --test tests/*.mjs` (63 test, hepsi geçmeli). Görünüş için Playwright ile iPad, tablet ve telefon ölçülerinde ekran görüntüsü alınır.
 
 ## 5. Yayına alma
 Onaydan sonra:
@@ -88,4 +89,22 @@ Bir dakika sonra canlı sayfa `index.html` ile karşılaştırılır. Geri dön�
 7. Kapalı test: kişisel hesapta 12 kişi, 14 gün. Kurallar değişebilir, başlamadan Google'ın sayfasından yeniden bakılmalı.
 8. Mağaza başlığı önerisi: `Ada's Play Garden: ABC & Maths` (30 karakter).
 
-**Küçük fikirler (istenmedi, sorulmalı):** Write ABC'ye rakamlar; Victoria okullarındaki eğik yazı seçeneği; ana sayfadaki "Balloon Pop" adını içindeki iki oyuna uydurmak; eski `index1-15.html` yedeklerini yayından çıkarmak.
+**Küçük fikirler (istenmedi, sorulmalı):** Write ABC'ye rakamlar; Victoria okullarındaki eğik yazı seçeneği; eski `index1-15.html` yedeklerini yayından çıkarmak.
+
+## 10. song-cards dalı (3 Ocak 2027, yayın onayı bekliyor)
+**Şarkı kartları (Music Garden > Songs):**
+- Her kartta renkli çubuklar yerine büyük bir resim var; şarkı adı küçük yazıyla duruyor, kart rengi ve üç yıldız aynı.
+- Resimler: s1 `sng_steps`, s2 `pic_moth`, s3 `pic_bun`, s4 `sng_lamb`, s5 `sng_twinkle`, s6 `ic_letters`, s7 `sng_boat`, s8 `sng_bridge`, s9 `let_cow`, s10 `pic_bell`, s11 `feel_happy`, s12 `sng_rainbow` (`MU_SONG_PIC`, `music/music-pure.js`). Altı yeni `sng_` resmi `art/library/54-sarkilar/` içinde; `embed.py`'de `sng` 260 px ve nesneye kırpılıyor. Resmi olmayan kart kendiliğinden renkli çubuklara döner.
+- İlk dokunuş: kart seçilir (halka, hafif kalkma), öğretmen şarkının adını söyler, piyano ilk satırı çalar (3,2-5 sn; `muPreview`), yeşil oynat düğmesi çıkar. Aynı karta ya da düğmeye ikinci dokunuş şarkıyı açar. Başka karta dokunmak öncekini hemen susturur.
+- Geri, ekrandan çıkmak, sayfayı gizlemek ve sessiz düğmesi sesi keser. Sessizdeyken kart yine seçilir. Kaydırma kart seçmez.
+- Şarkı kimlikleri (`s1`-`s12`), sırası ve `ll_music_v1` değişmedi; yıldızlar korunuyor.
+
+**Dört düzeltme:**
+1. "Practice voice (temporary)" düğmesi kalktı, cihaz sesi tamamen kapandı (`speak()` boş, hece kodunda da yok). Kaydı olmayan cümle sessiz geçer, oyun beklemez. Eksik kayıtlar: `SES-EKSIK.md`.
+2. A harfi artık **apple** (`let_apple`, `n_apple` resminin 380 px kopyası). Clap It'te aeroplane kendi üç alkışlık kelimesi olarak kaldı ve resmi `let_aeroplane` ile geliyor. Kuş albümünde daha önce kazanılmış aeroplane kartı apple kartı olarak kalır.
+3. Letter Hunt'ta resmin altındaki kelime soru açıkken görünmez, doğru cevaptan sonra belirir; yerleşim kaymaz.
+4. Ana sayfa düğmesi "Pop & Catch" oldu, sayfa adıyla aynı.
+
+**Kayıt bekleyenler (Kadir laptopta kaydedecek):** `mus_s1`-`mus_s12` (şarkı adları), `word_apple`, `say_npopcatch` ("Pop and Catch!"). Hepsi `tools/voice-lines-yeni.json` içinde. Kaydedilene kadar şarkı kartında ad atlanır ve doğrudan melodi çalar; A harfinde yalnız harf adı duyulur; Pop & Catch düğmesi sessizdir.
+
+**Değişen test:** okuma testlerindeki "kelimeler cihaz sesine düşebilir" testi artık "hiçbir şey cihaz sesine düşmez" diye bakıyor. Yeni testler: `tests/songcards.test.mjs` (7 test).

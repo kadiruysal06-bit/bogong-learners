@@ -22,6 +22,11 @@ const MU_LESSONS={
     {id:'s11',name:'Ode to Joy',bpm:116,col:'#7a63dc',t:'e e f g g f e d\nc c d e e1.5 d.5 d2\ne e f g g f e d\nc c d e d1.5 c.5 c2'},
     {id:'s12',name:'Rainbow Run',bpm:120,col:'#ee8f2f',own:1,t:'C g b f a e d c2'}]};
 function muSong(s){ return s.t.split('\n').map(l=>l.trim().split(/\s+/).map(w=>{ const m=/^([cdefgabC])([\d.]*)(?:\/(.+))?$/.exec(w); if(!m) throw new Error('song '+s.id+': '+w); return {m:muKey(m[1]),d:m[2]?+m[2]:1,s:m[3]||''}; })); }
+/* song cards: one picture for each song, so a child who cannot read can find it */
+const MU_SONG_PIC={s1:'sng_steps',s2:'pic_moth',s3:'pic_bun',s4:'sng_lamb',s5:'sng_twinkle',s6:'ic_letters',s7:'sng_boat',s8:'sng_bridge',s9:'let_cow',s10:'pic_bell',s11:'feel_happy',s12:'sng_rainbow'};
+/* the first line of a song as [pitch, ms]: a very short first line takes the next one too, never longer than max ms */
+function muPreview(s,max){ max=max||6000; const ms=n=>n.d*60000/s.bpm, out=[]; let t=0;
+  for(const line of muSong(s)){ const len=line.reduce((a,n)=>a+ms(n),0); if(out.length&&(t>=3500||t+len>max)) break; for(const n of line){ if(t+ms(n)>max) return out; out.push([n.m,ms(n)]); t+=ms(n); } } return out; }
 /* questions: every note of the pool comes, no note twice in a row; notes in "must" come first */
 function muAsk(l,rnd){ rnd=rnd||Math.random; if(l.seq) return [...l.seq].map(muKey); const mix=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const pool=[...l.pool], out=[]; let bag=mix(l.must?[...l.must]:pool);

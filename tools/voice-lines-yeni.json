@@ -254,6 +254,10 @@
     [
      "say_nwriteabc",
      "Write A, B, C!"
+    ],
+    [
+     "say_npopcatch",
+     "Pop and Catch!"
     ]
    ]
   },
@@ -265,6 +269,72 @@
     [
      "say_trace",
      "Start at the green dot, and follow the line!"
+    ]
+   ]
+  },
+  {
+   "name": "Müzik: şarkı adları",
+   "size": 6,
+   "style": "kind, cheerful Australian kindergarten teacher talking to a young child, very clear, gentle pace, warm and smiling. Each one is the name of a children's song, said happily like a title. Each one is its own separate name, with a clear silence after it",
+   "items": [
+    [
+     "mus_s1",
+     "Tiny Steps!"
+    ],
+    [
+     "mus_s2",
+     "Flying Moth!"
+    ],
+    [
+     "mus_s3",
+     "Hot Cross Buns!"
+    ],
+    [
+     "mus_s4",
+     "Mary Had a Little Lamb!"
+    ],
+    [
+     "mus_s5",
+     "Twinkle, Twinkle!"
+    ],
+    [
+     "mus_s6",
+     "The ABC Song!"
+    ],
+    [
+     "mus_s7",
+     "Row Your Boat!"
+    ],
+    [
+     "mus_s8",
+     "London Bridge!"
+    ],
+    [
+     "mus_s9",
+     "Old MacDonald!"
+    ],
+    [
+     "mus_s10",
+     "Jingle Bells!"
+    ],
+    [
+     "mus_s11",
+     "Ode to Joy!"
+    ],
+    [
+     "mus_s12",
+     "Rainbow Run!"
+    ]
+   ]
+  },
+  {
+   "name": "Harf kelimesi: apple",
+   "size": 4,
+   "style": "warm, calm and very clear, like an Australian teacher saying one word to a young child, gentle pace, falling tone, short crisp vowels. Each one is its own separate sentence, with a clear silence after it",
+   "items": [
+    [
+     "word_apple",
+     "apple"
     ]
    ]
   }
