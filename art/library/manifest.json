@@ -149,6 +149,26 @@
   ],
   "status": "new"
  },
+ "bird_crow": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/bird_crow.webp",
+  "what": "cheeky crow (the blue bird, recoloured)",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "bird_gold": {
+  "group": "07-balonlar",
+  "file": "07-balonlar/bird_gold.webp",
+  "what": "golden bird (the blue bird, recoloured)",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
  "bug1": {
   "group": "32-kitap-bug",
   "file": "32-kitap-bug/bug1.webp",
@@ -393,6 +413,16 @@
   "group": "22-duygular-2",
   "file": "22-duygular-2/feel_disgusted.webp",
   "what": "disgusted: nose wrinkled, tongue out, pushing away a plate of green food",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "feel_happy": {
+  "group": "21-duygular-1",
+  "file": "21-duygular-1/feel_happy.webp",
+  "what": "happy: Ada, arms up, laughing (cut from girl_cheer)",
   "size": [
    512,
    512
@@ -2949,6 +2979,66 @@
   ],
   "status": "new"
  },
+ "sng_boat": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_boat.webp",
+  "what": "a small wooden rowing boat with two oars, no people",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "sng_bridge": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_bridge.webp",
+  "what": "a chunky toy stone bridge with two towers, no flags",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "sng_lamb": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_lamb.webp",
+  "what": "a fluffy white lamb standing, with a small pink bow",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "sng_rainbow": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_rainbow.webp",
+  "what": "a bright rainbow with a small white cloud at each end",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "sng_steps": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_steps.webp",
+  "what": "a pair of tiny baby shoes, yellow, side by side",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
+ "sng_twinkle": {
+  "group": "54-sarkilar",
+  "file": "54-sarkilar/sng_twinkle.webp",
+  "what": "one glossy golden star sitting on a small dark blue night cloud",
+  "size": [
+   512,
+   512
+  ],
+  "status": "new"
+ },
  "tap1": {
   "group": "28-kitap-tap",
   "file": "28-kitap-tap/tap1.webp",
@@ -3256,36 +3346,6 @@
   "size": [
    761,
    505
-  ],
-  "status": "new"
- },
- "feel_happy": {
-  "group": "21-duygular-1",
-  "file": "21-duygular-1/feel_happy.webp",
-  "what": "happy: Ada, arms up, laughing (cut from girl_cheer)",
-  "size": [
-   512,
-   512
-  ],
-  "status": "new"
- },
- "bird_gold": {
-  "group": "07-balonlar",
-  "file": "07-balonlar/bird_gold.webp",
-  "what": "golden bird (the blue bird, recoloured)",
-  "size": [
-   512,
-   512
-  ],
-  "status": "new"
- },
- "bird_crow": {
-  "group": "07-balonlar",
-  "file": "07-balonlar/bird_crow.webp",
-  "what": "cheeky crow (the blue bird, recoloured)",
-  "size": [
-   512,
-   512
   ],
   "status": "new"
  }
